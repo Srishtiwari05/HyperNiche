@@ -15,15 +15,22 @@ type Creator = {
   bio?: string;
   niche?: string;
   instagramUsername?: string;
+  instagramConnected?: boolean;
+  lastSyncedAt?: string;
   instagramName?: string;
   profilePictureUrl?: string;
   instagramBio?: string;
   followersCount?: number;
   mediaCount?: number;
+  averageReelViews?: number;
   engagementRate?: number;
   insights?: Record<string, unknown> | null;
+  media?: Array<{ mediaId: string; mediaType?: string; thumbnailUrl?: string; permalink?: string; publishedAt?: string; metrics?: Record<string, unknown> }>;
   discoverable?: boolean;
-  shareInsights?: boolean;
+  shareFollowers?: boolean;
+  shareAccountMetrics?: boolean;
+  shareAudienceDemographics?: boolean;
+  shareContentPerformance?: boolean;
   instagramHandle?: string;
   rateReelInr?: number;
 };
@@ -79,14 +86,28 @@ function CreatorProfileContent() {
               instagramName: account.name,
               profilePictureUrl: account.profile_picture_url,
               instagramBio: account.biography,
-              followersCount: account.followers_count,
-              mediaCount: account.media_count,
+              followersCount: account.share_followers ? account.followers_count : undefined,
+              mediaCount: account.share_content_performance ? account.media_count : undefined,
               discoverable: account.discoverable,
-              shareInsights: account.share_insights,
+              shareFollowers: account.share_followers,
+              shareAccountMetrics: account.share_account_metrics,
+              shareAudienceDemographics: account.share_audience_demographics,
+              shareContentPerformance: account.share_content_performance,
             });
-            if (account.share_insights) {
+            if (account.share_followers || account.share_account_metrics || account.share_audience_demographics || account.share_content_performance) {
               const analytics = await api.getInstagramAnalytics();
-              base.insights = analytics.latest?.metrics || null;
+              const metrics = analytics.latest?.metrics || {};
+              base.insights = Object.fromEntries(Object.entries(metrics).filter(([key]) =>
+                (account.share_followers && ["follower_count", "follows_and_unfollows"].includes(key))
+                || (account.share_account_metrics && ["reach", "views", "accounts_engaged", "total_interactions", "calculated_engagement_rate", "profile_views", "website_clicks", "profile_links_taps"].includes(key))
+                || (account.share_audience_demographics && key.includes("_demographics"))));
+              if (account.share_content_performance) {
+                const media: NonNullable<Creator["media"]> = analytics.media || [];
+                base.media = media;
+                const reelViews = media.filter((item) => ["REEL", "REELS"].includes((item.mediaType || "").toUpperCase()))
+                  .map((item) => item.metrics?.views).filter((value): value is number => typeof value === "number");
+                if (reelViews.length) base.averageReelViews = reelViews.reduce((sum, value) => sum + value, 0) / reelViews.length;
+              }
             }
           }
         } else {
@@ -162,22 +183,26 @@ function CreatorProfileContent() {
         <div className="min-w-0 flex-1">
           <h1 className="text-2xl font-extrabold text-white">{creator.displayName || creator.instagramName || (instagramUsername ? `@${instagramUsername}` : "Creator")}</h1>
           {instagramUsername ? <a href={`https://instagram.com/${encodeURIComponent(instagramUsername)}`} target="_blank" rel="noreferrer" className="text-sm text-indigo-400 hover:text-indigo-300">@{instagramUsername} ↗</a> : <p className="text-sm text-zinc-400">{creator.niche || "Hyperniche creator"}</p>}
+          {creator.instagramConnected && <p className="mt-1 text-xs text-emerald-400">Connected via Instagram API{creator.lastSyncedAt ? ` · synced ${new Date(creator.lastSyncedAt).toLocaleDateString()}` : ""}</p>}
           <p className="mt-2 text-sm text-zinc-400">{creator.instagramBio || creator.bio || "Creator profile"}</p>
         </div>
         {viewerRole === "BRAND" && <Button onClick={() => void openInvite()} className="shrink-0">Invite to campaign</Button>}
       </div>
       <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3">
-        <article className="rounded-xl border border-zinc-800 p-4"><p className="text-xs text-zinc-500">Followers</p><p className="mt-1 text-xl font-bold text-white">{Number(creator.followersCount || 0).toLocaleString("en-IN")}</p></article>
-        {creator.mediaCount !== undefined && <article className="rounded-xl border border-zinc-800 p-4"><p className="text-xs text-zinc-500">Posts and Reels</p><p className="mt-1 text-xl font-bold text-white">{Number(creator.mediaCount).toLocaleString("en-IN")}</p></article>}
-        {creator.engagementRate !== undefined && <article className="rounded-xl border border-zinc-800 p-4"><p className="text-xs text-zinc-500">Engagement</p><p className="mt-1 text-xl font-bold text-white">{creator.engagementRate}%</p></article>}
+        <article className="rounded-xl border border-zinc-800 p-4"><p className="text-xs text-zinc-500">Followers</p><p className="mt-1 text-xl font-bold text-white">{creator.followersCount == null ? "Not shared" : Number(creator.followersCount).toLocaleString("en-IN")}</p></article>
+        {creator.mediaCount != null && <article className="rounded-xl border border-zinc-800 p-4"><p className="text-xs text-zinc-500">Posts and Reels</p><p className="mt-1 text-xl font-bold text-white">{Number(creator.mediaCount).toLocaleString("en-IN")}</p></article>}
+        {creator.averageReelViews != null && <article className="rounded-xl border border-zinc-800 p-4"><p className="text-xs text-zinc-500">Average views · recent Reels</p><p className="mt-1 text-xl font-bold text-white">{Number(creator.averageReelViews).toLocaleString("en-IN", { maximumFractionDigits: 0 })}</p></article>}
+        {typeof creator.engagementRate === "number" && creator.engagementRate > 0 && <article className="rounded-xl border border-zinc-800 p-4"><p className="text-xs text-zinc-500">Creator-listed rate</p><p className="mt-1 text-xl font-bold text-white">{creator.engagementRate}%</p></article>}
       </div>
-      {creator.shareInsights && Object.keys(metrics).length > 0 && <section className="mt-6 border-t border-zinc-800 pt-5">
+      {Object.keys(metrics).length > 0 && <section className="mt-6 border-t border-zinc-800 pt-5">
         <h2 className="font-bold text-white">Shared Instagram insights</h2>
-        <p className="mt-1 text-xs text-zinc-500">The creator chose to share these authorized summary metrics.</p>
+        <p className="mt-1 text-xs text-zinc-500">API-synced metrics the creator chose to share.</p>
         <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
-          {Object.entries(metrics).filter(([, value]) => typeof value === "number").map(([key, value]) => <div key={key} className="rounded-xl border border-zinc-800 p-4"><dt className="text-xs capitalize text-zinc-500">{key.replaceAll("_", " ")}</dt><dd className="mt-1 font-semibold text-white">{Number(value).toLocaleString("en-IN")}</dd></div>)}
+          {Object.entries(metrics).filter(([, value]) => typeof value === "number").map(([key, value]) => <div key={key} className="rounded-xl border border-zinc-800 p-4"><dt className="text-xs capitalize text-zinc-500">{key === "total_interactions" ? "Instagram interactions · 90 days" : key.replaceAll("_", " ")}</dt><dd className="mt-1 font-semibold text-white">{key === "calculated_engagement_rate" ? `${Number(value)}%` : Number(value).toLocaleString("en-IN")}</dd></div>)}
         </dl>
+        {Object.entries(metrics).filter(([key, value]) => key.includes("_demographics") && typeof value === "object" && value !== null).map(([key, value]) => <div key={key} className="mt-4"><h3 className="text-sm font-semibold capitalize text-zinc-300">{key.replaceAll("_", " ")}</h3><pre className="mt-2 overflow-x-auto whitespace-pre-wrap text-xs text-zinc-400">{JSON.stringify(value, null, 2)}</pre></div>)}
       </section>}
+      {creator.shareContentPerformance && Boolean(creator.media?.length) && <section className="mt-6 border-t border-zinc-800 pt-5"><h2 className="font-bold text-white">Shared post and Reel performance</h2><div className="mt-4 grid gap-3 sm:grid-cols-2">{creator.media!.map((item) => <article key={item.mediaId} className="overflow-hidden rounded-xl border border-zinc-800">{item.thumbnailUrl && <img src={item.thumbnailUrl} alt="Shared Instagram media" loading="lazy" className="aspect-video w-full object-cover bg-zinc-900" />}<div className="p-3"><p className="text-xs uppercase text-zinc-500">{item.mediaType || "Post"}{item.publishedAt ? ` · ${new Date(item.publishedAt).toLocaleDateString()}` : ""}</p><div className="mt-2 flex flex-wrap gap-3 text-xs text-zinc-300">{Object.entries(item.metrics || {}).filter(([, value]) => typeof value === "number").map(([key, value]) => <span key={key}>{key.replaceAll("_", " ")}: {Number(value).toLocaleString("en-IN")}</span>)}</div>{item.permalink && <a href={item.permalink} target="_blank" rel="noreferrer" className="mt-3 inline-block text-xs text-indigo-400">View on Instagram ↗</a>}</div></article>)}</div></section>}
     </section>
     {inviteError && !showInvite && <p role="alert" className="mt-4 text-sm text-red-300">{inviteError}</p>}
     {inviteSent && <p role="status" className="mt-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm text-emerald-200">Invitation sent. <Link href="/messages" className="font-semibold underline">Open Messages</Link></p>}

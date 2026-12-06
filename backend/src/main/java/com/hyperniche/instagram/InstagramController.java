@@ -79,7 +79,11 @@ public class InstagramController {
             @AuthenticationPrincipal UserPrincipal principal,
             @RequestBody VisibilityRequest request
     ) {
-        instagram.updateVisibility(principal.getId(), request.discoverable(), request.shareInsights());
+        boolean legacyShare = Boolean.TRUE.equals(request.shareInsights());
+        instagram.updateVisibility(principal.getId(), Boolean.TRUE.equals(request.discoverable()),
+                request.shareFollowers() == null ? legacyShare : request.shareFollowers(),
+                request.shareReach() == null ? legacyShare : request.shareReach(),
+                Boolean.TRUE.equals(request.shareAudience()), Boolean.TRUE.equals(request.shareContent()));
         return ResponseEntity.ok(ApiResponse.success("Instagram sharing settings updated", null));
     }
 
@@ -127,6 +131,7 @@ public class InstagramController {
                 .body(ApiResponse.success(succeeded ? "Instagram sync workflow completed" : "Instagram sync failed", null));
     }
 
-    public record VisibilityRequest(boolean discoverable, boolean shareInsights) {}
+    public record VisibilityRequest(Boolean discoverable, Boolean shareInsights, Boolean shareFollowers,
+                                    Boolean shareReach, Boolean shareAudience, Boolean shareContent) {}
     public record WorkflowSyncRequest(UUID userId) {}
 }

@@ -15,7 +15,10 @@ type Account = {
   biography?: string;
   followers_count?: number;
   discoverable?: boolean;
-  share_insights?: boolean;
+  share_followers?: boolean;
+  share_account_metrics?: boolean;
+  share_audience_demographics?: boolean;
+  share_content_performance?: boolean;
   last_synced_at?: string;
   sync_status?: string;
   last_sync_error?: string;
@@ -73,11 +76,18 @@ export function InstagramConnectCard({ creatorId }: { creatorId: string }) {
     }
   }
 
-  async function updateSharing(discoverable: boolean, shareInsights: boolean) {
+  async function updateSharing(field: "discoverable" | "share_followers" | "share_account_metrics" | "share_audience_demographics" | "share_content_performance", value: boolean) {
     const previous = account;
-    setAccount((current) => current ? { ...current, discoverable, share_insights: shareInsights } : current);
+    const updated = account ? { ...account, [field]: value } : null;
+    setAccount(updated);
     try {
-      await api.updateInstagramVisibility({ discoverable, shareInsights });
+      if (updated) await api.updateInstagramVisibility({
+        discoverable: Boolean(updated.discoverable),
+        shareFollowers: Boolean(updated.share_followers),
+        shareReach: Boolean(updated.share_account_metrics),
+        shareAudience: Boolean(updated.share_audience_demographics),
+        shareContent: Boolean(updated.share_content_performance),
+      });
     } catch (err: any) {
       setAccount(previous);
       setError(err.message || "Sharing settings could not be updated.");
@@ -110,7 +120,7 @@ export function InstagramConnectCard({ creatorId }: { creatorId: string }) {
           <div>
             <h2 id="instagram-heading" className="font-bold text-white">Instagram account</h2>
             <p className="text-xs text-zinc-400">
-              {account?.connected ? `@${account.username} · ${account.followers_count?.toLocaleString("en-IN") || 0} followers` : "Connect a professional Instagram account to sync authorized profile data."}
+              {account?.connected ? `@${account.username} · ${account.followers_count == null ? "followers unavailable" : `${account.followers_count.toLocaleString("en-IN")} followers`}` : "Connect a professional Instagram account to sync authorized profile data."}
             </p>
           </div>
         </div>
@@ -136,12 +146,24 @@ export function InstagramConnectCard({ creatorId }: { creatorId: string }) {
         <div className="space-y-3 border-t border-zinc-800 pt-4">
           <p className="text-xs text-zinc-400">You control what other Hyperniche users can see.</p>
           <label className="flex items-start gap-3 text-sm text-zinc-200">
-            <input type="checkbox" checked={Boolean(account.discoverable)} onChange={(e) => void updateSharing(e.target.checked, Boolean(account.share_insights))} className="mt-0.5 accent-indigo-500" />
+            <input type="checkbox" checked={Boolean(account.discoverable)} onChange={(e) => void updateSharing("discoverable", e.target.checked)} className="mt-0.5 accent-indigo-500" />
             <span>Show my connected Instagram profile in creator search</span>
           </label>
           <label className="flex items-start gap-3 text-sm text-zinc-200">
-            <input type="checkbox" checked={Boolean(account.share_insights)} onChange={(e) => void updateSharing(Boolean(account.discoverable), e.target.checked)} className="mt-0.5 accent-indigo-500" />
-            <span>Share authorized summary analytics on my public Hyperniche profile</span>
+            <input type="checkbox" checked={Boolean(account.share_followers)} onChange={(e) => void updateSharing("share_followers", e.target.checked)} className="mt-0.5 accent-indigo-500" />
+            <span>Share followers and following counts</span>
+          </label>
+          <label className="flex items-start gap-3 text-sm text-zinc-200">
+            <input type="checkbox" checked={Boolean(account.share_account_metrics)} onChange={(e) => void updateSharing("share_account_metrics", e.target.checked)} className="mt-0.5 accent-indigo-500" />
+            <span>Share reach, views, interactions and engagement rate</span>
+          </label>
+          <label className="flex items-start gap-3 text-sm text-zinc-200">
+            <input type="checkbox" checked={Boolean(account.share_audience_demographics)} onChange={(e) => void updateSharing("share_audience_demographics", e.target.checked)} className="mt-0.5 accent-indigo-500" />
+            <span>Share audience demographics</span>
+          </label>
+          <label className="flex items-start gap-3 text-sm text-zinc-200">
+            <input type="checkbox" checked={Boolean(account.share_content_performance)} onChange={(e) => void updateSharing("share_content_performance", e.target.checked)} className="mt-0.5 accent-indigo-500" />
+            <span>Share recent post and Reel performance</span>
           </label>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-zinc-500">
             <span>Status: {account.sync_status || "Connected"}</span>

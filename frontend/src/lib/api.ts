@@ -51,7 +51,7 @@ export const api = {
   getInstagramAccount: () => fetchWithAuth<any>("/instagram/me"),
   getInstagramAnalytics: () => fetchWithAuth<any>("/instagram/me/analytics"),
   syncInstagram: () => fetchWithAuth<any>("/instagram/me/sync", { method: "POST" }),
-  updateInstagramVisibility: (data: { discoverable: boolean; shareInsights: boolean }) =>
+  updateInstagramVisibility: (data: { discoverable: boolean; shareFollowers: boolean; shareReach: boolean; shareAudience: boolean; shareContent: boolean }) =>
     fetchWithAuth<void>("/instagram/me/visibility", { method: "PATCH", body: JSON.stringify(data) }),
   disconnectInstagram: () => fetchWithAuth<void>("/instagram/me", { method: "DELETE" }),
   searchInstagramCreators: (query: string) =>

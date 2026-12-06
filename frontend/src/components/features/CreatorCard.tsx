@@ -55,10 +55,10 @@ export function CreatorCard({ creator }: CreatorCardProps) {
               </div>
             </div>
             <div>
-              <span className="text-zinc-500 block">Engagement</span>
+              <span className="text-zinc-500 block">Creator-listed rate</span>
               <div className="flex items-center gap-1 font-semibold text-emerald-400 mt-0.5">
                 <TrendingUp className="h-3.5 w-3.5" />
-                {creator.engagementRate || 0}%
+                {creator.engagementRate > 0 ? `${creator.engagementRate}%` : "Not provided"}
               </div>
             </div>
           </div>

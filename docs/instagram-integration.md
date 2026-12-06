@@ -10,10 +10,10 @@ New Meta apps use Instagram API with Unified Login (Facebook Login for Business)
 2. Copy the configuration ID. Register `https://<backend-host>/api/v1/instagram/callback` as its redirect URL. For this deployment: `https://hyperniche-402u.onrender.com/api/v1/instagram/callback`.
 3. Set `INSTAGRAM_APP_ID` and `INSTAGRAM_APP_SECRET` to the Meta app's credentials, and set `INSTAGRAM_LOGIN_CONFIG_ID` to the configuration ID. Also set `INSTAGRAM_REDIRECT_URI`, `FRONTEND_URL`, and `INSTAGRAM_TOKEN_ENCRYPTION_KEY` on the existing backend deployment. The encryption key must be base64 for exactly 32 random bytes; keep it stable and backed up because losing it makes stored tokens unreadable.
 4. Redeploy the existing backend. In development mode, the Instagram account must be added as an app tester and the invitation accepted. For creators outside app roles, complete required App Review and advanced access before onboarding them.
-5. Apply `database/migrations/V5__instagram_creator_integration.sql` once to the same Supabase PostgreSQL project Hyperniche already uses. Ensure the backend connects with its trusted database role, not the browser anon key.
-6. Creators connect from **Profile → Instagram account**. Discovery and sharing of summary insights are separate opt-ins and default off. Disconnect removes the stored token and synced history.
+5. Apply `database/migrations/V5__instagram_creator_integration.sql`, then `database/migrations/V6__instagram_creator_sharing.sql`, to the same Supabase PostgreSQL project Hyperniche already uses. Ensure the backend connects with its trusted database role, not the browser anon key.
+6. Creators connect from **Profile → Instagram account**. Profile discovery, follower counts, account insights, audience demographics, and post/Reel performance each have separate opt-ins and default off. Disconnect deletes the stored token and synced history.
 
-Instagram only returns fields/insights permitted for the connected professional account, granted scopes, API version, app access level, and account eligibility. Some demographic and media insights are unavailable for some accounts. The dashboard therefore shows metrics only when Meta returns them.
+Instagram only returns fields/insights permitted for the connected professional account, granted scopes, API version, app access level, and account eligibility. Meta may return an empty result rather than zero when data is unavailable; some follower and demographic metrics have account-size thresholds. The dashboard preserves missing values as unavailable, rather than converting them to zero. The calculated engagement rate is the average likes plus comments across recently synced media divided by current followers, multiplied by 100. The aggregate 90-day interaction count remains a separate metric; neither is presented as supplied by Meta.
 
 ## Scheduling and n8n
 
@@ -26,6 +26,17 @@ Set the backend's `N8N_INSTAGRAM_RETRY_WEBHOOK_URL` to the n8n production webhoo
 
 To enable Meta webhooks, configure the same callback URL with the Meta app, set `INSTAGRAM_WEBHOOK_VERIFY_TOKEN`, subscribe only to supported Instagram fields, and provide Meta's app secret to validate `X-Hub-Signature-256`. Webhook events trigger a backend sync; the scheduled sync remains the recovery path for missed events.
 
+## API endpoints
+
+- `POST /api/v1/instagram/connect` — creator-only; returns the Meta authorization URL.
+- `GET /api/v1/instagram/callback` — validates one-time OAuth state and stores the account/token server-side.
+- `GET /api/v1/instagram/me` and `GET /api/v1/instagram/me/analytics` — creator's own connection and analytics.
+- `POST /api/v1/instagram/me/sync` — creator-only manual refresh.
+- `PATCH /api/v1/instagram/me/visibility` — updates discovery and the four separate analytics-sharing choices.
+- `DELETE /api/v1/instagram/me` — removes the connection and cascades its token, analytics and media snapshots.
+- `GET /api/v1/instagram/search?q=...` and `GET /api/v1/instagram/creators/{creatorId}` — show discoverable profile fields; each analytics group is filtered server-side by consent.
+- `POST /api/v1/instagram/workflow-sync` — n8n-only using `X-Instagram-Workflow-Secret`.
+
 ## Verification and deployment
 
-Build the frontend and run backend tests before deploying. Then deploy backend and frontend code, apply V5 to the existing database, configure Meta/n8n settings, and test with one creator account and one brand account. Confirm a creator can connect, sync, disconnect, and opt into discovery; confirm a brand can search and see only opted-in profile data; confirm turning off discovery hides the profile and turning off insights hides summary metrics. Live OAuth, webhook delivery, token refresh, and Meta App Review require configured Meta credentials and eligible test accounts.
+Build the frontend and run backend tests before deploying. Then deploy backend and frontend code, apply V5 and V6 to the existing database, configure Meta/n8n settings, and test with two creator accounts and one brand account. Confirm each creator's account remains isolated; test all consent toggles and their immediate removal from brand profile/search responses; confirm disconnect cascades the linked data. Live OAuth, webhook delivery, token revocation, and Meta App Review require configured Meta credentials and eligible test accounts.

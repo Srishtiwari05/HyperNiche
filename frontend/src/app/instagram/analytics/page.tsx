@@ -90,10 +90,10 @@ function InstagramAnalyticsContent() {
     ["Views", formatNumber(metrics.views), "Instagram API view metric"],
     ["Interactions", formatNumber(metrics.total_interactions), "Account total for the last 90 days"],
     ["Accounts engaged", formatNumber(metrics.accounts_engaged), "Unique engaged accounts when available"],
-    ["Engagement rate", typeof metrics.engagement_rate === "number" ? `${metrics.engagement_rate}%` : "—", "Interactions divided by current followers"],
+    ["Calculated engagement rate", typeof metrics.calculated_engagement_rate === "number" ? `${metrics.calculated_engagement_rate}%` : "—", "Average recent-post likes + comments ÷ current followers × 100; calculated by Hyperniche"],
   ];
-  const audience = metrics.follower_demographics ?? metrics.engaged_audience_demographics ?? metrics.reached_audience_demographics;
-  const hasAudience = Array.isArray(audience) || (typeof audience === "object" && audience !== null);
+  const audience = Object.fromEntries(Object.entries(metrics).filter(([name]) => name.includes("_demographics")));
+  const hasAudience = Object.keys(audience).length > 0;
 
   return (
     <div className="space-y-6 motion-fade-up">
@@ -127,7 +127,7 @@ function InstagramAnalyticsContent() {
       </section>}
 
       <section className="space-y-3">
-        <div><h2 className="text-lg font-bold text-white">Recent posts and Reels</h2><p className="text-xs text-zinc-400">Latest six items and metrics that Instagram makes available.</p></div>
+        <div><h2 className="text-lg font-bold text-white">Recent posts and Reels</h2><p className="text-xs text-zinc-400">Latest 12 items and metrics that Instagram makes available.</p></div>
         {data.media?.length ? <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
           {data.media.map((item) => <article key={item.mediaId} className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/60">
             {item.thumbnailUrl && <img src={item.thumbnailUrl} alt="Instagram post thumbnail" loading="lazy" className="aspect-video w-full object-cover bg-zinc-800" />}
