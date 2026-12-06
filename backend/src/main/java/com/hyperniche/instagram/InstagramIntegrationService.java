@@ -404,7 +404,7 @@ public class InstagramIntegrationService {
                 JsonNode accountInsights = graphGet("/" + instagramUserId + "/insights", Map.of(
                         "metric", "reach,views,accounts_engaged,total_interactions",
                         "period", "day", "metric_type", "total_value",
-                        "since", Long.toString(now.minus(30, ChronoUnit.DAYS).getEpochSecond()),
+                        "since", Long.toString(now.minus(29, ChronoUnit.DAYS).getEpochSecond()),
                         "until", Long.toString(now.getEpochSecond()), "access_token", token));
                 addLatestMetrics(metrics, accountInsights.path("data"));
             } catch (RuntimeException ex) {
