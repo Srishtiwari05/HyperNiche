@@ -176,7 +176,7 @@ function CreatorsPageContent() {
                 <p className="mt-4 line-clamp-2 text-xs text-zinc-400">{creator.instagramBio || creator.bio || "Instagram creator"}</p>
                 <div className="mt-4 flex items-center justify-between text-xs"><span className="text-zinc-500">Followers</span><strong className="text-zinc-200">{creator.followersCount == null ? "Not shared" : Number(creator.followersCount).toLocaleString("en-IN")}</strong></div>
                 {creator.insights?.reach != null && <div className="mt-1 flex items-center justify-between text-xs"><span className="text-zinc-500">Recent reach</span><strong className="text-zinc-200">{Number(creator.insights.reach).toLocaleString("en-IN")}</strong></div>}
-                {creator.insights?.total_interactions != null && <div className="mt-1 flex items-center justify-between text-xs"><span className="text-zinc-500">Interactions · 90 days</span><strong className="text-zinc-200">{Number(creator.insights.total_interactions).toLocaleString("en-IN")}</strong></div>}
+                {creator.insights?.total_interactions != null && <div className="mt-1 flex items-center justify-between text-xs"><span className="text-zinc-500">Interactions · 30 days</span><strong className="text-zinc-200">{Number(creator.insights.total_interactions).toLocaleString("en-IN")}</strong></div>}
               </Link>)}
             </div>
           ) : !searchError ? <div className="rounded-xl border border-dashed border-zinc-800 p-8 text-center text-sm text-zinc-400">No discoverable creators match “{search.trim()}”.</div> : null}
