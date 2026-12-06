@@ -198,7 +198,7 @@ function CreatorProfileContent() {
         <h2 className="font-bold text-white">Shared Instagram insights</h2>
         <p className="mt-1 text-xs text-zinc-500">API-synced metrics the creator chose to share.</p>
         <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
-          {Object.entries(metrics).filter(([, value]) => typeof value === "number").map(([key, value]) => <div key={key} className="rounded-xl border border-zinc-800 p-4"><dt className="text-xs capitalize text-zinc-500">{key === "total_interactions" ? "Instagram interactions · 30 days" : key.replaceAll("_", " ")}</dt><dd className="mt-1 font-semibold text-white">{key === "calculated_engagement_rate" ? `${Number(value)}%` : Number(value).toLocaleString("en-IN")}</dd></div>)}
+          {Object.entries(metrics).filter(([, value]) => typeof value === "number").map(([key, value]) => <div key={key} className="rounded-xl border border-zinc-800 p-4"><dt className="text-xs capitalize text-zinc-500">{key === "total_interactions" ? "Instagram interactions · 24 hours" : key.replaceAll("_", " ")}</dt><dd className="mt-1 font-semibold text-white">{key === "calculated_engagement_rate" ? `${Number(value)}%` : Number(value).toLocaleString("en-IN")}</dd></div>)}
         </dl>
         {Object.entries(metrics).filter(([key, value]) => key.includes("_demographics") && typeof value === "object" && value !== null).map(([key, value]) => <div key={key} className="mt-4"><h3 className="text-sm font-semibold capitalize text-zinc-300">{key.replaceAll("_", " ")}</h3><pre className="mt-2 overflow-x-auto whitespace-pre-wrap text-xs text-zinc-400">{JSON.stringify(value, null, 2)}</pre></div>)}
       </section>}
