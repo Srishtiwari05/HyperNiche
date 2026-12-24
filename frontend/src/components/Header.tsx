@@ -71,8 +71,8 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <>
       <header className="sticky top-0 z-40 bg-[var(--header-bg)] backdrop-blur-md border-b border-[var(--border-primary)] transition-colors">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-[68px] sm:h-[76px] gap-2 sm:gap-8 min-w-0">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-16 sm:h-[68px] gap-2 lg:gap-4 min-w-0">
             <div className="flex flex-col items-start justify-center shrink-0">
               <button
                 onClick={() => {
@@ -81,59 +81,59 @@ export const Header: React.FC<HeaderProps> = ({
                 }}
                 className="flex items-center gap-1.5 focus:outline-none group text-left cursor-pointer"
               >
-                <span className="text-xl sm:text-2xl font-black tracking-tight text-[var(--text-primary)] font-['Archivo'] leading-none">
+                <span className="text-lg sm:text-xl font-black tracking-tight text-[var(--text-primary)] font-['Archivo'] leading-none">
                   Hyperniche<span className="text-[var(--accent)]">.</span>
                 </span>
               </button>
-              <div className="flex items-center gap-1 text-[10px] sm:text-[11px] font-medium text-[var(--text-muted)] mt-1 tracking-normal select-none">
+              <div className="flex items-center gap-1 text-[10px] font-medium text-[var(--text-muted)] mt-0.5 tracking-normal select-none">
                 {role === 'business' ? (
                   <>
                     <Building2 className="w-3 h-3 text-[var(--accent)] shrink-0" />
-                    <span>Business owner</span>
+                    <span>Business</span>
                   </>
                 ) : (
                   <>
                     <Sparkles className="w-3 h-3 text-[var(--accent)] shrink-0" />
-                    <span>Content creator</span>
+                    <span>Creator</span>
                   </>
                 )}
               </div>
             </div>
 
-            <nav className="hidden md:flex items-center space-x-1 lg:space-x-2 shrink-0">
+            <nav className="hidden lg:flex items-center gap-1 min-w-0">
               <button
                 onClick={() => setCurrentTab('browse')}
-                className={`px-3 py-1.5 text-xs font-semibold rounded-xl whitespace-nowrap transition-colors ${
+                className={`px-2.5 py-1.5 text-xs font-semibold rounded-xl whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   currentTab === 'browse'
                     ? 'bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--border-primary)]/40'
                 }`}
               >
-                {role === 'business' ? 'Browse creators' : 'Browse deals'}
+                Browse
               </button>
 
               {role === 'business' && (
                 <>
                   <button
                     onClick={() => setCurrentTab('my-campaigns')}
-                    className={`px-3 py-1.5 text-xs font-semibold rounded-xl whitespace-nowrap shrink-0 transition-colors ${
+                    className={`px-2.5 py-1.5 text-xs font-semibold rounded-xl whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                       currentTab === 'my-campaigns'
                         ? 'bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]'
                         : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--border-primary)]/40'
                     }`}
                   >
-                    My campaigns
+                    Campaigns
                   </button>
 
                   <button
                     onClick={() => setCurrentTab('affiliates')}
-                    className={`px-3 py-1.5 text-xs font-semibold rounded-xl whitespace-nowrap shrink-0 transition-colors ${
+                    className={`px-2.5 py-1.5 text-xs font-semibold rounded-xl whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                       currentTab === 'affiliates'
                         ? 'bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]'
                         : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--border-primary)]/40'
                     }`}
                   >
-                    Affiliate marketing
+                    Affiliates
                   </button>
                 </>
               )}
@@ -141,7 +141,7 @@ export const Header: React.FC<HeaderProps> = ({
               {(role === 'business' || isAdmin) && (
                 <button
                   onClick={() => setCurrentTab('managed-growth')}
-                  className={`px-3 py-1.5 text-xs font-semibold rounded-xl whitespace-nowrap shrink-0 transition-colors ${
+                  className={`px-2.5 py-1.5 text-xs font-semibold rounded-xl whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                     currentTab === 'managed-growth'
                       ? 'bg-[var(--accent)] text-white'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--border-primary)]/40'
@@ -153,15 +153,15 @@ export const Header: React.FC<HeaderProps> = ({
 
               <button
                 onClick={() => setCurrentTab('applications')}
-                className={`px-3 py-1.5 text-xs font-semibold rounded-xl whitespace-nowrap shrink-0 transition-colors relative ${
+                className={`px-2.5 py-1.5 text-xs font-semibold rounded-xl whitespace-nowrap shrink-0 transition-colors relative cursor-pointer ${
                   currentTab === 'applications'
                     ? 'bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--border-primary)]/40'
                 }`}
               >
-                {role === 'business' ? 'Applicants & deals' : 'My applications'}
+                {role === 'business' ? 'Deals' : 'Applications'}
                 {pendingCount > 0 && (
-                  <span className="ml-1.5 inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-[var(--accent)] text-white">
+                  <span className="ml-1 inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-[var(--accent)] text-white">
                     {pendingCount}
                   </span>
                 )}
@@ -169,14 +169,14 @@ export const Header: React.FC<HeaderProps> = ({
 
               <button
                 onClick={handleMessagesClick}
-                className={`px-3 py-1.5 text-xs font-semibold rounded-xl whitespace-nowrap shrink-0 transition-colors flex items-center gap-1.5 ${
+                className={`px-2.5 py-1.5 text-xs font-semibold rounded-xl whitespace-nowrap shrink-0 transition-colors flex items-center gap-1 cursor-pointer ${
                   currentTab === 'messages'
                     ? 'bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--border-primary)]/40'
                 }`}
               >
                 <MessageSquare className="w-3.5 h-3.5" />
-                <span>Messages</span>
+                <span className="hidden xl:inline">Messages</span>
                 {unreadMessagesCount > 0 && (
                   <span className="w-2 h-2 rounded-full bg-[var(--accent)] ring-2 ring-[var(--bg-card)]"></span>
                 )}
@@ -184,24 +184,24 @@ export const Header: React.FC<HeaderProps> = ({
             </nav>
 
             {/* Right Action Icons & User Info */}
-            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               {role === 'business' && onOpenCreateCampaign && (
                 <button
                   onClick={onOpenCreateCampaign}
-                  className="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95 transition-opacity shadow-xs whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95 transition-opacity shadow-xs whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <PlusCircle className="w-3.5 h-3.5" />
-                  <span>Post campaign</span>
+                  <span className="hidden sm:inline">Post campaign</span>
                 </button>
               )}
 
               <button
                 onClick={handleRoleSwitchClick}
                 title={`Switch active role to ${targetRole}`}
-                className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--border-primary)] bg-[var(--bg-card)] text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent)] transition-colors shadow-2xs whitespace-nowrap shrink-0 cursor-pointer"
+                className="hidden sm:flex items-center gap-1.5 p-2 xl:px-2.5 xl:py-1.5 rounded-xl border border-[var(--border-primary)] bg-[var(--bg-card)] text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent)] transition-colors shadow-2xs whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <ArrowRightLeft className="w-3.5 h-3.5 text-[var(--accent)]" />
-                <span>Switch</span>
+                <span className="hidden xl:inline">Switch</span>
               </button>
 
               <ThemeToggle />
@@ -210,27 +210,27 @@ export const Header: React.FC<HeaderProps> = ({
                 <button
                   onClick={() => (onOpenProfile ? onOpenProfile() : setCurrentTab('profile'))}
                   title="View Profile"
-                  className={`flex items-center gap-2 pl-1 pr-2.5 py-1 rounded-xl transition-all cursor-pointer ${
+                  className={`flex items-center gap-2 p-1 2xl:pr-2.5 rounded-xl transition-all cursor-pointer shrink-0 ${
                     currentTab === 'profile'
                       ? 'bg-[var(--border-primary)]/50 border border-[var(--accent)]'
                       : 'hover:bg-[var(--border-primary)]/30 border border-transparent hover:border-[var(--border-primary)]'
                   }`}
                 >
-                  <div className="w-7 h-7 rounded-lg bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center font-bold text-xs border border-[var(--border-primary)] overflow-hidden">
+                  <div className="w-7 h-7 rounded-lg bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center font-bold text-xs border border-[var(--border-primary)] overflow-hidden shrink-0">
                     {userProfile.avatarUrl ? (
                       <img src={userProfile.avatarUrl} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
                     ) : (
                       userProfile.name.charAt(0).toUpperCase()
                     )}
                   </div>
-                  <div className="hidden lg:flex flex-col text-left leading-tight">
+                  <div className="hidden 2xl:flex flex-col text-left leading-tight">
                     <div className="flex items-center gap-1">
-                      <span className="text-xs font-bold text-[var(--text-primary)] truncate max-w-[100px]">
+                      <span className="text-xs font-bold text-[var(--text-primary)] truncate max-w-[90px]">
                         {userProfile.name}
                       </span>
                       <VerificationBadge isVerified={userProfile.isVerified} size="sm" />
                     </div>
-                    <span className="text-[10px] text-[var(--text-muted)] font-mono">
+                    <span className="text-[10px] text-[var(--text-muted)] font-mono truncate max-w-[90px]">
                       {userProfile.handle || '@user'}
                     </span>
                   </div>
@@ -240,7 +240,7 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 onClick={signOut}
                 title="Log out"
-                className="p-2 rounded-xl text-[var(--text-secondary)] hover:text-[var(--accent)] hover:bg-[var(--border-primary)]/30 transition-colors"
+                className="p-2 rounded-xl text-[var(--text-secondary)] hover:text-[var(--accent)] hover:bg-[var(--border-primary)]/30 transition-colors shrink-0 cursor-pointer"
                 aria-label="Log out"
               >
                 <LogOut className="w-4 h-4" />
@@ -251,7 +251,7 @@ export const Header: React.FC<HeaderProps> = ({
                 aria-label="Toggle navigation menu"
                 aria-expanded={isMobileMenuOpen}
                 onClick={() => setIsMobileMenuOpen((value) => !value)}
-                className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-xl border border-[var(--border-primary)] bg-[var(--bg-card)] text-[var(--text-primary)] cursor-pointer"
+                className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-xl border border-[var(--border-primary)] bg-[var(--bg-card)] text-[var(--text-primary)] cursor-pointer shrink-0"
               >
                 <div className="flex flex-col items-center justify-center gap-1">
                   <span className="block w-4 h-0.5 rounded-full bg-current" />
@@ -263,7 +263,7 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
 
           {isMobileMenuOpen && (
-            <div className="md:hidden border-t border-[var(--border-primary)] py-3 space-y-2">
+            <div className="lg:hidden border-t border-[var(--border-primary)] py-3 space-y-2">
               {[
                 { key: 'browse', label: role === 'business' ? 'Browse creators' : 'Browse deals' },
                 ...(role === 'business' ? [

@@ -135,228 +135,235 @@ export const CreateCampaignModal: React.FC<CreateCampaignModalProps> = ({ isOpen
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--modal-overlay)] backdrop-blur-xs animate-in fade-in duration-200">
-      <div className="bg-[var(--bg-card)] border border-[var(--border-primary)] text-[var(--text-primary)] rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-xl transition-colors">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-[var(--modal-overlay)] backdrop-blur-xs">
+      <div className="bg-[var(--bg-card)] border border-[var(--border-primary)] text-[var(--text-primary)] rounded-2xl max-w-3xl w-full max-h-[94dvh] flex flex-col shadow-xl transition-colors overflow-hidden">
         
-        {/* Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-[var(--border-primary)]">
+        {/* Compact sticky header */}
+        <div className="flex items-center justify-between px-4 sm:px-5 py-3 border-b border-[var(--border-primary)] shrink-0">
           <div>
-            <h3 className="text-lg font-bold tracking-tight text-[var(--text-primary)] font-['Archivo']">
+            <h3 className="text-base font-bold tracking-tight text-[var(--text-primary)] font-['Archivo']">
               {isEditing ? 'Edit campaign' : 'Post a brand deal campaign'}
             </h3>
-            <p className="text-xs text-[var(--text-secondary)]">
-              {isEditing ? 'Update your campaign details below' : 'Your opportunity will be visible to vetted creators across India'}
+            <p className="text-[11px] text-[var(--text-secondary)]">
+              {isEditing ? 'Update your campaign details below' : 'Visible to vetted creators across India'}
             </p>
           </div>
           <button
+            type="button"
             onClick={onClose}
+            aria-label="Close modal"
             className="p-1.5 rounded-lg hover:bg-[var(--border-primary)]/40 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        {error && (
-          <div className="my-4 p-3 rounded-xl bg-[var(--badge-pink-bg)] text-[var(--badge-pink-text)] text-xs font-semibold flex items-center gap-2 border border-[var(--border-primary)]">
-            <AlertCircle className="w-4 h-4 shrink-0" />
-            <span>{error}</span>
-          </div>
-        )}
+        <form onSubmit={handleSubmit} className="flex flex-col flex-1 min-h-0">
+          <div className="overflow-y-auto px-4 sm:px-5 py-3 space-y-3 flex-1">
+            {error && (
+              <div className="p-2.5 rounded-xl bg-[var(--badge-pink-bg)] text-[var(--badge-pink-text)] text-xs font-semibold flex items-center gap-2 border border-[var(--border-primary)]">
+                <AlertCircle className="w-4 h-4 shrink-0" />
+                <span>{error}</span>
+              </div>
+            )}
 
-        <form onSubmit={handleSubmit} className="mt-4 space-y-4">
-          {/* Row 1: Campaign title */}
-          <div>
-            <label className="block text-xs font-semibold mb-1 text-[var(--text-primary)]">
-              Campaign title *
-            </label>
-            <input
-              type="text"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              placeholder="e.g. Summer Linen Resort Shirts Showcase"
-              required
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] text-sm text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
-            />
-          </div>
+            {/* 2-column compact desktop grid, stacked on mobile */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {/* Left column: core info */}
+              <div className="space-y-3">
+                <div>
+                  <label className="block text-[11px] font-semibold mb-1 text-[var(--text-primary)]">
+                    Campaign title *
+                  </label>
+                  <input
+                    type="text"
+                    value={title}
+                    onChange={(e) => setTitle(e.target.value)}
+                    placeholder="e.g. Summer Linen Resort Shirts Showcase"
+                    required
+                    className="w-full px-3 py-2 rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] text-sm text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+                  />
+                </div>
 
-          {/* Row 2: Category and Budget on one row */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label className="block text-xs font-semibold mb-1 text-[var(--text-primary)]">
-                Category *
-              </label>
-              <select
-                value={category}
-                onChange={(e) => setCategory(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] text-sm text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] cursor-pointer"
-              >
-                {CATEGORIES.map((cat) => (
-                  <option key={cat.id} value={cat.name}>
-                    {cat.name}
-                  </option>
-                ))}
-              </select>
-            </div>
+                <div className="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label className="block text-[11px] font-semibold mb-1 text-[var(--text-primary)]">
+                      Category *
+                    </label>
+                    <select
+                      value={category}
+                      onChange={(e) => setCategory(e.target.value)}
+                      className="w-full px-2.5 py-2 rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] text-sm text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] cursor-pointer"
+                    >
+                      {CATEGORIES.map((cat) => (
+                        <option key={cat.id} value={cat.name}>
+                          {cat.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
 
-            <div>
-              <label className="block text-xs font-semibold mb-1 text-[var(--text-primary)]">
-                Budget per creator (₹ INR) *
-              </label>
-              <div className="relative">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-[var(--text-muted)]">
-                  ₹
-                </span>
-                <input
-                  type="number"
-                  value={budget}
-                  onChange={(e) => setBudget(e.target.value)}
-                  placeholder="100"
-                  required
-                  step="any"
-                  className="w-full pl-8 pr-3.5 py-2.5 rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] text-sm text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
-                />
+                  <div>
+                    <label className="block text-[11px] font-semibold mb-1 text-[var(--text-primary)]">
+                      Budget (₹ INR) *
+                    </label>
+                    <div className="relative">
+                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-[var(--text-muted)]">
+                        ₹
+                      </span>
+                      <input
+                        type="number"
+                        value={budget}
+                        onChange={(e) => setBudget(e.target.value)}
+                        placeholder="100"
+                        required
+                        step="any"
+                        className="w-full pl-7 pr-2.5 py-2 rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] text-sm text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label className="block text-[11px] font-semibold mb-1 text-[var(--text-primary)]">
+                      Deliverable *
+                    </label>
+                    <input
+                      type="text"
+                      value={contentType}
+                      onChange={(e) => setContentType(e.target.value)}
+                      placeholder="1x Reel + 2x Stories"
+                      required
+                      className="w-full px-2.5 py-2 rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] text-sm text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[11px] font-semibold mb-1 text-[var(--text-primary)]">
+                      Deadline *
+                    </label>
+                    <input
+                      type="date"
+                      value={deadline}
+                      onChange={(e) => setDeadline(e.target.value)}
+                      min={todayStr}
+                      required
+                      className="w-full px-2.5 py-2 rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] text-sm text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] cursor-pointer"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-semibold mb-1 text-[var(--text-primary)]">
+                    Campaign image
+                  </label>
+                  <label className="flex items-center gap-2.5 p-2 rounded-xl border border-dashed border-[var(--border-primary)] bg-[var(--input-bg)] cursor-pointer hover:border-[var(--accent)] transition-colors">
+                    {imagePreview ? (
+                      <img src={imagePreview} alt="Campaign preview" loading="lazy" decoding="async" className="w-10 h-10 rounded-lg object-cover shrink-0" />
+                    ) : (
+                      <span className="w-10 h-10 rounded-lg bg-[var(--bg-card)] border border-[var(--border-primary)] flex items-center justify-center text-[var(--text-muted)] shrink-0">
+                        <ImagePlus className="w-4 h-4" />
+                      </span>
+                    )}
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold text-[var(--text-primary)] truncate">
+                        {imagePreview ? 'Replace image' : 'Upload cover image'}
+                      </p>
+                      <p className="text-[10px] text-[var(--text-muted)]">JPG, PNG or WEBP up to 5 MB</p>
+                    </div>
+                    <input
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp,image/gif"
+                      className="sr-only"
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+                        if (imagePreview && imagePreview.startsWith('blob:')) URL.revokeObjectURL(imagePreview);
+                        setImageFile(file);
+                        setImagePreview(URL.createObjectURL(file));
+                      }}
+                    />
+                  </label>
+                </div>
+              </div>
+
+              {/* Right column: platforms, description, requirements */}
+              <div className="space-y-3">
+                <div>
+                  <div className="flex items-center justify-between mb-1">
+                    <label className="block text-[11px] font-semibold text-[var(--text-primary)]">
+                      Target platform *
+                    </label>
+                    <span className="text-[10px] text-[var(--text-muted)]">
+                      {selectedPlatforms.length} selected
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {TARGET_PLATFORMS.map((plat) => {
+                      const isSelected = selectedPlatforms.includes(plat);
+                      return (
+                        <button
+                          key={plat}
+                          type="button"
+                          onClick={() => togglePlatform(plat)}
+                          className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all cursor-pointer inline-flex items-center gap-1 ${
+                            isSelected
+                              ? 'bg-[var(--accent)] text-white border-[var(--accent)] shadow-2xs font-bold'
+                              : 'bg-[var(--input-bg)] text-[var(--text-secondary)] border-[var(--border-primary)] hover:border-[var(--accent)] hover:text-[var(--text-primary)]'
+                          }`}
+                        >
+                          {isSelected && <Check className="w-3 h-3 shrink-0" />}
+                          <span>{plat}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-semibold mb-1 text-[var(--text-primary)]">
+                    Description & guidelines *
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={description}
+                    onChange={(e) => setDescription(e.target.value)}
+                    placeholder="Creator vibe, key talking points, and visual style..."
+                    required
+                    className="w-full px-3 py-2 rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] text-sm text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] resize-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-semibold mb-1 text-[var(--text-primary)]">
+                    Creator requirements (Optional)
+                  </label>
+                  <input
+                    type="text"
+                    value={requirements}
+                    onChange={(e) => setRequirements(e.target.value)}
+                    placeholder="e.g. Min 15K followers, clean aesthetic"
+                    className="w-full px-3 py-2 rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] text-sm text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+                  />
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Row 3: Deliverable format and Deadline on the next row */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label className="block text-xs font-semibold mb-1 text-[var(--text-primary)]">
-                Deliverable format *
-              </label>
-              <input
-                type="text"
-                value={contentType}
-                onChange={(e) => setContentType(e.target.value)}
-                placeholder="e.g. 1x Reel + 2x Story Slides"
-                required
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] text-sm text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold mb-1 text-[var(--text-primary)]">
-                Submission deadline *
-              </label>
-              <input
-                type="date"
-                value={deadline}
-                onChange={(e) => setDeadline(e.target.value)}
-                min={todayStr}
-                required
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] text-sm text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] cursor-pointer"
-              />
-            </div>
-          </div>
-
-          {/* Row 4: Target platform multi-select chips */}
-          <div>
-            <div className="flex items-center justify-between mb-1.5">
-              <label className="block text-xs font-semibold text-[var(--text-primary)]">
-                Target platform *
-              </label>
-              <span className="text-[11px] text-[var(--text-muted)]">
-                {selectedPlatforms.length} selected (at least 1 required)
-              </span>
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              {TARGET_PLATFORMS.map((plat) => {
-                const isSelected = selectedPlatforms.includes(plat);
-                return (
-                  <button
-                    key={plat}
-                    type="button"
-                    onClick={() => togglePlatform(plat)}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer inline-flex items-center gap-1.5 ${
-                      isSelected
-                        ? 'bg-[var(--accent)] text-white border-[var(--accent)] shadow-2xs font-bold'
-                        : 'bg-[var(--input-bg)] text-[var(--text-secondary)] border-[var(--border-primary)] hover:border-[var(--accent)] hover:text-[var(--text-primary)]'
-                    }`}
-                  >
-                    {isSelected && <Check className="w-3.5 h-3.5 shrink-0" />}
-                    <span>{plat}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div>
-            <label className="block text-xs font-semibold mb-1 text-[var(--text-primary)]">
-              Campaign image
-            </label>
-            <label className="flex items-center gap-3 p-3 rounded-xl border border-dashed border-[var(--border-primary)] bg-[var(--input-bg)] cursor-pointer hover:border-[var(--accent)] transition-colors">
-              {imagePreview ? (
-                <img src={imagePreview} alt="Campaign preview" loading="lazy" decoding="async" className="w-16 h-16 rounded-lg object-cover shrink-0" />
-              ) : (
-                <span className="w-16 h-16 rounded-lg bg-[var(--bg-card)] border border-[var(--border-primary)] flex items-center justify-center text-[var(--text-muted)] shrink-0">
-                  <ImagePlus className="w-5 h-5" />
-                </span>
-              )}
-              <div className="min-w-0">
-                <p className="text-xs font-semibold text-[var(--text-primary)]">
-                  {imagePreview ? 'Replace image' : 'Upload a cover image'}
-                </p>
-                <p className="text-[11px] text-[var(--text-muted)]">Stored permanently. JPG, PNG or WEBP up to 5 MB.</p>
-              </div>
-              <input
-                type="file"
-                accept="image/jpeg,image/png,image/webp,image/gif"
-                className="sr-only"
-                onChange={(e) => {
-                  const file = e.target.files?.[0];
-                  if (!file) return;
-                  if (imagePreview && imagePreview.startsWith('blob:')) URL.revokeObjectURL(imagePreview);
-                  setImageFile(file);
-                  setImagePreview(URL.createObjectURL(file));
-                }}
-              />
-            </label>
-          </div>
-
-          {/* Row 5: Description & Guidelines */}
-          <div>
-            <label className="block text-xs font-semibold mb-1 text-[var(--text-primary)]">
-              Campaign description & guidelines *
-            </label>
-            <textarea
-              rows={3}
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              placeholder="Outline what kind of creator vibe you are seeking, key talking points, and visual style..."
-              required
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] text-sm text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
-            />
-          </div>
-
-          {/* Row 6: Creator requirements (Optional) */}
-          <div>
-            <label className="block text-xs font-semibold mb-1 text-[var(--text-primary)]">
-              Creator requirements (Optional)
-            </label>
-            <input
-              type="text"
-              value={requirements}
-              onChange={(e) => setRequirements(e.target.value)}
-              placeholder="e.g. Minimum 15K Indian followers, clean aesthetic, high engagement rate"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] text-sm text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
-            />
-          </div>
-
-          {/* Footer actions */}
-          <div className="pt-4 border-t border-[var(--border-primary)] flex items-center justify-end gap-3">
+          {/* Sticky footer actions — always instantly reachable */}
+          <div className="px-4 sm:px-5 py-3 border-t border-[var(--border-primary)] bg-[var(--bg-card)] flex items-center justify-end gap-2.5 shrink-0">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2.5 rounded-xl border border-[var(--border-primary)] text-xs font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+              className="px-4 py-2 rounded-xl border border-[var(--border-primary)] text-xs font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-5 py-2.5 rounded-xl bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95 transition-opacity disabled:opacity-50 cursor-pointer shadow-xs"
+              className="px-5 py-2 rounded-xl bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95 transition-opacity disabled:opacity-50 cursor-pointer shadow-xs"
             >
               {isSubmitting ? (isEditing ? 'Saving...' : 'Publishing...') : (isEditing ? 'Save changes' : 'Publish campaign')}
             </button>
