@@ -25,6 +25,7 @@ import { ProfilePage } from './components/ProfilePage';
 import { MessagesInbox } from './components/MessagesInbox';
 import { MyCampaignsView } from './components/MyCampaignsView';
 import { AffiliateMarketingView } from './components/AffiliateMarketingView';
+import { ManagedGrowthView } from './components/ManagedGrowthView';
 import { ManageApplicationsView } from './components/ManageApplicationsView';
 import { MyApplicationsView } from './components/MyApplicationsView';
 import { UserProfile, Campaign, UserRole } from './types';
@@ -39,9 +40,9 @@ const MainAppContent: React.FC = () => {
     if (!currentUser) setPublicScreen('home');
   }, [currentUser?.id]);
 
-  // Navigation tab: 'browse' | 'my-campaigns' | 'affiliates' | 'applications' | 'messages' | 'profile'
+  // Navigation tab: 'browse' | 'my-campaigns' | 'affiliates' | 'managed-growth' | 'applications' | 'messages' | 'profile'
   const [currentTab, setCurrentTab] = useState<
-    'browse' | 'my-campaigns' | 'affiliates' | 'applications' | 'messages' | 'profile'
+    'browse' | 'my-campaigns' | 'affiliates' | 'managed-growth' | 'applications' | 'messages' | 'profile'
   >('browse');
 
   // Currently viewed user profile (null = own profile)
@@ -219,6 +220,12 @@ const MainAppContent: React.FC = () => {
             <AffiliateMarketingView
               onBrowseCreators={() => scrollToMarketplace('marketplace-section')}
             />
+          </main>
+        )}
+
+        {currentTab === 'managed-growth' && (role === 'business' || String(role).toUpperCase() === 'ADMIN') && (
+          <main>
+            <ManagedGrowthView />
           </main>
         )}
 

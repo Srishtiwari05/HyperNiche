@@ -146,8 +146,17 @@ function InstagramAnalyticsContent() {
 }
 
 export default function InstagramAnalyticsPage() {
-  return <RequireAuth><main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 space-y-6">
-    <div><Link href="/profile" className="text-xs text-indigo-400 hover:text-indigo-300">← Profile settings</Link><h1 className="mt-3 text-3xl font-extrabold text-white">Instagram analytics</h1><p className="mt-1 text-sm text-zinc-400">Authorized account insights for the last 24 hours, recent post performance, and sync history.</p></div>
-    <InstagramAnalyticsContent />
-  </main></RequireAuth>;
+  // shortcut: Instagram analytics temporarily paused; restore <InstagramAnalyticsContent /> to re-enable.
+  return (
+    <RequireAuth>
+      <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+        <div>
+          <Link href="/profile" className="text-xs text-indigo-400 hover:text-indigo-300">← Profile settings</Link>
+          <h1 className="mt-3 text-3xl font-extrabold text-white">Instagram analytics</h1>
+          <p className="mt-1 text-sm text-zinc-400">Instagram integration is temporarily paused. It will be re-enabled soon.</p>
+        </div>
+        {/* <InstagramAnalyticsContent /> */}
+      </main>
+    </RequireAuth>
+  );
 }

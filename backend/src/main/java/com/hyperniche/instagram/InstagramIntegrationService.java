@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.scheduling.annotation.Async;
@@ -64,8 +65,7 @@ public class InstagramIntegrationService {
             @Value("${instagram.api-version:v27.0}") String apiVersion,
             @Value("${instagram.webhook-verify-token:}") String webhookVerifyToken,
             @Value("${instagram.workflow-secret:}") String workflowSecret,
-            @Value("${instagram.n8n-webhook-url:}") String n8nWebhookUrl
-    ) {
+            @Value("${instagram.n8n-webhook-url:}") String n8nWebhookUrl) {
         this.jdbc = jdbc;
         this.json = json;
         this.cipher = cipher;
@@ -85,7 +85,8 @@ public class InstagramIntegrationService {
         String state = newState();
         jdbc.update("DELETE FROM instagram_oauth_states WHERE expires_at < NOW()");
         jdbc.update("INSERT INTO instagram_oauth_states (state_hash, user_id, expires_at) VALUES (?, ?, ?)",
-                sha256(state), userId, OffsetDateTime.ofInstant(Instant.now().plus(10, ChronoUnit.MINUTES), ZoneOffset.UTC));
+                sha256(state), userId,
+                OffsetDateTime.ofInstant(Instant.now().plus(10, ChronoUnit.MINUTES), ZoneOffset.UTC));
 
         return UriComponentsBuilder.fromUriString("https://www.facebook.com/" + apiVersion + "/dialog/oauth")
                 .queryParam("client_id", appId)
@@ -102,31 +103,38 @@ public class InstagramIntegrationService {
         if (code == null || code.isBlank() || state == null || state.isBlank()) {
             throw new IllegalArgumentException("Instagram authorization was not completed.");
         }
-        List<UUID> owners = jdbc.query("SELECT user_id FROM instagram_oauth_states WHERE state_hash = ? AND expires_at > NOW()",
+        List<UUID> owners = jdbc.query(
+                "SELECT user_id FROM instagram_oauth_states WHERE state_hash = ? AND expires_at > NOW()",
                 (rs, row) -> rs.getObject("user_id", UUID.class), sha256(state));
         jdbc.update("DELETE FROM instagram_oauth_states WHERE state_hash = ?", sha256(state));
-        if (owners.isEmpty()) throw new IllegalArgumentException("Instagram sign-in expired. Please connect again.");
+        if (owners.isEmpty())
+            throw new IllegalArgumentException("Instagram sign-in expired. Please connect again.");
 
         JsonNode tokenResponse = exchangeMetaCode(code);
         String token = requiredText(tokenResponse, "access_token");
         long expiresIn = tokenResponse.path("expires_in").asLong(3_153_600_000L);
         JsonNode accounts = graphGet("/me/assigned_instagram_accounts", Map.of(
-                "fields", "id,username,name,account_type,profile_picture_url,biography,followers_count,follows_count,media_count",
+                "fields",
+                "id,username,name,account_type,profile_picture_url,biography,followers_count,follows_count,media_count",
                 "access_token", token));
         JsonNode data = accounts.path("data");
         if (!data.isArray() || data.isEmpty()) {
-            throw new IllegalStateException("Meta did not return an Instagram professional account. Check that the account is included in the login configuration.");
+            throw new IllegalStateException(
+                    "Meta did not return an Instagram professional account. Check that the account is included in the login configuration.");
         }
         if (data.size() > 1) {
-            throw new IllegalStateException("More than one Instagram account was authorized. Configure one Instagram account and reconnect.");
+            throw new IllegalStateException(
+                    "More than one Instagram account was authorized. Configure one Instagram account and reconnect.");
         }
         JsonNode profile = data.get(0);
         String instagramUserId = text(profile, "id", text(profile, "user_id", null));
         String username = text(profile, "username", null);
-        if (instagramUserId == null || username == null) throw new IllegalStateException("Instagram did not return the connected profile.");
+        if (instagramUserId == null || username == null)
+            throw new IllegalStateException("Instagram did not return the connected profile.");
         if (!jdbc.query("SELECT user_id FROM instagram_connections WHERE instagram_user_id = ? AND user_id <> ?",
                 (rs, row) -> rs.getObject("user_id", UUID.class), instagramUserId, owners.get(0)).isEmpty()) {
-            throw new IllegalStateException("This Instagram account is already connected to another Hyperniche creator.");
+            throw new IllegalStateException(
+                    "This Instagram account is already connected to another Hyperniche creator.");
         }
 
         jdbc.update("""
@@ -146,7 +154,8 @@ public class InstagramIntegrationService {
                 """, owners.get(0), instagramUserId, username, text(profile, "name", null),
                 text(profile, "account_type", null), text(profile, "profile_picture_url", null),
                 text(profile, "biography", null), number(profile, "followers_count"), number(profile, "follows_count"),
-                number(profile, "media_count"), cipher.encrypt(token), OffsetDateTime.ofInstant(Instant.now().plusSeconds(expiresIn), ZoneOffset.UTC));
+                number(profile, "media_count"), cipher.encrypt(token),
+                OffsetDateTime.ofInstant(Instant.now().plusSeconds(expiresIn), ZoneOffset.UTC));
         syncOne(owners.get(0));
     }
 
@@ -158,7 +167,8 @@ public class InstagramIntegrationService {
                        sync_status, last_sync_error, token_expires_at
                 FROM instagram_connections WHERE user_id = ?
                 """, userId);
-        if (rows.isEmpty()) return Map.of("connected", false);
+        if (rows.isEmpty())
+            return Map.of("connected", false);
         Map<String, Object> response = new LinkedHashMap<>(rows.get(0));
         response.put("connected", true);
         return response;
@@ -166,14 +176,16 @@ public class InstagramIntegrationService {
 
     public Map<String, Object> getMyAnalytics(UUID userId) {
         Map<String, Object> response = new LinkedHashMap<>(getMyAccount(userId));
-        if (!Boolean.TRUE.equals(response.get("connected"))) return response;
+        if (!Boolean.TRUE.equals(response.get("connected")))
+            return response;
         response.put("history", jdbc.query("""
                 SELECT captured_at, CAST(metrics_json AS TEXT) AS metrics_json
                 FROM instagram_analytics_snapshots WHERE user_id = ? ORDER BY captured_at DESC LIMIT 90
-                """, (rs, row) -> snapshot(rs.getTimestamp("captured_at").toInstant(), rs.getString("metrics_json")), userId));
+                """, (rs, row) -> snapshot(rs.getTimestamp("captured_at").toInstant(), rs.getString("metrics_json")),
+                userId));
         response.put("media", jdbc.query("""
                 SELECT media_id, media_type, permalink, thumbnail_url, published_at,
-                       CAST(metrics_json AS TEXT) AS metrics_json
+                    CAST(metrics_json AS TEXT) AS metrics_json
                 FROM instagram_media_snapshots WHERE user_id = ? ORDER BY published_at DESC NULLS LAST LIMIT 12
                 """, (rs, row) -> {
             Map<String, Object> item = new LinkedHashMap<>();
@@ -181,98 +193,113 @@ public class InstagramIntegrationService {
             item.put("mediaType", rs.getString("media_type"));
             item.put("permalink", rs.getString("permalink"));
             item.put("thumbnailUrl", rs.getString("thumbnail_url"));
-            item.put("publishedAt", rs.getTimestamp("published_at") == null ? null : rs.getTimestamp("published_at").toInstant());
+            item.put("publishedAt",
+                    rs.getTimestamp("published_at") == null ? null : rs.getTimestamp("published_at").toInstant());
             item.put("metrics", parseJson(rs.getString("metrics_json")));
             return item;
         }, userId));
         response.put("history", ((List<Map<String, Object>>) response.get("history")).stream().sorted(
                 java.util.Comparator.comparing(item -> (Instant) item.get("capturedAt"))).toList());
-        response.put("latest", ((List<Map<String, Object>>) response.get("history")).stream().reduce((first, second) -> second).orElse(Map.of()));
+        response.put("latest", ((List<Map<String, Object>>) response.get("history")).stream()
+                .reduce((first, second) -> second).orElse(Map.of()));
         return response;
     }
 
     public List<Map<String, Object>> search(String query) {
         String term = query == null ? "" : query.trim().toLowerCase().replace("%", "").replace("_", "");
-        if (term.length() < 2) return List.of();
+        if (term.length() < 2)
+            return List.of();
         String pattern = "%" + term + "%";
-        return jdbc.query("""
-                SELECT u.id AS creator_id, u.display_name, u.avatar_url, u.bio,
-                       i.username, i.name AS instagram_name, i.account_type,
-                       i.profile_picture_url, i.biography, i.followers_count, i.follows_count,
-                       i.media_count, i.share_followers, i.share_account_metrics,
-                       i.share_audience_demographics, i.share_content_performance, i.last_synced_at, i.sync_status,
-                       c.niche, c.engagement_rate,
-                       c.rate_reel_inr, c.rate_post_inr, c.rate_story_inr, c.rate_video_inr,
-                       CASE WHEN i.share_content_performance THEN (
-                           SELECT AVG((m.metrics_json->>'views')::numeric) FROM instagram_media_snapshots m
-                           WHERE m.user_id = i.user_id AND UPPER(m.media_type) IN ('REEL', 'REELS')
-                             AND jsonb_typeof(m.metrics_json->'views') = 'number'
-                       ) ELSE NULL END AS average_reel_views,
-                       (SELECT CAST(s.metrics_json AS TEXT) FROM instagram_analytics_snapshots s
-                        WHERE s.user_id = i.user_id ORDER BY s.captured_at DESC LIMIT 1) AS metrics_json
-                FROM instagram_connections i
-                JOIN users u ON u.id = i.user_id
-                LEFT JOIN creator_profiles c ON c.user_id = i.user_id
-                WHERE i.discoverable = TRUE
-                  AND (LOWER(u.display_name) LIKE ? OR LOWER(i.username) LIKE ? OR LOWER(COALESCE(c.instagram_handle, '')) LIKE ?)
-                ORDER BY i.followers_count DESC LIMIT 30
-                """, (rs, row) -> {
-            Map<String, Object> result = new LinkedHashMap<>();
-            result.put("creatorId", rs.getObject("creator_id", UUID.class));
-            result.put("displayName", rs.getString("display_name"));
-            result.put("avatarUrl", rs.getString("avatar_url"));
-            result.put("bio", rs.getString("bio"));
-            result.put("instagramUsername", rs.getString("username"));
-            result.put("instagramName", rs.getString("instagram_name"));
-            result.put("accountType", rs.getString("account_type"));
-            result.put("profilePictureUrl", rs.getString("profile_picture_url"));
-            result.put("instagramBio", rs.getString("biography"));
-            result.put("followersCount", rs.getBoolean("share_followers") ? rs.getObject("followers_count", Integer.class) : null);
-            result.put("followsCount", rs.getBoolean("share_followers") ? rs.getObject("follows_count", Integer.class) : null);
-            result.put("mediaCount", rs.getBoolean("share_content_performance") ? rs.getObject("media_count", Integer.class) : null);
-            result.put("averageReelViews", rs.getBigDecimal("average_reel_views"));
-            result.put("instagramConnected", true);
-            result.put("instagramSyncStatus", rs.getString("sync_status"));
-            result.put("lastSyncedAt", rs.getTimestamp("last_synced_at") == null ? null : rs.getTimestamp("last_synced_at").toInstant());
-            result.put("shareFollowers", rs.getBoolean("share_followers"));
-            result.put("shareAccountMetrics", rs.getBoolean("share_account_metrics"));
-            result.put("shareAudienceDemographics", rs.getBoolean("share_audience_demographics"));
-            result.put("shareContentPerformance", rs.getBoolean("share_content_performance"));
-            result.put("niche", rs.getString("niche"));
-            result.put("engagementRate", rs.getBigDecimal("engagement_rate"));
-            result.put("rateReelInr", rs.getBigDecimal("rate_reel_inr"));
-            result.put("ratePostInr", rs.getBigDecimal("rate_post_inr"));
-            result.put("rateStoryInr", rs.getBigDecimal("rate_story_inr"));
-            result.put("rateVideoInr", rs.getBigDecimal("rate_video_inr"));
-            result.put("insights", sharedMetrics(parseJson(rs.getString("metrics_json")),
-                    rs.getBoolean("share_followers"), rs.getBoolean("share_account_metrics"),
-                    rs.getBoolean("share_audience_demographics")));
-            return result;
-        }, pattern, pattern, pattern);
+        return jdbc.query(
+                """
+                        SELECT u.id AS creator_id, u.display_name, u.avatar_url, u.bio,
+                               i.username, i.name AS instagram_name, i.account_type,
+                               i.profile_picture_url, i.biography, i.followers_count, i.follows_count,
+                               i.media_count, i.share_followers, i.share_account_metrics,
+                               i.share_audience_demographics, i.share_content_performance, i.last_synced_at, i.sync_status,
+                               c.niche, c.engagement_rate,
+                               c.rate_reel_inr, c.rate_post_inr, c.rate_story_inr, c.rate_video_inr,
+                               CASE WHEN i.share_content_performance THEN (
+                                   SELECT AVG((m.metrics_json->>'views')::numeric) FROM instagram_media_snapshots m
+                                   WHERE m.user_id = i.user_id AND UPPER(m.media_type) IN ('REEL', 'REELS')
+                                     AND jsonb_typeof(m.metrics_json->'views') = 'number'
+                               ) ELSE NULL END AS average_reel_views,
+                               (SELECT CAST(s.metrics_json AS TEXT) FROM instagram_analytics_snapshots s
+                                WHERE s.user_id = i.user_id ORDER BY s.captured_at DESC LIMIT 1) AS metrics_json
+                        FROM instagram_connections i
+                        JOIN users u ON u.id = i.user_id
+                        LEFT JOIN creator_profiles c ON c.user_id = i.user_id
+                        WHERE i.discoverable = TRUE
+                          AND (LOWER(u.display_name) LIKE ? OR LOWER(i.username) LIKE ? OR LOWER(COALESCE(c.instagram_handle, '')) LIKE ?)
+                        ORDER BY i.followers_count DESC LIMIT 30
+                        """,
+                (rs, row) -> {
+                    Map<String, Object> result = new LinkedHashMap<>();
+                    result.put("creatorId", rs.getObject("creator_id", UUID.class));
+                    result.put("displayName", rs.getString("display_name"));
+                    result.put("avatarUrl", rs.getString("avatar_url"));
+                    result.put("bio", rs.getString("bio"));
+                    result.put("instagramUsername", rs.getString("username"));
+                    result.put("instagramName", rs.getString("instagram_name"));
+                    result.put("accountType", rs.getString("account_type"));
+                    result.put("profilePictureUrl", rs.getString("profile_picture_url"));
+                    result.put("instagramBio", rs.getString("biography"));
+                    result.put("followersCount",
+                            rs.getBoolean("share_followers") ? rs.getObject("followers_count", Integer.class) : null);
+                    result.put("followsCount",
+                            rs.getBoolean("share_followers") ? rs.getObject("follows_count", Integer.class) : null);
+                    result.put("mediaCount",
+                            rs.getBoolean("share_content_performance") ? rs.getObject("media_count", Integer.class)
+                                    : null);
+                    result.put("averageReelViews", rs.getBigDecimal("average_reel_views"));
+                    result.put("instagramConnected", true);
+                    result.put("instagramSyncStatus", rs.getString("sync_status"));
+                    result.put("lastSyncedAt", rs.getTimestamp("last_synced_at") == null ? null
+                            : rs.getTimestamp("last_synced_at").toInstant());
+                    result.put("shareFollowers", rs.getBoolean("share_followers"));
+                    result.put("shareAccountMetrics", rs.getBoolean("share_account_metrics"));
+                    result.put("shareAudienceDemographics", rs.getBoolean("share_audience_demographics"));
+                    result.put("shareContentPerformance", rs.getBoolean("share_content_performance"));
+                    result.put("niche", rs.getString("niche"));
+                    result.put("engagementRate", rs.getBigDecimal("engagement_rate"));
+                    result.put("rateReelInr", rs.getBigDecimal("rate_reel_inr"));
+                    result.put("ratePostInr", rs.getBigDecimal("rate_post_inr"));
+                    result.put("rateStoryInr", rs.getBigDecimal("rate_story_inr"));
+                    result.put("rateVideoInr", rs.getBigDecimal("rate_video_inr"));
+                    result.put("insights", sharedMetrics(parseJson(rs.getString("metrics_json")),
+                            rs.getBoolean("share_followers"), rs.getBoolean("share_account_metrics"),
+                            rs.getBoolean("share_audience_demographics")));
+                    return result;
+                }, pattern, pattern, pattern);
     }
 
     public Map<String, Object> getPublicProfile(UUID creatorId) {
         List<Map<String, Object>> results = searchByCreator(creatorId);
-        if (results.isEmpty()) throw new IllegalArgumentException("This creator has not shared an Instagram profile.");
+        if (results.isEmpty())
+            throw new IllegalArgumentException("This creator has not shared an Instagram profile.");
         Map<String, Object> profile = results.get(0);
-        if (Boolean.TRUE.equals(profile.get("shareContentPerformance"))) profile.put("media", getSharedMedia(creatorId));
+        if (Boolean.TRUE.equals(profile.get("shareContentPerformance")))
+            profile.put("media", getSharedMedia(creatorId));
         return profile;
     }
 
     private List<Map<String, Object>> getSharedMedia(UUID creatorId) {
-        return jdbc.query("""
-                SELECT media_id, media_type, permalink, thumbnail_url, published_at, CAST(metrics_json AS TEXT) AS metrics_json
-                FROM instagram_media_snapshots WHERE user_id = ? ORDER BY published_at DESC NULLS LAST LIMIT 12
-                """, (rs, row) -> {
-            Map<String, Object> media = new LinkedHashMap<>();
-            media.put("mediaId", rs.getString("media_id"));
-            media.put("mediaType", rs.getString("media_type"));
-            media.put("permalink", rs.getString("permalink"));
-            media.put("thumbnailUrl", rs.getString("thumbnail_url"));
-            media.put("publishedAt", rs.getTimestamp("published_at") == null ? null : rs.getTimestamp("published_at").toInstant());
-            media.put("metrics", parseJson(rs.getString("metrics_json")));
-            return media;
-        }, creatorId);
+        return jdbc.query(
+                """
+                        SELECT media_id, media_type, permalink, thumbnail_url, published_at, CAST(metrics_json AS TEXT) AS metrics_json
+                        FROM instagram_media_snapshots WHERE user_id = ? ORDER BY published_at DESC NULLS LAST LIMIT 12
+                        """,
+                (rs, row) -> {
+                    Map<String, Object> media = new LinkedHashMap<>();
+                    media.put("mediaId", rs.getString("media_id"));
+                    media.put("mediaType", rs.getString("media_type"));
+                    media.put("permalink", rs.getString("permalink"));
+                    media.put("thumbnailUrl", rs.getString("thumbnail_url"));
+                    media.put("publishedAt", rs.getTimestamp("published_at") == null ? null
+                            : rs.getTimestamp("published_at").toInstant());
+                    media.put("metrics", parseJson(rs.getString("metrics_json")));
+                    return media;
+                }, creatorId);
     }
 
     private List<Map<String, Object>> searchByCreator(UUID creatorId) {
@@ -305,13 +332,17 @@ public class InstagramIntegrationService {
             result.put("accountType", rs.getString("account_type"));
             result.put("profilePictureUrl", rs.getString("profile_picture_url"));
             result.put("instagramBio", rs.getString("biography"));
-            result.put("followersCount", rs.getBoolean("share_followers") ? rs.getObject("followers_count", Integer.class) : null);
-            result.put("followsCount", rs.getBoolean("share_followers") ? rs.getObject("follows_count", Integer.class) : null);
-            result.put("mediaCount", rs.getBoolean("share_content_performance") ? rs.getObject("media_count", Integer.class) : null);
+            result.put("followersCount",
+                    rs.getBoolean("share_followers") ? rs.getObject("followers_count", Integer.class) : null);
+            result.put("followsCount",
+                    rs.getBoolean("share_followers") ? rs.getObject("follows_count", Integer.class) : null);
+            result.put("mediaCount",
+                    rs.getBoolean("share_content_performance") ? rs.getObject("media_count", Integer.class) : null);
             result.put("averageReelViews", rs.getBigDecimal("average_reel_views"));
             result.put("instagramConnected", true);
             result.put("instagramSyncStatus", rs.getString("sync_status"));
-            result.put("lastSyncedAt", rs.getTimestamp("last_synced_at") == null ? null : rs.getTimestamp("last_synced_at").toInstant());
+            result.put("lastSyncedAt",
+                    rs.getTimestamp("last_synced_at") == null ? null : rs.getTimestamp("last_synced_at").toInstant());
             result.put("shareFollowers", rs.getBoolean("share_followers"));
             result.put("shareAccountMetrics", rs.getBoolean("share_account_metrics"));
             result.put("shareAudienceDemographics", rs.getBoolean("share_audience_demographics"));
@@ -330,27 +361,36 @@ public class InstagramIntegrationService {
     }
 
     public void updateVisibility(UUID userId, boolean discoverable, boolean shareFollowers, boolean shareAccountMetrics,
-                                 boolean shareAudienceDemographics, boolean shareContentPerformance) {
-        int changed = jdbc.update("""
-                UPDATE instagram_connections SET discoverable = ?, share_insights = ?, share_followers = ?,
-                    share_account_metrics = ?, share_audience_demographics = ?, share_content_performance = ?, updated_at = NOW()
-                WHERE user_id = ?
-                """, discoverable, shareFollowers || shareAccountMetrics || shareAudienceDemographics || shareContentPerformance,
+            boolean shareAudienceDemographics, boolean shareContentPerformance) {
+        int changed = jdbc.update(
+                """
+                        UPDATE instagram_connections SET discoverable = ?, share_insights = ?, share_followers = ?,
+                            share_account_metrics = ?, share_audience_demographics = ?, share_content_performance = ?, updated_at = NOW()
+                        WHERE user_id = ?
+                        """,
+                discoverable,
+                shareFollowers || shareAccountMetrics || shareAudienceDemographics || shareContentPerformance,
                 shareFollowers, shareAccountMetrics, shareAudienceDemographics, shareContentPerformance, userId);
-        if (changed == 0) throw new IllegalArgumentException("Connect an Instagram account first.");
+        if (changed == 0)
+            throw new IllegalArgumentException("Connect an Instagram account first.");
     }
 
     static Map<String, Object> sharedMetrics(Object rawMetrics, boolean shareFollowers, boolean shareAccountMetrics,
-                                              boolean shareAudienceDemographics) {
-        if (!(rawMetrics instanceof Map<?, ?> values)) return Map.of();
+            boolean shareAudienceDemographics) {
+        if (!(rawMetrics instanceof Map<?, ?> values))
+            return Map.of();
         Map<String, Object> shared = new LinkedHashMap<>();
         values.forEach((key, value) -> {
-            if (!(key instanceof String name)) return;
+            if (!(key instanceof String name))
+                return;
             boolean followerMetric = name.equals("follower_count") || name.equals("follows_and_unfollows");
             boolean audienceMetric = name.contains("_demographics");
-            boolean accountMetric = Set.of("reach", "views", "accounts_engaged", "total_interactions", "calculated_engagement_rate",
-                    "profile_views", "website_clicks", "profile_links_taps").contains(name);
-            if ((followerMetric && shareFollowers) || (accountMetric && shareAccountMetrics) || (audienceMetric && shareAudienceDemographics)) {
+            boolean accountMetric = Set
+                    .of("reach", "views", "accounts_engaged", "total_interactions", "calculated_engagement_rate",
+                            "profile_views", "website_clicks", "profile_links_taps")
+                    .contains(name);
+            if ((followerMetric && shareFollowers) || (accountMetric && shareAccountMetrics)
+                    || (audienceMetric && shareAudienceDemographics)) {
                 shared.put(name, value);
             }
         });
@@ -375,13 +415,16 @@ public class InstagramIntegrationService {
     }
 
     private void syncOne(UUID userId, boolean notifyOnFailure) {
-        List<Map<String, Object>> rows = jdbc.queryForList("SELECT * FROM instagram_connections WHERE user_id = ?", userId);
-        if (rows.isEmpty()) throw new IllegalArgumentException("No connected Instagram account was found.");
+        List<Map<String, Object>> rows = jdbc.queryForList("SELECT * FROM instagram_connections WHERE user_id = ?",
+                userId);
+        if (rows.isEmpty())
+            throw new IllegalArgumentException("No connected Instagram account was found.");
         Map<String, Object> connection = rows.get(0);
         try {
             String token = cipher.decrypt((String) connection.get("encrypted_access_token"));
             Instant expiresAt = toInstant(connection.get("token_expires_at"));
-            if (expiresAt.isBefore(Instant.now())) throw new IllegalStateException("Instagram token expired; reconnect this account.");
+            if (expiresAt.isBefore(Instant.now()))
+                throw new IllegalStateException("Instagram token expired; reconnect this account.");
 
             String instagramUserId = (String) connection.get("instagram_user_id");
             JsonNode profile = graphGet("/" + instagramUserId, Map.of(
@@ -394,7 +437,8 @@ public class InstagramIntegrationService {
                     """, text(profile, "username", (String) connection.get("username")),
                     text(profile, "name", null), text(profile, "account_type", (String) connection.get("account_type")),
                     text(profile, "profile_picture_url", null), text(profile, "biography", null),
-                    number(profile, "followers_count"), number(profile, "follows_count"), number(profile, "media_count"), userId);
+                    number(profile, "followers_count"), number(profile, "follows_count"),
+                    number(profile, "media_count"), userId);
 
             Map<String, Object> metrics = new LinkedHashMap<>();
             metrics.put("follower_count", number(profile, "followers_count"));
@@ -426,23 +470,31 @@ public class InstagramIntegrationService {
                 partialError = "Recent post insights are unavailable for this account.";
                 log.info("Instagram post metrics unavailable for creator {}", userId);
             }
-            if (engagementRate != null) metrics.put("calculated_engagement_rate", engagementRate);
-            jdbc.update("INSERT INTO instagram_analytics_snapshots (user_id, metrics_json) VALUES (?, CAST(? AS JSONB))",
+            if (engagementRate != null)
+                metrics.put("calculated_engagement_rate", engagementRate);
+            jdbc.update(
+                    "INSERT INTO instagram_analytics_snapshots (user_id, metrics_json) VALUES (?, CAST(? AS JSONB))",
                     userId, toJson(metrics));
-            jdbc.update("UPDATE instagram_connections SET last_synced_at = NOW(), sync_status = ?, last_sync_error = ?, updated_at = NOW() WHERE user_id = ?",
+            jdbc.update(
+                    "UPDATE instagram_connections SET last_synced_at = NOW(), sync_status = ?, last_sync_error = ?, updated_at = NOW() WHERE user_id = ?",
                     partialError == null ? "SYNCED" : "PARTIAL", partialError, userId);
         } catch (RuntimeException ex) {
             String safeError = safeError(ex);
             String normalizedError = safeError.toLowerCase();
             boolean reconnect = normalizedError.contains("token expired") || normalizedError.contains("meta error 190")
                     || normalizedError.contains("meta error 200");
-            jdbc.update("UPDATE instagram_connections SET sync_status = ?, last_sync_error = ?, updated_at = NOW() WHERE user_id = ?",
+            jdbc.update(
+                    "UPDATE instagram_connections SET sync_status = ?, last_sync_error = ?, updated_at = NOW() WHERE user_id = ?",
                     reconnect ? "RECONNECT_REQUIRED" : "SYNC_FAILED", safeError, userId);
-            if (notifyOnFailure) notifyWorkflow(userId, safeError);
+            if (notifyOnFailure)
+                notifyWorkflow(userId, safeError);
             log.warn("Instagram sync failed for creator {}: {}", userId, safeError);
         } catch (Exception ex) {
-            jdbc.update("UPDATE instagram_connections SET sync_status = 'SYNC_FAILED', last_sync_error = 'Instagram sync failed. Please retry.', updated_at = NOW() WHERE user_id = ?", userId);
-            if (notifyOnFailure) notifyWorkflow(userId, "Instagram sync failed. Please retry.");
+            jdbc.update(
+                    "UPDATE instagram_connections SET sync_status = 'SYNC_FAILED', last_sync_error = 'Instagram sync failed. Please retry.', updated_at = NOW() WHERE user_id = ?",
+                    userId);
+            if (notifyOnFailure)
+                notifyWorkflow(userId, "Instagram sync failed. Please retry.");
             log.warn("Instagram sync failed for creator {}", userId, ex);
         }
     }
@@ -451,16 +503,20 @@ public class InstagramIntegrationService {
         String after = null;
         long interactionTotal = 0;
         int measuredMediaCount = 0;
-        // shortcut: Sync at most 12 recent items per run, raise the page cap if account volume and Meta quotas allow.
+        // shortcut: Sync at most 12 recent items per run, raise the page cap if account
+        // volume and Meta quotas allow.
         for (int page = 0; page < 2; page++) {
             Map<String, String> query = new LinkedHashMap<>(Map.of(
-                    "fields", "id,media_type,media_product_type,permalink,thumbnail_url,timestamp,like_count,comments_count",
+                    "fields",
+                    "id,media_type,media_product_type,permalink,thumbnail_url,timestamp,like_count,comments_count",
                     "limit", "6", "access_token", token));
-            if (after != null) query.put("after", after);
+            if (after != null)
+                query.put("after", after);
             JsonNode mediaPage = graphGet("/" + instagramUserId + "/media", query);
             for (JsonNode media : mediaPage.path("data")) {
                 String mediaId = text(media, "id", null);
-                if (mediaId == null) continue;
+                if (mediaId == null)
+                    continue;
                 Map<String, Object> metrics = new LinkedHashMap<>();
                 Integer likes = number(media, "like_count");
                 Integer comments = number(media, "comments_count");
@@ -478,31 +534,36 @@ public class InstagramIntegrationService {
                 } catch (RuntimeException ex) {
                     // Basic media counts remain useful when Meta does not expose per-post insights.
                 }
-                jdbc.update("""
-                        INSERT INTO instagram_media_snapshots
-                            (media_id, user_id, media_type, permalink, thumbnail_url, published_at, metrics_json, synced_at)
-                        VALUES (?, ?, ?, ?, ?, ?, CAST(? AS JSONB), NOW())
-                        ON CONFLICT (media_id) DO UPDATE SET media_type = EXCLUDED.media_type,
-                            permalink = EXCLUDED.permalink, thumbnail_url = EXCLUDED.thumbnail_url,
-                            published_at = EXCLUDED.published_at, metrics_json = EXCLUDED.metrics_json,
-                            synced_at = NOW()
-                        """, mediaId, userId, text(media, "media_product_type", text(media, "media_type", "POST")),
+                jdbc.update(
+                        """
+                                INSERT INTO instagram_media_snapshots
+                                    (media_id, user_id, media_type, permalink, thumbnail_url, published_at, metrics_json, synced_at)
+                                VALUES (?, ?, ?, ?, ?, ?, CAST(? AS JSONB), NOW())
+                                ON CONFLICT (media_id) DO UPDATE SET media_type = EXCLUDED.media_type,
+                                    permalink = EXCLUDED.permalink, thumbnail_url = EXCLUDED.thumbnail_url,
+                                    published_at = EXCLUDED.published_at, metrics_json = EXCLUDED.metrics_json,
+                                    synced_at = NOW()
+                                """,
+                        mediaId, userId, text(media, "media_product_type", text(media, "media_type", "POST")),
                         text(media, "permalink", null), text(media, "thumbnail_url", null),
                         instantOrNull(text(media, "timestamp", null)), toJson(metrics));
             }
             after = text(mediaPage.path("paging").path("cursors"), "after", null);
-            if (after == null || !mediaPage.path("paging").has("next")) break;
+            if (after == null || !mediaPage.path("paging").has("next"))
+                break;
         }
         return calculateEngagementRate(interactionTotal, measuredMediaCount, followerCount);
     }
 
     static Double calculateEngagementRate(long interactions, int mediaCount, Integer followerCount) {
-        if (followerCount == null || followerCount <= 0 || mediaCount <= 0) return null;
+        if (followerCount == null || followerCount <= 0 || mediaCount <= 0)
+            return null;
         return Math.round((interactions / (double) mediaCount) / followerCount * 10000.0) / 100.0;
     }
 
     public boolean isValidWebhookSignature(String signature, byte[] body) {
-        if (signature == null || !signature.startsWith("sha256=") || appSecret.isBlank()) return false;
+        if (signature == null || !signature.startsWith("sha256=") || appSecret.isBlank())
+            return false;
         try {
             Mac mac = Mac.getInstance("HmacSHA256");
             mac.init(new SecretKeySpec(appSecret.getBytes(StandardCharsets.UTF_8), "HmacSHA256"));
@@ -514,7 +575,8 @@ public class InstagramIntegrationService {
     }
 
     public String verifyWebhook(String mode, String token, String challenge) {
-        if ("subscribe".equals(mode) && !webhookVerifyToken.isBlank() && webhookVerifyToken.equals(token)) return challenge;
+        if ("subscribe".equals(mode) && !webhookVerifyToken.isBlank() && webhookVerifyToken.equals(token))
+            return challenge;
         throw new IllegalArgumentException("Instagram webhook verification failed.");
     }
 
@@ -524,7 +586,8 @@ public class InstagramIntegrationService {
             JsonNode payload = json.readTree(body);
             for (JsonNode entry : payload.path("entry")) {
                 String instagramUserId = text(entry, "id", null);
-                if (instagramUserId == null) continue;
+                if (instagramUserId == null)
+                    continue;
                 List<UUID> ids = jdbc.query("SELECT user_id FROM instagram_connections WHERE instagram_user_id = ?",
                         (rs, row) -> rs.getObject("user_id", UUID.class), instagramUserId);
                 ids.forEach(this::syncOne);
@@ -559,7 +622,8 @@ public class InstagramIntegrationService {
             String response = http.get().uri(uri).retrieve().body(String.class);
             return unwrap(json.readTree(response));
         } catch (RestClientResponseException ex) {
-            throw new IllegalStateException("Meta authorization code exchange failed (HTTP " + ex.getStatusCode().value() + ").");
+            throw new IllegalStateException(
+                    "Meta authorization code exchange failed (HTTP " + ex.getStatusCode().value() + ").");
         } catch (Exception ex) {
             throw new IllegalStateException("Meta returned an unreadable authorization response.");
         }
@@ -575,15 +639,20 @@ public class InstagramIntegrationService {
             } catch (RestClientResponseException ex) {
                 int status = ex.getStatusCode().value();
                 if ((status == 429 || status >= 500) && attempt < 2) {
-                    try { Thread.sleep((attempt + 1L) * 1000L); }
-                    catch (InterruptedException interrupted) { Thread.currentThread().interrupt(); throw new IllegalStateException("Instagram sync was interrupted."); }
+                    try {
+                        Thread.sleep((attempt + 1L) * 1000L);
+                    } catch (InterruptedException interrupted) {
+                        Thread.currentThread().interrupt();
+                        throw new IllegalStateException("Instagram sync was interrupted.");
+                    }
                     continue;
                 }
                 if (status == 400 || status == 401 || status == 403) {
                     JsonNode error = parseJsonNode(ex.getResponseBodyAsString()).path("error");
                     String code = error.path("code").isNumber() ? error.path("code").asText() : "unknown";
                     String message = text(error, "message", "Check the granted permissions and account type.");
-                    throw new IllegalStateException("Instagram API denied the request (Meta error " + code + "): " + message);
+                    throw new IllegalStateException(
+                            "Instagram API denied the request (Meta error " + code + "): " + message);
                 }
                 throw new IllegalStateException("Instagram API request failed (HTTP " + status + ").");
             } catch (Exception ex) {
@@ -600,14 +669,18 @@ public class InstagramIntegrationService {
     }
 
     private JsonNode unwrap(JsonNode node) {
-        if (node == null) throw new IllegalStateException("Instagram returned an empty response.");
+        if (node == null)
+            throw new IllegalStateException("Instagram returned an empty response.");
         JsonNode data = node.path("data");
         return data.isArray() && data.size() == 1 && data.get(0).has("access_token") ? data.get(0) : node;
     }
 
     private JsonNode parseJsonNode(String body) {
-        try { return body == null || body.isBlank() ? json.createObjectNode() : json.readTree(body); }
-        catch (Exception ex) { return json.createObjectNode(); }
+        try {
+            return body == null || body.isBlank() ? json.createObjectNode() : json.readTree(body);
+        } catch (Exception ex) {
+            return json.createObjectNode();
+        }
     }
 
     private void addLatestMetrics(Map<String, Object> metrics, JsonNode values) {
@@ -618,7 +691,8 @@ public class InstagramIntegrationService {
         for (JsonNode metric : values) {
             String name = text(metric, "name", null);
             JsonNode points = metric.path("values");
-            if (name == null) continue;
+            if (name == null)
+                continue;
             JsonNode totalValue = metric.path("total_value");
             if (!totalValue.isMissingNode() && !totalValue.isNull()) {
                 JsonNode value = totalValue.isObject() ? totalValue.path("value") : totalValue;
@@ -626,11 +700,14 @@ public class InstagramIntegrationService {
                 metrics.put(metricName, value.isNumber() ? value.numberValue() : totalValue);
                 continue;
             }
-            if (!points.isArray() || points.isEmpty()) continue;
+            if (!points.isArray() || points.isEmpty())
+                continue;
             JsonNode point = points.get(points.size() - 1);
             JsonNode value = point.path("value");
-            if (value.isNumber()) metrics.put(name, value.numberValue());
-            else if (value.isObject() || value.isArray()) metrics.put(name, value);
+            if (value.isNumber())
+                metrics.put(name, value.numberValue());
+            else if (value.isObject() || value.isArray())
+                metrics.put(name, value);
         }
     }
 
@@ -642,21 +719,30 @@ public class InstagramIntegrationService {
     }
 
     private Object parseJson(String raw) {
-        if (raw == null) return null;
-        try { return json.readValue(raw, Object.class); }
-        catch (Exception ex) { return null; }
+        if (raw == null)
+            return null;
+        try {
+            return json.readValue(raw, Object.class);
+        } catch (Exception ex) {
+            return null;
+        }
     }
 
     private String toJson(Object value) {
-        try { return json.writeValueAsString(value); }
-        catch (Exception ex) { throw new IllegalStateException("Could not store Instagram metrics.", ex); }
+        try {
+            return json.writeValueAsString(value);
+        } catch (Exception ex) {
+            throw new IllegalStateException("Could not store Instagram metrics.", ex);
+        }
     }
 
     private void notifyWorkflow(UUID userId, String error) {
-        if (n8nWebhookUrl.isBlank()) return;
+        if (n8nWebhookUrl.isBlank())
+            return;
         try {
             http.post().uri(n8nWebhookUrl).contentType(MediaType.APPLICATION_JSON)
-                    .body(Map.of("userId", userId.toString(), "event", "instagram_sync_failed", "error", error)).retrieve().toBodilessEntity();
+                    .body(Map.of("userId", userId.toString(), "event", "instagram_sync_failed", "error", error))
+                    .retrieve().toBodilessEntity();
         } catch (RuntimeException ex) {
             log.warn("Could not notify the Instagram n8n workflow for creator {}", userId);
         }
@@ -664,23 +750,27 @@ public class InstagramIntegrationService {
 
     private String safeError(RuntimeException ex) {
         String message = ex.getMessage();
-        if (message == null || message.isBlank()) return "Instagram sync failed. Please retry or reconnect the account.";
+        if (message == null || message.isBlank())
+            return "Instagram sync failed. Please retry or reconnect the account.";
         return message.length() > 240 ? message.substring(0, 240) : message;
     }
 
     private void requireMetaConfiguration() {
         if (appId.isBlank() || appSecret.isBlank() || redirectUri.isBlank()) {
-            throw new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.SERVICE_UNAVAILABLE,
+            throw new org.springframework.web.server.ResponseStatusException(
+                    org.springframework.http.HttpStatus.SERVICE_UNAVAILABLE,
                     "Instagram connection is not configured yet.");
         }
         if (loginConfigId.isBlank()) {
-            throw new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.SERVICE_UNAVAILABLE,
+            throw new org.springframework.web.server.ResponseStatusException(
+                    org.springframework.http.HttpStatus.SERVICE_UNAVAILABLE,
                     "Meta Instagram Unified Login configuration ID is missing.");
         }
         try {
             cipher.encrypt("configuration-check");
         } catch (IllegalStateException ex) {
-            throw new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.SERVICE_UNAVAILABLE,
+            throw new org.springframework.web.server.ResponseStatusException(
+                    org.springframework.http.HttpStatus.SERVICE_UNAVAILABLE,
                     "Instagram token encryption key is missing or invalid.");
         }
     }
@@ -692,13 +782,18 @@ public class InstagramIntegrationService {
     }
 
     private String sha256(String value) {
-        try { return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(value.getBytes(StandardCharsets.UTF_8))); }
-        catch (Exception ex) { throw new IllegalStateException("Could not secure Instagram login state", ex); }
+        try {
+            return HexFormat.of()
+                    .formatHex(MessageDigest.getInstance("SHA-256").digest(value.getBytes(StandardCharsets.UTF_8)));
+        } catch (Exception ex) {
+            throw new IllegalStateException("Could not secure Instagram login state", ex);
+        }
     }
 
     private String requiredText(JsonNode node, String key) {
         String value = text(node, key, null);
-        if (value == null || value.isBlank()) throw new IllegalStateException("Instagram response is missing " + key + ".");
+        if (value == null || value.isBlank())
+            throw new IllegalStateException("Instagram response is missing " + key + ".");
         return value;
     }
 
@@ -712,15 +807,22 @@ public class InstagramIntegrationService {
     }
 
     private Instant instantOrNull(String value) {
-        if (value == null) return null;
-        try { return Instant.parse(value); }
-        catch (Exception ex) { return null; }
+        if (value == null)
+            return null;
+        try {
+            return Instant.parse(value);
+        } catch (Exception ex) {
+            return null;
+        }
     }
 
     private Instant toInstant(Object value) {
-        if (value instanceof java.sql.Timestamp timestamp) return timestamp.toInstant();
-        if (value instanceof java.time.OffsetDateTime dateTime) return dateTime.toInstant();
-        if (value instanceof Instant instant) return instant;
+        if (value instanceof java.sql.Timestamp timestamp)
+            return timestamp.toInstant();
+        if (value instanceof java.time.OffsetDateTime dateTime)
+            return dateTime.toInstant();
+        if (value instanceof Instant instant)
+            return instant;
         throw new IllegalStateException("Instagram token timing data is unavailable.");
     }
 }

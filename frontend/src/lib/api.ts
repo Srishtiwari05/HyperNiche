@@ -93,4 +93,39 @@ export const api = {
   // Payments
   createVerificationOrder: () => fetchWithAuth<any>("/payments/verification/order", { method: "POST" }),
   verifyPayment: (data: any) => fetchWithAuth<any>("/payments/verification/verify", { method: "POST", body: JSON.stringify(data) }),
+
+  // Managed Growth (Agency Services)
+  getGrowthPlans: () => fetchWithAuth<any[]>("/managed-growth/plans"),
+  getMyGrowthSubscription: () => fetchWithAuth<any>("/managed-growth/me/subscription"),
+  subscribeGrowthPlan: (data: { planCode: string; billingCycle: string; enterpriseNotes?: string }) =>
+    fetchWithAuth<any>("/managed-growth/subscriptions", { method: "POST", body: JSON.stringify(data) }),
+  cancelGrowthSubscription: () =>
+    fetchWithAuth<any>("/managed-growth/me/subscription/cancel", { method: "POST" }),
+  getMyGrowthBriefs: () => fetchWithAuth<any[]>("/managed-growth/me/briefs"),
+  createGrowthBrief: (data: { title: string; serviceCategory: string; description: string; priority: string; targetDate?: string }) =>
+    fetchWithAuth<any>("/managed-growth/me/briefs", { method: "POST", body: JSON.stringify(data) }),
+  getMyGrowthDeliverables: () => fetchWithAuth<any[]>("/managed-growth/me/deliverables"),
+  reviewGrowthDeliverable: (id: string, data: { approved: boolean; note?: string }) =>
+    fetchWithAuth<any>(`/managed-growth/me/deliverables/${id}/review`, { method: "PATCH", body: JSON.stringify(data) }),
+  getMyGrowthMessages: () => fetchWithAuth<any[]>("/managed-growth/me/messages"),
+  postGrowthMessage: (body: string) =>
+    fetchWithAuth<any>("/managed-growth/me/messages", { method: "POST", body: JSON.stringify({ body }) }),
+  getMyGrowthReports: () => fetchWithAuth<any[]>("/managed-growth/me/reports"),
+
+  // Managed Growth Admin (Hyperniche Agency Team)
+  getGrowthAdminOverview: () => fetchWithAuth<any>("/managed-growth/admin/overview"),
+  adminUpdateGrowthSubscription: (id: string, data: { status?: string; accountManagerName?: string; accountManagerEmail?: string; assignedTeam?: string }) =>
+    fetchWithAuth<any>(`/managed-growth/admin/subscriptions/${id}`, { method: "PATCH", body: JSON.stringify(data) }),
+  adminUpdateGrowthBriefStatus: (id: string, status: string) =>
+    fetchWithAuth<any>(`/managed-growth/admin/briefs/${id}/status`, { method: "PATCH", body: JSON.stringify({ status }) }),
+  adminCreateGrowthDeliverable: (data: { subscriptionId: string; title: string; deliverableType: string; summary?: string; ownerName?: string; dueDate?: string }) =>
+    fetchWithAuth<any>("/managed-growth/admin/deliverables", { method: "POST", body: JSON.stringify(data) }),
+  adminUpdateGrowthDeliverableStatus: (id: string, status: string) =>
+    fetchWithAuth<any>(`/managed-growth/admin/deliverables/${id}/status`, { method: "PATCH", body: JSON.stringify({ status }) }),
+  adminCreateGrowthReport: (data: { subscriptionId: string; periodLabel: string; totalReach: number; engagementRate: number; leadsGenerated: number; roas: number; highlights?: string }) =>
+    fetchWithAuth<any>("/managed-growth/admin/reports", { method: "POST", body: JSON.stringify(data) }),
+  adminGetGrowthMessages: (subscriptionId: string) =>
+    fetchWithAuth<any[]>(`/managed-growth/admin/subscriptions/${subscriptionId}/messages`),
+  adminPostGrowthMessage: (subscriptionId: string, body: string) =>
+    fetchWithAuth<any>(`/managed-growth/admin/subscriptions/${subscriptionId}/messages`, { method: "POST", body: JSON.stringify({ body }) }),
 };

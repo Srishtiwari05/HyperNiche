@@ -8,8 +8,8 @@ import { MessageSquare, LogOut, ArrowRightLeft, PlusCircle, Building2, Sparkles 
 import { UserRole } from '../types';
 
 interface HeaderProps {
-  currentTab: 'browse' | 'my-campaigns' | 'affiliates' | 'applications' | 'messages' | 'profile';
-  setCurrentTab: (tab: 'browse' | 'my-campaigns' | 'affiliates' | 'applications' | 'messages' | 'profile') => void;
+  currentTab: 'browse' | 'my-campaigns' | 'affiliates' | 'managed-growth' | 'applications' | 'messages' | 'profile';
+  setCurrentTab: (tab: 'browse' | 'my-campaigns' | 'affiliates' | 'managed-growth' | 'applications' | 'messages' | 'profile') => void;
   onOpenCreateCampaign?: () => void;
   onOpenProfile?: () => void;
   onOpenMessages?: () => void;
@@ -30,6 +30,7 @@ export const Header: React.FC<HeaderProps> = ({
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const role = userProfile?.role || 'creator';
+  const isAdmin = String(role).toUpperCase() === 'ADMIN';
   const targetRole: UserRole = role === 'business' ? 'creator' : 'business';
 
   // Count relevant items for badges, excluding removed campaigns
@@ -135,6 +136,19 @@ export const Header: React.FC<HeaderProps> = ({
                     Affiliate marketing
                   </button>
                 </>
+              )}
+
+              {(role === 'business' || isAdmin) && (
+                <button
+                  onClick={() => setCurrentTab('managed-growth')}
+                  className={`px-3 py-1.5 text-xs font-semibold rounded-xl whitespace-nowrap shrink-0 transition-colors ${
+                    currentTab === 'managed-growth'
+                      ? 'bg-[var(--accent)] text-white'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--border-primary)]/40'
+                  }`}
+                >
+                  Managed growth
+                </button>
               )}
 
               <button
@@ -255,6 +269,9 @@ export const Header: React.FC<HeaderProps> = ({
                 ...(role === 'business' ? [
                   { key: 'my-campaigns', label: 'My campaigns' },
                   { key: 'affiliates', label: 'Affiliate Marketing' }
+                ] : []),
+                ...((role === 'business' || isAdmin) ? [
+                  { key: 'managed-growth', label: 'Managed Growth' }
                 ] : []),
                 { key: 'applications', label: role === 'business' ? 'Applicants & deals' : 'My applications' },
                 { key: 'messages', label: 'Messages' },

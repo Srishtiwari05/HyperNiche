@@ -41,6 +41,7 @@ public class SecurityConfig {
                         // Public browse APIs
                         .requestMatchers(HttpMethod.GET, "/api/v1/creators", "/api/v1/creators/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/campaigns", "/api/v1/campaigns/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/managed-growth/plans").permitAll()
                         // Safety moderation check endpoint
                         .requestMatchers(HttpMethod.POST, "/api/v1/safety/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/instagram/callback", "/api/v1/instagram/webhooks").permitAll()

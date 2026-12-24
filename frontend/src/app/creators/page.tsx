@@ -58,6 +58,8 @@ function CreatorsPageContent() {
     }).catch(() => {});
   }, []);
 
+  // shortcut: Instagram creator search temporarily paused; uncomment to re-enable.
+  /*
   useEffect(() => {
     const query = search.trim();
     if (query.length < 2) {
@@ -78,6 +80,7 @@ function CreatorsPageContent() {
     }, 300);
     return () => { active = false; clearTimeout(timer); };
   }, [search]);
+  */
 
   async function fetchCreators() {
     setLoading(true);
@@ -161,6 +164,7 @@ function CreatorsPageContent() {
         <label className="text-xs text-zinc-400">Minimum engagement (%)<input type="number" min="0" max="100" step="0.1" value={minEngagement} onChange={(event) => setMinEngagement(event.target.value)} placeholder="Any" className="mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-950 p-2.5 text-sm text-white" /></label>
       </div>
 
+      {/* Temporarily paused: Instagram matches section
       {search.trim().length >= 2 && (
         <section className="mb-8 space-y-4" aria-live="polite">
           <div><h2 className="text-lg font-bold text-white">Instagram matches</h2><p className="text-xs text-zinc-400">Connected Instagram profiles appear only when the creator enables discovery.</p></div>
@@ -182,6 +186,7 @@ function CreatorsPageContent() {
           ) : !searchError ? <div className="rounded-xl border border-dashed border-zinc-800 p-8 text-center text-sm text-zinc-400">No discoverable creators match “{search.trim()}”.</div> : null}
         </section>
       )}
+      */}
 
       {selectedCampaign && <p className="mb-4 text-xs text-indigo-300">Creator matches are ranked by creator-listed niche and rates, campaign brief keywords, and Instagram presence. Use filters to narrow your shortlist; review each profile before inviting.</p>}
 

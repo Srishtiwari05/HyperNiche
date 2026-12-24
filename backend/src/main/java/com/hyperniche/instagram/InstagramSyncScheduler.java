@@ -14,7 +14,8 @@ public class InstagramSyncScheduler {
         this.instagram = instagram;
     }
 
-    @Scheduled(cron = "${instagram.sync-cron:0 15 3 * * *}", zone = "UTC")
+    // shortcut: Instagram scheduled sync temporarily paused; uncomment to re-enable.
+    // @Scheduled(cron = "${instagram.sync-cron:0 15 3 * * *}", zone = "UTC")
     public void syncConnectedAccounts() {
         try {
             instagram.syncAll();
