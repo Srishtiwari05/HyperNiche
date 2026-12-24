@@ -143,7 +143,7 @@ export const Hero: React.FC<HeroProps> = ({
             <div className="relative mx-auto max-w-md lg:max-w-none pt-3 pr-3 pb-4">
               <div
                 aria-hidden="true"
-                className="hidden sm:block absolute top-0 right-0 bottom-7 left-10 rounded-2xl bg-[#EFE6DA] border border-[var(--border-primary)]"
+                className="hidden sm:block absolute top-0 right-0 bottom-7 left-10 rounded-2xl bg-[var(--bg-card-subtle)] border border-[var(--border-primary)]"
               />
               <div className="relative rounded-2xl overflow-hidden border border-[var(--border-primary)] bg-[var(--bg-card)] aspect-[4/3] sm:aspect-[5/4] shadow-xs">
                 <img

@@ -84,7 +84,7 @@ export const AnalyticsOverview: React.FC<AnalyticsOverviewProps> = ({ onOpenCamp
     .map((p, idx) => `${(idx / (chartPoints.length - 1)) * 460 + 20},${p.y}`)
     .join(' L')} L480,115 Z`;
 
-  const donutColors = ['#7A5636', '#C4A582', '#E5D8C7'];
+  const donutColors = ['var(--accent)', 'var(--btn-primary-bg)', 'var(--border-subtle)'];
   const radius = 50;
   const circumference = 2 * Math.PI * radius;
   let offsetAcc = 0;
