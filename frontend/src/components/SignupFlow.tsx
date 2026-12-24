@@ -274,30 +274,14 @@ export const SignupFlow: React.FC<SignupFlowProps> = ({ initialMode = 'signup', 
   };
 
   return (
-    <div
-      className={`min-h-screen ${isLightMode ? 'bg-[var(--bg-primary)]' : 'bg-[#0b0d0f]'} text-[var(--text-primary)] flex flex-col justify-between transition-colors relative overflow-hidden`}
-    >
-      
-    {step === 1 && (
-      <div
-        className="fixed inset-0 pointer-events-none select-none overflow-hidden z-0"
-        aria-hidden="true"
-      >
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.02),transparent_50%)] backdrop-blur-[2px]" />
-        <div className="absolute left-1/2 top-1/2 h-[28rem] w-[28rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/[0.02] blur-3xl" />
-        <div className={`absolute left-8 top-28 h-14 w-14 rounded-full ${isLightMode ? 'bg-[#d7c8c4]/70' : 'bg-[#3a2d2c]/70'} blur-[2px]`} />
-        <div className={`absolute right-10 top-40 h-10 w-10 rounded-full ${isLightMode ? 'bg-[#d3e7dd]/70' : 'bg-[#2d3a32]/60'} blur-[2px]`} />
-        <div className={`absolute left-1/4 bottom-20 h-16 w-16 rounded-full ${isLightMode ? 'bg-[#e9dfe8]/70' : 'bg-[#2f2a2d]/60'} blur-[2px]`} />
-      </div>
-    )}
-
-    <div className={`w-full border-b border-[#f35050] ${isLightMode ? 'bg-[var(--header-bg)]' : 'bg-[#0d0f12]/90'} backdrop-blur-[2px] relative z-10`}>
-        <div className="max-w-[1300px] mx-auto px-4 h-16 flex items-center justify-between">
+    <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] flex flex-col justify-between transition-colors relative overflow-hidden">
+      <header className="w-full border-b border-[var(--border-primary)] bg-[var(--header-bg)] relative z-10">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <span className={`text-[1.7rem] font-black tracking-[-0.06em] ${isLightMode ? 'text-[#111214]' : 'text-[#f5f3ee]'} font-['Archivo']`}>
-              Hyperniche<span className="text-[#ff5d5d]">.</span>
+            <span className="text-xl sm:text-2xl font-black tracking-tight text-[var(--text-primary)] font-['Archivo']">
+              Hyperniche<span className="text-[var(--accent)]">.</span>
             </span>
-            <span className={`text-[11px] font-medium ${isLightMode ? 'text-[#4b4b4d]' : 'text-[#d9d4ce]'} hidden sm:inline`}>
+            <span className="text-xs font-medium text-[var(--text-muted)] hidden sm:inline">
               Creator marketplace
             </span>
           </div>
@@ -306,104 +290,98 @@ export const SignupFlow: React.FC<SignupFlowProps> = ({ initialMode = 'signup', 
             <ThemeToggle />
           </div>
         </div>
+      </header>
 
-        <div className="w-full bg-[#f35050] h-[3px] overflow-hidden" />
-      </div>
-
-      <main className="flex-1 max-w-[1200px] w-full mx-auto px-4 py-8 sm:py-12 flex flex-col justify-center relative z-10">
-        
-        <div className={`flex items-center justify-between mb-8 sm:mb-10 ${isLightMode ? 'text-[#323334]' : 'text-[#d9d4ce]'}`}>
+      <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 flex flex-col justify-center relative z-10">
+        <div className="flex items-center justify-between mb-6 sm:mb-8 text-[var(--text-secondary)]">
           {step > 1 ? (
             <button
               onClick={handleBack}
               type="button"
-              className={`inline-flex items-center gap-1.5 text-xs font-semibold ${isLightMode ? 'text-[#323334] hover:text-[#111214]' : 'text-[#d9d4ce] hover:text-white'} transition-colors cursor-pointer`}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>{initialMode === 'login' && step === 4 ? 'Back to home' : 'Back'}</span>
             </button>
           ) : (
             onBackToHome ? (
-              <button type="button" onClick={onBackToHome} className="text-[11px] font-semibold opacity-75 transition hover:opacity-100">Back to home</button>
-            ) : <span className="text-[11px] font-semibold opacity-90">{getStepLabel()}</span>
+              <button
+                type="button"
+                onClick={onBackToHome}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+              >
+                <ArrowLeft className="w-4 h-4" />
+                <span>Back to home</span>
+              </button>
+            ) : <span className="text-xs font-semibold">{getStepLabel()}</span>
           )}
 
-          <span className="text-xs font-mono font-semibold opacity-80">
+          <span className="text-xs font-mono font-semibold text-[var(--text-muted)]">
             {getStepNumber()}
           </span>
         </div>
 
         {step === 1 && (
-          <div className="motion-fade-up relative w-full">
-            <div className="pointer-events-none absolute inset-[-8%] -z-10 overflow-hidden rounded-[40px]" aria-hidden="true">
-              <div className="absolute left-1/2 top-10 h-28 w-28 -translate-x-1/2 rounded-full border border-[#f35050]/10 bg-[#f35050]/5 blur-3xl" />
-              <div className="absolute left-6 top-20 h-8 w-8 rounded-full bg-[#312b2c]/80 blur-[1px]" />
-              <div className="absolute right-8 top-24 h-8 w-8 rounded-full bg-[#29423b]/80 blur-[1px]" />
+          <div className="motion-fade-up w-full">
+            <div className="text-center mb-8 sm:mb-10">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--border-primary)] bg-[var(--bg-card)] text-[11px] font-semibold text-[var(--text-secondary)] mb-4">
+                <span className="w-2 h-2 rounded-full bg-[var(--accent)]" />
+                <span>Get started in 2 minutes</span>
+              </div>
+              <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-[var(--text-primary)] font-['Archivo'] leading-tight">
+                Who are you?
+              </h2>
+              <p className="mt-2.5 text-sm sm:text-base text-[var(--text-secondary)] max-w-md mx-auto leading-relaxed">
+                Choose your primary focus on the Hyperniche marketplace.
+              </p>
             </div>
 
-            <div className="px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-10">
-              <div className="text-center mb-8 sm:mb-10">
-                <h2 className={`text-[clamp(3.6rem,6vw,7.2rem)] font-black tracking-[-0.08em] ${isLightMode ? 'text-[#111214]' : 'text-[#f5f3ee]'} font-['Archivo'] leading-none`}>
-                  Who are you?
-                </h2>
-                <p className={`mt-3 text-base sm:text-[1.9rem] ${isLightMode ? 'text-[#2d2e30]' : 'text-[#c9c4bf]'} opacity-90 leading-[1.4]`}>
-                  Choose your primary focus on the Hyperniche marketplace.
-                </p>
+            {isCompletionMode && (
+              <div className="text-center mb-6 text-xs font-semibold text-[var(--accent)] bg-[var(--accent-soft)] py-2.5 px-4 rounded-xl border border-[var(--accent)]/30">
+                You&apos;re signed in. Just 3 quick questions to finish setting up.
               </div>
+            )}
 
-              {isCompletionMode && (
-                <div className="text-center mb-7 text-xs font-semibold text-[var(--accent)] bg-[var(--accent-soft)]/60 py-2.5 px-4 rounded-xl border border-[var(--accent)]/30 shadow-2xs">
-                  You're signed in. Just 3 quick questions to finish setting up.
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+              <button
+                onClick={() => handleStep1SelectRole('business')}
+                type="button"
+                className="group rounded-2xl border border-[var(--border-primary)] bg-[var(--bg-card)] p-6 sm:p-7 text-left card-motion cursor-pointer"
+              >
+                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--border-primary)]">
+                  <Building2 className="w-6 h-6" />
                 </div>
-              )}
+                <h3 className="text-xl font-bold tracking-tight text-[var(--text-primary)] font-['Archivo']">
+                  I&apos;m a business owner
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  Post campaigns, browse verified Indian creators, and hire talent with direct INR deals.
+                </p>
+                <div className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-[var(--accent)]">
+                  <span>Continue as business</span>
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </div>
+              </button>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
-                <button
-                  onClick={() => handleStep1SelectRole('business')}
-                  type="button"
-                  className="group relative overflow-hidden rounded-[24px] border border-white/10 bg-[#111417]/90 p-6 text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#f35050]/35 hover:shadow-[0_20px_45px_rgba(243,80,80,0.08)] cursor-pointer"
-                >
-                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(243,80,80,0.12),transparent_44%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                  <div className="relative">
-                    <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#ff5d5d]/10 text-[#ff6b6b] ring-1 ring-[#ff6b6b]/20">
-                      <Building2 className="w-6 h-6" />
-                    </div>
-                    <h3 className="mb-2 text-[1.5rem] font-semibold tracking-[-0.04em] text-[#f5f3ee] font-['Archivo'] leading-[1.1]">
-                      I'm a business owner
-                    </h3>
-                    <p className="mt-3 text-[0.96rem] leading-[1.5] text-[#d7d2cd]/80">
-                      Post campaigns, browse verified Indian creators, and hire talent with milestone payouts.
-                    </p>
-                    <div className="mt-5 flex items-center gap-1 text-[0.98rem] font-semibold text-[#ff6b6b] transition-transform group-hover:translate-x-0.5">
-                      <span>Continue as business</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </div>
-                  </div>
-                </button>
-
-                <button
-                  onClick={() => handleStep1SelectRole('creator')}
-                  type="button"
-                  className="group relative overflow-hidden rounded-[24px] border border-white/10 bg-[#111417]/90 p-6 text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#5bd19a]/35 hover:shadow-[0_20px_45px_rgba(91,209,154,0.08)] cursor-pointer"
-                >
-                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(91,209,154,0.12),transparent_44%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                  <div className="relative">
-                    <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#64d1a0]/10 text-[#78e0b0] ring-1 ring-[#64d1a0]/20">
-                      <User className="w-6 h-6" />
-                    </div>
-                    <h3 className="mb-2 text-[1.5rem] font-semibold tracking-[-0.04em] text-[#f5f3ee] font-['Archivo'] leading-[1.1]">
-                      I'm a content creator
-                    </h3>
-                    <p className="mt-3 text-[0.96rem] leading-[1.5] text-[#d7d2cd]/80">
-                      Find paid brand deals, send pitches directly to verified companies, and get paid in INR.
-                    </p>
-                    <div className="mt-5 flex items-center gap-1 text-[0.98rem] font-semibold text-[#78e0b0] transition-transform group-hover:translate-x-0.5">
-                      <span>Continue as creator</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </div>
-                  </div>
-                </button>
-              </div>
+              <button
+                onClick={() => handleStep1SelectRole('creator')}
+                type="button"
+                className="group rounded-2xl border border-[var(--border-primary)] bg-[var(--bg-card)] p-6 sm:p-7 text-left card-motion cursor-pointer"
+              >
+                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--badge-green-bg)] text-[var(--badge-green-text)] border border-[var(--border-primary)]">
+                  <User className="w-6 h-6" />
+                </div>
+                <h3 className="text-xl font-bold tracking-tight text-[var(--text-primary)] font-['Archivo']">
+                  I&apos;m a content creator
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  Find paid brand deals, send pitches directly to verified companies, and get paid in INR.
+                </p>
+                <div className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-[var(--badge-green-text)]">
+                  <span>Continue as creator</span>
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </div>
+              </button>
             </div>
           </div>
         )}
