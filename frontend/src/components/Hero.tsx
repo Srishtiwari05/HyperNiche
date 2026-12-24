@@ -28,7 +28,7 @@ export const Hero: React.FC<HeroProps> = ({
   const featuredCreators = creators.slice(0, 10);
 
   return (
-    <section className="bg-[var(--bg-primary)] border-b border-[var(--border-primary)]">
+    <section className="bg-transparent border-b border-[var(--border-primary)]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Left column matching Screen 1 */}
@@ -149,11 +149,11 @@ export const Hero: React.FC<HeroProps> = ({
               <ShowcaseRotator aspectClass="aspect-[4/3] sm:aspect-[5/4]" />
 
               {/* Floating commercial thumbnail cards for rich editorial depth */}
-              <div className="hidden sm:flex items-center gap-2.5 absolute -left-4 top-8 rounded-xl border border-[var(--border-primary)] bg-[var(--bg-card)] p-2 shadow-md hero-card-float-alt">
+              <div className="hidden sm:flex items-center gap-2.5 absolute -left-4 top-8 rounded-2xl border border-[var(--border-primary)] bg-[var(--bg-card)]/90 backdrop-blur-md p-2.5 shadow-md hero-card-float-alt">
                 <img
                   src="/images/arjun-tech.jpg"
                   alt="Tech creator campaign"
-                  className="w-10 h-10 rounded-lg object-cover shrink-0"
+                  className="w-10 h-10 rounded-xl object-cover shrink-0"
                 />
                 <div className="pr-2">
                   <div className="text-[11px] font-bold text-[var(--text-primary)] leading-tight">Tech & SaaS</div>
@@ -161,11 +161,11 @@ export const Hero: React.FC<HeroProps> = ({
                 </div>
               </div>
 
-              <div className="hidden sm:flex items-center gap-2.5 absolute -left-2 bottom-10 rounded-xl border border-[var(--border-primary)] bg-[var(--bg-card)] p-2 shadow-md hero-card-float">
+              <div className="hidden sm:flex items-center gap-2.5 absolute -left-2 bottom-10 rounded-2xl border border-[var(--border-primary)] bg-[var(--bg-card)]/90 backdrop-blur-md p-2.5 shadow-md hero-card-float">
                 <img
                   src="/images/ritu-culinary.jpg"
                   alt="Culinary creator campaign"
-                  className="w-10 h-10 rounded-lg object-cover shrink-0"
+                  className="w-10 h-10 rounded-xl object-cover shrink-0"
                 />
                 <div className="pr-2">
                   <div className="text-[11px] font-bold text-[var(--text-primary)] leading-tight">Food & D2C</div>
@@ -173,7 +173,7 @@ export const Hero: React.FC<HeroProps> = ({
                 </div>
               </div>
 
-              <div className="absolute bottom-2 right-2 sm:bottom-8 sm:right-0 rounded-xl border border-[var(--border-primary)] bg-[var(--bg-card)] px-3.5 py-2.5 shadow-md flex items-center gap-2.5 hero-card-float">
+              <div className="absolute bottom-2 right-2 sm:bottom-8 sm:right-0 rounded-2xl border border-[var(--border-primary)] bg-[var(--bg-card)]/90 backdrop-blur-md px-3.5 py-2.5 shadow-md flex items-center gap-2.5 hero-card-float">
                 <TrendingUp className="w-4 h-4 text-[var(--text-primary)] shrink-0" />
                 <div className="text-xs font-bold text-[var(--text-primary)] leading-tight">
                   Grow Your Brand

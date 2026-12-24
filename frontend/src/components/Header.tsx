@@ -46,7 +46,7 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <>
-      <header className="sticky top-0 z-30 bg-[var(--header-bg)] border-b border-[var(--border-primary)]">
+      <header className="sticky top-0 z-30 bg-[var(--header-bg)]/85 backdrop-blur-md border-b border-[var(--border-primary)]">
         <div className="px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
           {/* Left: mobile menu trigger + mobile brand mark; desktop shows subtle role pill */}
           <div className="flex items-center gap-3 min-w-0">

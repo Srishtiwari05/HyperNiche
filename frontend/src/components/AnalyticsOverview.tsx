@@ -124,7 +124,7 @@ export const AnalyticsOverview: React.FC<AnalyticsOverviewProps> = ({ onOpenCamp
         ].map((kpi) => (
           <div
             key={kpi.label}
-            className="rounded-xl border border-[var(--border-primary)] bg-[var(--bg-card)] p-4 sm:p-5 card-motion"
+            className="rounded-2xl border border-[var(--border-primary)] bg-[var(--bg-card)]/90 backdrop-blur-sm p-4 sm:p-5 card-motion"
           >
             <div className="flex items-center justify-between text-xs font-medium text-[var(--text-secondary)]">
               <span>{kpi.label}</span>

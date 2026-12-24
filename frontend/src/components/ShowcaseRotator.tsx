@@ -105,7 +105,7 @@ export const ShowcaseRotator: React.FC<ShowcaseRotatorProps> = ({
 
   return (
     <div
-      className={`relative rounded-2xl overflow-hidden border border-[var(--border-primary)] bg-[var(--bg-card)] shadow-md card-motion ${aspectClass} ${className}`}
+      className={`relative rounded-[28px] overflow-hidden border border-[var(--border-primary)] bg-[var(--bg-card)] shadow-lg card-motion ${aspectClass} ${className}`}
     >
       <img
         key={current.image}
@@ -114,11 +114,13 @@ export const ShowcaseRotator: React.FC<ShowcaseRotatorProps> = ({
         className="w-full h-full object-cover hero-photo-motion"
       />
 
+      {/* Soft blurred & curved edge vignette */}
       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/15 pointer-events-none" />
+      <div className="absolute inset-0 rounded-[28px] ring-1 ring-inset ring-white/15 pointer-events-none" />
 
       {/* Top tag + manual next */}
-      <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 z-10">
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/55 text-white text-[10px] font-bold uppercase tracking-wider border border-white/20">
+      <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2 z-10">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/45 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-wider border border-white/20">
           <Sparkles className="w-3 h-3 text-[var(--accent)]" />
           <span>{current.tag}</span>
         </span>
@@ -127,16 +129,16 @@ export const ShowcaseRotator: React.FC<ShowcaseRotatorProps> = ({
           type="button"
           onClick={handleNext}
           aria-label="Next showcase photo"
-          className="w-7 h-7 rounded-full bg-black/55 text-white border border-white/20 flex items-center justify-center hover:bg-[var(--accent)] cursor-pointer"
+          className="w-8 h-8 rounded-full bg-black/45 backdrop-blur-md text-white border border-white/20 flex items-center justify-center hover:bg-[var(--accent)] cursor-pointer"
         >
           <ChevronRight className="w-4 h-4" />
         </button>
       </div>
 
       {/* Bottom rotating quote + progress dots */}
-      <div className="absolute bottom-3.5 left-3.5 right-3.5 z-10 space-y-2.5">
+      <div className="absolute bottom-3.5 left-3.5 right-3.5 z-10 rounded-2xl bg-black/45 backdrop-blur-md border border-white/15 p-3.5 space-y-2">
         <div key={`quote-${index}`} className="motion-fade-up">
-          <div className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-white/75 mb-1">
+          <div className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-white/80 mb-1">
             <Quote className="w-3 h-3 text-[var(--accent)]" />
             <span>{current.caption}</span>
           </div>
@@ -152,8 +154,8 @@ export const ShowcaseRotator: React.FC<ShowcaseRotatorProps> = ({
               type="button"
               onClick={() => setIndex(i)}
               aria-label={`Show ${slide.tag}`}
-              className={`h-1 rounded-full cursor-pointer transition-all ${
-                i === index ? 'w-5 bg-[var(--accent)]' : 'w-1.5 bg-white/40 hover:bg-white/70'
+              className={`h-1.5 rounded-full cursor-pointer transition-all ${
+                i === index ? 'w-6 bg-[var(--accent)]' : 'w-1.5 bg-white/40 hover:bg-white/75'
               }`}
             />
           ))}

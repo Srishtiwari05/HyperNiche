@@ -11,6 +11,7 @@ import { MarketplaceProvider, useMarketplace } from './context/MarketplaceContex
 import { ThemeProvider } from './context/ThemeContext';
 import { Header } from './components/Header';
 import { SidebarNav, AppNavTab } from './components/SidebarNav';
+import { AmbientBackdrop } from './components/AmbientBackdrop';
 import { Hero } from './components/Hero';
 import { CategoryGrid } from './components/CategoryGrid';
 import { MainMarketplace } from './components/MainMarketplace';
@@ -257,7 +258,9 @@ const MainAppContent: React.FC = () => {
   };
 
   return (
-    <div className={`min-h-screen ${currentTab === 'messages' ? 'h-[100dvh] max-h-[100dvh] overflow-hidden' : ''} bg-[var(--bg-primary)] text-[var(--text-primary)] flex`}>
+    <div className={`min-h-screen relative ${currentTab === 'messages' ? 'h-[100dvh] max-h-[100dvh] overflow-hidden' : ''} bg-[var(--bg-primary)] text-[var(--text-primary)] flex`}>
+      <AmbientBackdrop />
+
       {/* Persistent Sidebar Navigation matching reference screens */}
       <SidebarNav
         currentTab={currentTab}
@@ -269,7 +272,7 @@ const MainAppContent: React.FC = () => {
       />
 
       {/* Right Main Column offset by fixed desktop sidebar width */}
-      <div className={`flex-1 min-w-0 flex flex-col lg:pl-[228px] ${currentTab === 'messages' ? 'h-full min-h-0 overflow-hidden' : ''}`}>
+      <div className={`relative z-10 flex-1 min-w-0 flex flex-col lg:pl-[228px] ${currentTab === 'messages' ? 'h-full min-h-0 overflow-hidden' : ''}`}>
         <Header
           currentTab={currentTab}
           setCurrentTab={navigateTab}

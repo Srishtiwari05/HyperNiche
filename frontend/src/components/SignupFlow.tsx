@@ -8,6 +8,7 @@ import { useTheme } from '../context/ThemeContext';
 import { uploadMedia } from '../lib/storage';
 import { LocationPicker } from './LocationPicker';
 import { ShowcaseRotator } from './ShowcaseRotator';
+import { AmbientBackdrop } from './AmbientBackdrop';
 
 const MOODBOARD_PINS = [
   { img: '/images/showcase/studio-shoot.jpg', label: 'Studio Production', aspect: 'aspect-[3/4]' },
@@ -307,7 +308,8 @@ export const SignupFlow: React.FC<SignupFlowProps> = ({ initialMode = 'signup', 
 
   return (
     <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] flex flex-col justify-between transition-colors relative overflow-hidden">
-      <header className="w-full border-b border-[var(--border-primary)] bg-[var(--header-bg)] relative z-10">
+      <AmbientBackdrop />
+      <header className="w-full border-b border-[var(--border-primary)] bg-[var(--header-bg)] backdrop-blur-md relative z-10">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <span className="text-xl sm:text-2xl font-black tracking-tight text-[var(--text-primary)] font-['Archivo']">

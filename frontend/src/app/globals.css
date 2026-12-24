@@ -190,6 +190,15 @@
   }
 }
 
+@keyframes ambient-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.09;
+  }
+}
+
 @keyframes shimmer {
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }
@@ -220,6 +229,15 @@
 .hero-photo-motion {
   animation: slow-zoom 12s ease-in-out infinite;
   will-change: transform;
+}
+
+.ambient-fade {
+  animation: ambient-fade 1.2s ease both;
+}
+
+.soft-edge-mask {
+  -webkit-mask-image: radial-gradient(ellipse at center, black 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse at center, black 62%, transparent 100%);
 }
 
 .motion-fade-up,
