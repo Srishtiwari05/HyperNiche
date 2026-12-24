@@ -166,8 +166,8 @@ const MainAppContent: React.FC = () => {
         isBusiness={isBusiness}
       />
 
-      {/* Right Main Column */}
-      <div className={`flex-1 min-w-0 flex flex-col ${currentTab === 'messages' ? 'h-full min-h-0 overflow-hidden' : ''}`}>
+      {/* Right Main Column offset by fixed desktop sidebar width */}
+      <div className={`flex-1 min-w-0 flex flex-col lg:pl-[228px] ${currentTab === 'messages' ? 'h-full min-h-0 overflow-hidden' : ''}`}>
         <Header
           currentTab={currentTab}
           setCurrentTab={navigateTab}

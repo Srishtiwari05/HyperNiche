@@ -150,8 +150,8 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
 
   return (
     <>
-      {/* Desktop persistent left sidebar */}
-      <aside className="hidden lg:block w-[228px] shrink-0 sticky top-0 h-screen">
+      {/* Desktop persistent fixed left sidebar (stays visible on scroll) */}
+      <aside className="hidden lg:block fixed inset-y-0 left-0 z-40 w-[228px] overflow-y-auto">
         {sidebarBody}
       </aside>
 

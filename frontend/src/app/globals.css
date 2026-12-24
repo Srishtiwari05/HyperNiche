@@ -115,8 +115,6 @@
   *, ::before, ::after {
     font-family: inherit;
     box-sizing: border-box;
-    animation: none !important;
-    transition: none !important;
   }
 
   img {
@@ -126,7 +124,12 @@
 
   button, a, [role="button"], input, select, textarea {
     font-family: inherit !important;
+    transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.22s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     -webkit-tap-highlight-color: transparent;
+  }
+
+  button:active, a:active, [role="button"]:active {
+    transform: scale(0.98);
   }
 
   button:focus-visible, a:focus-visible, [role="button"]:focus-visible,
@@ -140,15 +143,65 @@
   }
 }
 
-.hero-orb,
-.aurora-blob-mint,
-.aurora-blob-lavender,
-.aurora-blob-blush {
-  display: none;
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes float-card {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.hero-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 0.875rem;
+  animation: marquee-scroll 28s linear infinite;
+  will-change: transform;
+}
+
+.hero-marquee:hover .hero-marquee-track {
+  animation-play-state: paused;
+}
+
+.hero-card-float {
+  animation: float-card 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.motion-fade-up {
+  animation: fade-up 0.45s ease both;
 }
 
 .skeleton-card {
-  background-color: var(--bg-card-subtle);
+  background: linear-gradient(90deg, var(--bg-card-subtle) 0%, var(--bg-card) 50%, var(--bg-card-subtle) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
 }
 
 ::-webkit-scrollbar {

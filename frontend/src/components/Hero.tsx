@@ -24,14 +24,14 @@ export const Hero: React.FC<HeroProps> = ({
   const role = userProfile?.role || 'creator';
   const isBusiness = role === 'business';
 
-  const featuredCreators = creators.slice(0, 4);
+  const featuredCreators = creators.slice(0, 10);
 
   return (
     <section className="bg-[var(--bg-primary)] border-b border-[var(--border-primary)]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Left column matching Screen 1 */}
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-6 motion-fade-up">
             <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-primary)] bg-[var(--bg-card)] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--text-primary)] mb-5">
               <span className="w-2 h-2 rounded-full bg-[var(--accent)]" />
               <span>{isBusiness ? 'Hire proven creators' : 'Find paid brand deals'}</span>
@@ -153,7 +153,7 @@ export const Hero: React.FC<HeroProps> = ({
                 />
               </div>
 
-              <div className="absolute bottom-2 right-2 sm:bottom-8 sm:right-0 rounded-xl border border-[var(--border-primary)] bg-[var(--bg-card)] px-3.5 py-2.5 shadow-sm flex items-center gap-2.5">
+              <div className="absolute bottom-2 right-2 sm:bottom-8 sm:right-0 rounded-xl border border-[var(--border-primary)] bg-[var(--bg-card)] px-3.5 py-2.5 shadow-sm flex items-center gap-2.5 hero-card-float">
                 <TrendingUp className="w-4 h-4 text-[var(--text-primary)] shrink-0" />
                 <div className="text-xs font-bold text-[var(--text-primary)] leading-tight">
                   Grow Your Brand
@@ -191,35 +191,37 @@ export const Hero: React.FC<HeroProps> = ({
               )}
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-              {featuredCreators.map((creator) => (
-                <button
-                  key={creator.id}
-                  type="button"
-                  onClick={() => onViewProfile?.(creator)}
-                  className="text-left rounded-xl border border-[var(--border-primary)] bg-[var(--bg-card)] p-4 cursor-pointer"
-                >
-                  <div className="flex items-start justify-between mb-3">
-                    <div className="w-12 h-12 rounded-full border border-[var(--border-primary)] bg-[var(--bg-card-subtle)] overflow-hidden flex items-center justify-center shrink-0">
-                      {creator.avatarUrl ? (
-                        <img src={creator.avatarUrl} alt={creator.name} className="w-full h-full object-cover" />
-                      ) : (
-                        <span className="text-sm font-black text-[var(--text-primary)]">
-                          {(creator.name || 'C').charAt(0).toUpperCase()}
-                        </span>
-                      )}
+            <div className="hero-marquee overflow-hidden py-1">
+              <div className="hero-marquee-track">
+                {[...featuredCreators, ...featuredCreators].map((creator, index) => (
+                  <button
+                    key={`${creator.id}-${index}`}
+                    type="button"
+                    onClick={() => onViewProfile?.(creator)}
+                    className="w-[240px] shrink-0 text-left rounded-xl border border-[var(--border-primary)] bg-[var(--bg-card)] p-4 cursor-pointer hover:-translate-y-1 hover:shadow-md hover:border-[var(--accent)]"
+                  >
+                    <div className="flex items-start justify-between mb-3">
+                      <div className="w-12 h-12 rounded-full border border-[var(--border-primary)] bg-[var(--bg-card-subtle)] overflow-hidden flex items-center justify-center shrink-0">
+                        {creator.avatarUrl ? (
+                          <img src={creator.avatarUrl} alt={creator.name} className="w-full h-full object-cover" />
+                        ) : (
+                          <span className="text-sm font-black text-[var(--text-primary)]">
+                            {(creator.name || 'C').charAt(0).toUpperCase()}
+                          </span>
+                        )}
+                      </div>
+                      <Bookmark className="w-4 h-4 text-[var(--text-muted)]" />
                     </div>
-                    <Bookmark className="w-4 h-4 text-[var(--text-muted)]" />
-                  </div>
-                  <div className="flex items-center gap-1">
-                    <span className="text-sm font-bold text-[var(--text-primary)] truncate">{creator.name}</span>
-                    {creator.isVerified && <BadgeCheck className="w-3.5 h-3.5 text-[var(--verified-blue)] shrink-0" />}
-                  </div>
-                  <div className="text-[11px] text-[var(--text-secondary)] mt-0.5 truncate">
-                    {creator.followers || 'Verified'} • {creator.niche || 'Creator'}
-                  </div>
-                </button>
-              ))}
+                    <div className="flex items-center gap-1">
+                      <span className="text-sm font-bold text-[var(--text-primary)] truncate">{creator.name}</span>
+                      {creator.isVerified && <BadgeCheck className="w-3.5 h-3.5 text-[var(--verified-blue)] shrink-0" />}
+                    </div>
+                    <div className="text-[11px] text-[var(--text-secondary)] mt-0.5 truncate">
+                      {creator.followers || 'Verified'} • {creator.niche || 'Creator'}
+                    </div>
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         )}
