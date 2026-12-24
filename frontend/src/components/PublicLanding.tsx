@@ -281,6 +281,7 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
   return (
     <div className="relative min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] selection:bg-[var(--accent)]/20 selection:text-[var(--accent)] transition-colors duration-200">
       <AmbientBackdrop />
+      <div className="relative z-10">
 
       {/* ─────────────────────────────────────────────────────────────
           1. HEADER NAVIGATION
@@ -1570,7 +1571,7 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
           </div>
         </div>
       </footer>
-
+      </div>
     </div>
   );
 };
