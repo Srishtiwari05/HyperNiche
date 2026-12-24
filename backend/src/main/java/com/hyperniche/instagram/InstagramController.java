@@ -25,10 +25,12 @@ public class InstagramController {
         this.instagram = instagram;
     }
 
+    // shortcut: paused Facebook-config OAuth (/me/assigned_instagram_accounts) so creators never accidentally link Hyperniche's Meta Business account; re-enable once switched to direct Instagram Login.
     @PostMapping("/connect")
     @PreAuthorize("hasRole('CREATOR')")
     public ResponseEntity<ApiResponse<Map<String, String>>> connect(@AuthenticationPrincipal UserPrincipal principal) {
-        return ResponseEntity.ok(ApiResponse.success(Map.of("authorizationUrl", instagram.beginLogin(principal.getId()))));
+        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
+                .body(ApiResponse.error("Instagram OAuth connection is temporarily paused. Please add your Instagram handle and stats manually in Edit Profile."));
     }
 
     @GetMapping("/callback")

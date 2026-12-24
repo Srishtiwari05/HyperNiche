@@ -3,7 +3,8 @@ import { useAuth } from '../context/AuthContext';
 import { useMarketplace } from '../context/MarketplaceContext';
 import { PortfolioSample, SocialLinks, UserProfile } from '../types';
 import { VerificationBadge } from './VerificationBadge';
-import { InstagramConnectCard } from './InstagramConnectCard';
+// shortcut: InstagramConnectCard paused until switched to direct Instagram-only OAuth.
+// import { InstagramConnectCard } from './InstagramConnectCard';
 import { CATEGORIES } from '../config/categories';
 import { uploadMedia } from '../lib/storage';
 import {
@@ -1276,7 +1277,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
                 </div>
               </section>
 
-              {/* OFFICIAL INSTAGRAM CONNECTION (Optional, private to creator) */}
+              {/* OFFICIAL INSTAGRAM CONNECTION (Paused until direct Instagram-only OAuth is configured)
               {!isBusiness && showPrivateControls && (
                 <section className="pt-4 border-t border-[var(--border-primary)] space-y-2">
                   <div className="flex items-center justify-between">
@@ -1290,6 +1291,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
                   <InstagramConnectCard creatorId={profile.id} />
                 </section>
               )}
+              */}
 
               {/* CREATOR PORTFOLIO & SAMPLES */}
               {!isBusiness && (

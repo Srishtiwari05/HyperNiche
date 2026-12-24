@@ -330,7 +330,7 @@ export const MarketplaceProvider: React.FC<{ children: React.ReactNode }> = ({ c
   useEffect(() => {
     if (isAuthLoading) return;
     void loadMarketplace(true);
-  }, [selectedCategory, currentUser?.id, userProfile?.role, userProfile?.activeRole, isAuthLoading]);
+  }, [selectedCategory, currentUser?.id, isAuthLoading]);
 
   // 2. Fetch authenticated user applications and conversations
   useEffect(() => {

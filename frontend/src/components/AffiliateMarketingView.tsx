@@ -409,7 +409,11 @@ export const AffiliateMarketingView: React.FC<AffiliateMarketingViewProps> = ({
       {activeTab === 'programs' && (
         <div className="space-y-4">
           {programs.map((prog) => {
-            const trackingLink = `https://hyperniche.in/ref/${(userProfile?.handle || '@brand').replace('@', '')}/${prog.codePrefix.toLowerCase()}`;
+            const brandSlug = (userProfile?.name || userProfile?.handle || 'brand')
+              .toLowerCase()
+              .replace(/[^a-z0-9]/g, '')
+              .substring(0, 20) || 'brand';
+            const trackingLink = `https://hyperniche.in/ref/${brandSlug}/${prog.codePrefix.toLowerCase()}`;
             const isCopied = copiedLink === prog.id;
 
             return (
