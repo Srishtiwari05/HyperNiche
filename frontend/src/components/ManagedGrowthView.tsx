@@ -339,7 +339,7 @@ export const ManagedGrowthView: React.FC = () => {
     e.preventDefault();
     if (!selectedSubId) return;
     try {
-      await api.adminUpdateSubscription(selectedSubId, {
+      await api.adminUpdateGrowthSubscription(selectedSubId, {
         status: 'ACTIVE',
         accountManagerName: amName,
         accountManagerEmail: amEmail,
@@ -356,7 +356,7 @@ export const ManagedGrowthView: React.FC = () => {
     e.preventDefault();
     if (!selectedSubId || !newDelivTitle.trim()) return;
     try {
-      await api.adminCreateDeliverable({
+      await api.adminCreateGrowthDeliverable({
         subscriptionId: selectedSubId,
         title: newDelivTitle.trim(),
         deliverableType: newDelivType,
@@ -377,7 +377,7 @@ export const ManagedGrowthView: React.FC = () => {
     e.preventDefault();
     if (!selectedSubId || !repPeriod.trim()) return;
     try {
-      await api.adminCreateReport({
+      await api.adminCreateGrowthReport({
         subscriptionId: selectedSubId,
         periodLabel: repPeriod.trim(),
         totalReach: Number(repReach) || 0,
