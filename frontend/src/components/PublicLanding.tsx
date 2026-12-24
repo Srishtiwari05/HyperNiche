@@ -437,37 +437,37 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
       {/* ─────────────────────────────────────────────────────────────
           2. HERO SECTION
       ───────────────────────────────────────────────────────────── */}
-      <section className="relative z-10 pt-8 pb-14 sm:pt-16 sm:pb-24 border-b border-[var(--border-primary)] overflow-hidden">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="relative z-10 pt-5 pb-10 sm:pt-8 sm:pb-12 border-b border-[var(--border-primary)] overflow-hidden">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           
           {/* Top Micro-badge */}
-          <div className="flex justify-center mb-5 sm:mb-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold bg-[var(--bg-card)] border border-[var(--border-primary)] text-[var(--text-secondary)] shadow-2xs text-center max-w-full">
+          <div className="flex justify-center mb-3 sm:mb-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-semibold bg-[var(--bg-card)] border border-[var(--border-primary)] text-[var(--text-secondary)] shadow-2xs text-center max-w-full">
               <span className="w-2 h-2 rounded-full bg-[var(--accent)] animate-pulse shrink-0" />
               <span className="truncate">Where focused creator communities power modern Indian commerce.</span>
             </div>
           </div>
 
           {/* Headline */}
-          <div className="text-center max-w-4xl mx-auto">
-            <h1 className="text-3xl sm:text-5xl lg:text-[72px] font-black tracking-tight leading-[1.1] font-['Archivo'] text-[var(--text-primary)] break-words">
+          <div className="text-center max-w-3xl mx-auto">
+            <h1 className="text-3xl sm:text-5xl lg:text-[56px] font-black tracking-tight leading-[1.06] font-['Archivo'] text-[var(--text-primary)] break-words">
               Direct sponsorships. <br className="hidden sm:inline" />
               <span className="relative inline-block mt-1 sm:mt-0">
                 <span className="relative z-10 text-[var(--accent)] italic font-serif tracking-normal">Built on real trust.*</span>
-                <span className="absolute left-0 bottom-1 sm:bottom-2 w-full h-2.5 sm:h-4 bg-[var(--accent-soft)] -z-0 -rotate-1 rounded-sm" />
+                <span className="absolute left-0 bottom-1 sm:bottom-1.5 w-full h-2 sm:h-3 bg-[var(--accent-soft)] -z-0 -rotate-1 rounded-sm" />
               </span>
             </h1>
 
             {/* Shortened, Punchy Subtitle */}
-            <p className="mt-4 sm:mt-5 text-sm sm:text-lg text-[var(--text-secondary)] max-w-xl mx-auto leading-relaxed">
+            <p className="mt-3 text-xs sm:text-base text-[var(--text-secondary)] max-w-lg mx-auto leading-relaxed">
               Direct partnerships between Indian brands and specialized creators across 15 niches. Transparent INR budgets, zero agency cuts.
             </p>
 
             {/* Dual CTAs (Responsive on Mobile) */}
-            <div className="mt-7 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 max-w-md sm:max-w-none mx-auto">
+            <div className="mt-5 flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3 max-w-md sm:max-w-none mx-auto">
               <button
                 onClick={() => onCreateAccount('creator')}
-                className="w-full sm:w-auto justify-center group px-7 py-3.5 rounded-xl bg-[var(--accent)] text-white text-xs sm:text-sm font-black shadow-md hover:opacity-95 hover:-translate-y-0.5 transition-all inline-flex items-center gap-2 cursor-pointer"
+                className="w-full sm:w-auto justify-center group px-6 py-2.5 rounded-xl bg-[var(--accent)] text-white text-xs sm:text-sm font-black shadow-md hover:opacity-95 hover:-translate-y-0.5 transition-all inline-flex items-center gap-2 cursor-pointer"
               >
                 <span>Discover brand deals</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -475,7 +475,7 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
 
               <button
                 onClick={() => onCreateAccount('business')}
-                className="w-full sm:w-auto justify-center px-7 py-3.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-primary)] text-[var(--text-primary)] text-xs sm:text-sm font-bold hover:border-[var(--text-primary)] hover:-translate-y-0.5 transition-all shadow-2xs inline-flex items-center gap-2 cursor-pointer"
+                className="w-full sm:w-auto justify-center px-6 py-2.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-primary)] text-[var(--text-primary)] text-xs sm:text-sm font-bold hover:border-[var(--text-primary)] hover:-translate-y-0.5 transition-all shadow-2xs inline-flex items-center gap-2 cursor-pointer"
               >
                 <span>Launch campaign brief</span>
                 <ArrowUpRight className="w-4 h-4 text-[var(--text-secondary)]" />
@@ -483,18 +483,18 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
             </div>
 
             {/* Trust reassurance row */}
-            <p className="mt-4 text-[11px] sm:text-xs font-medium text-[var(--text-muted)] tracking-wide">
+            <p className="mt-3 text-[11px] font-medium text-[var(--text-muted)] tracking-wide">
               Upfront budget disclosures • Verified company domains • 100% free for creator applications
             </p>
           </div>
 
           {/* ── Visual Showcase Composition ── */}
-          <div className="mt-10 sm:mt-20 max-w-5xl mx-auto relative">
+          <div className="mt-7 sm:mt-9 max-w-5xl mx-auto relative">
             
             {/* Background dashed decorative connector */}
             <div className="hidden md:block absolute top-1/2 left-12 right-12 h-px border-t border-dashed border-[var(--border-primary)] -z-0" />
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 items-center relative z-10">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 items-stretch relative z-10">
               
               {/* Left Polaroid: Ritu (Culinary creator) */}
               <div className="hero-card-float group relative rounded-2xl sm:rounded-3xl border border-[var(--border-primary)] bg-[var(--bg-card)] p-4 sm:p-5 shadow-sm hover:shadow-md transition-all md:-rotate-2">
@@ -539,45 +539,45 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
               </div>
 
               {/* Center Highlight: The Campaign Deal Card (BeanCraft Roasters) */}
-              <div className="relative rounded-2xl sm:rounded-3xl border-2 border-[var(--accent)] bg-[var(--bg-card)] p-5 sm:p-6 shadow-xl md:scale-105 z-20">
-                <div className="flex items-center justify-between mb-3 sm:mb-4">
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-9 h-9 rounded-xl bg-[var(--accent)] text-white font-black flex items-center justify-center text-xs">
+              <div className="relative rounded-2xl border-2 border-[var(--accent)] bg-[var(--bg-card)] p-4 sm:p-5 shadow-xl flex flex-col justify-between z-20">
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <div className="w-8 h-8 rounded-lg bg-[var(--accent)] text-white font-black flex items-center justify-center text-xs shrink-0">
                       BC
                     </div>
-                    <div>
-                      <div className="text-xs font-black text-[var(--text-primary)]">BeanCraft Roasters</div>
-                      <div className="text-[10px] text-[var(--text-muted)]">Verified Brand Partner</div>
+                    <div className="min-w-0">
+                      <div className="text-xs font-black text-[var(--text-primary)] truncate">BeanCraft Roasters</div>
+                      <div className="text-[10px] text-[var(--text-muted)] truncate">Verified Brand Partner</div>
                     </div>
                   </div>
-                  <span className="px-2.5 py-1 rounded-full bg-[var(--badge-green-bg)] text-[var(--badge-green-text)] text-[10px] font-bold flex items-center gap-1">
-                    <BadgeCheck className="w-3 h-3" /> Authenticated
+                  <span className="px-2 py-0.5 rounded-full bg-[var(--badge-green-bg)] text-[var(--badge-green-text)] text-[10px] font-bold flex items-center gap-1 shrink-0 whitespace-nowrap">
+                    <BadgeCheck className="w-3 h-3" /> Verified
                   </span>
                 </div>
 
-                <div className="py-2 sm:py-3">
+                <div className="py-1.5">
                   <div className="text-[10px] font-bold uppercase tracking-wider text-[var(--accent)] mb-1">
                     Spotlight Sponsorship
                   </div>
-                  <h2 className="text-base sm:text-lg font-black text-[var(--text-primary)] font-['Archivo'] leading-snug">
+                  <h2 className="text-sm sm:text-base font-black text-[var(--text-primary)] font-['Archivo'] leading-snug">
                     Artisan Cold Brew for Monsoon Study Sessions
                   </h2>
                 </div>
 
-                <div className="mt-3 pt-3 border-t border-[var(--border-primary)] flex items-center justify-between">
-                  <div>
+                <div className="mt-3 pt-3 border-t border-[var(--border-primary)] flex items-end justify-between gap-2">
+                  <div className="min-w-0">
                     <div className="text-[10px] text-[var(--text-secondary)] font-medium">Stated payout pool</div>
-                    <div className="text-base sm:text-lg font-black text-[var(--text-primary)] font-['Archivo']">
+                    <div className="text-sm sm:text-base font-black text-[var(--text-primary)] font-['Archivo'] whitespace-nowrap">
                       ₹30,000 – ₹55,000
                     </div>
                   </div>
-                  <span className="px-2.5 sm:px-3 py-1 rounded-lg bg-[var(--bg-primary)] border border-[var(--border-primary)] text-[10px] sm:text-[11px] font-bold text-[var(--text-secondary)]">
+                  <span className="px-2.5 py-1 rounded-lg bg-[var(--bg-primary)] border border-[var(--border-primary)] text-[10px] font-bold text-[var(--text-secondary)] whitespace-nowrap shrink-0">
                     Reels & Stories
                   </span>
                 </div>
 
                 {/* Floating pill sticker */}
-                <div className="absolute -bottom-3.5 right-4 bg-[var(--accent)] text-white px-3 py-1 rounded-full text-[10px] font-black shadow-md flex items-center gap-1">
+                <div className="absolute -bottom-3 right-4 bg-[var(--accent)] text-white px-2.5 py-0.5 rounded-full text-[10px] font-black shadow-md flex items-center gap-1 whitespace-nowrap">
                   <Sparkles className="w-3 h-3" /> Pitches open now
                 </div>
               </div>
