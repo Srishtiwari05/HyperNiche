@@ -2,14 +2,13 @@ import React, { useState } from 'react';
 import { useMarketplace } from '../context/MarketplaceContext';
 import { Campaign } from '../types';
 import { CATEGORIES } from '../config/categories';
-import { X, Check, AlertCircle, ImagePlus } from 'lucide-react';
+import { X, Check, AlertCircle, ImagePlus, ArrowRight } from 'lucide-react';
 import { uploadMedia } from '../lib/storage';
 import { toIsoDate } from '../lib/utils';
 
 interface CreateCampaignModalProps {
   isOpen: boolean;
   onClose: () => void;
-  /** When provided the modal opens in edit mode, pre-filled with the campaign's data */
   initialCampaign?: Campaign;
 }
 
@@ -27,59 +26,88 @@ export const TARGET_PLATFORMS = [
   'Moj',
 ] as const;
 
-export const CreateCampaignModal: React.FC<CreateCampaignModalProps> = ({ isOpen, onClose, initialCampaign }) => {
+const BUDGET_PRESETS = [
+  { label: '₹10K – ₹50K', value: '25000' },
+  { label: '₹5K – ₹10K', value: '7500' },
+  { label: '₹50K – ₹1L', value: '75000' },
+  { label: '₹1L+', value: '125000' },
+  { label: 'Custom amount', value: 'custom' },
+];
+
+export const CreateCampaignModal: React.FC<CreateCampaignModalProps> = ({
+  isOpen,
+  onClose,
+  initialCampaign,
+}) => {
   const { createCampaign, updateCampaign } = useMarketplace();
   const isEditing = Boolean(initialCampaign);
 
+  const [step, setStep] = useState<1 | 2 | 3>(1);
   const [title, setTitle] = useState(initialCampaign?.title ?? '');
   const [category, setCategory] = useState(initialCampaign?.category ?? CATEGORIES[0].name);
-  const [budget, setBudget] = useState(initialCampaign ? String(initialCampaign.budget) : '100');
+  const [budgetPreset, setBudgetPreset] = useState<string>(initialCampaign ? 'custom' : '25000');
+  const [budget, setBudget] = useState(initialCampaign ? String(initialCampaign.budget) : '25000');
+  const [collabType, setCollabType] = useState<'Paid' | 'Gifted' | 'Both'>('Paid');
   const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>(
     initialCampaign?.platforms?.length ? initialCampaign.platforms : ['Instagram Reels']
   );
-  const [deadline, setDeadline] = useState(toIsoDate(initialCampaign?.deadline || initialCampaign?.submissionDeadline) || '');
-  const [contentType, setContentType] = useState(initialCampaign?.contentType ?? '1x 60s Reel + 2x Stories');
+  const [deadline, setDeadline] = useState(
+    toIsoDate(initialCampaign?.deadline || initialCampaign?.submissionDeadline) || ''
+  );
+  const [contentType, setContentType] = useState(
+    initialCampaign?.contentType ?? '1x 60s Reel + 2x Stories'
+  );
   const [description, setDescription] = useState(initialCampaign?.description ?? '');
   const [requirements, setRequirements] = useState(initialCampaign?.requirements ?? '');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState(initialCampaign?.imageUrl || '');
-  const [step, setStep] = useState<1 | 2>(1);
 
   if (!isOpen) return null;
 
   const todayStr = new Date().toISOString().split('T')[0];
 
-  const handleNextStep = () => {
-    setError('');
-    const parsedBudget = parseFloat(budget);
-    if (!title.trim()) {
-      setError('Please enter a campaign title.');
-      return;
-    }
-    if (isNaN(parsedBudget) || parsedBudget <= 0) {
-      setError('Please enter a valid positive budget amount in ₹.');
-      return;
-    }
-    if (!deadline) {
-      setError('Please select a submission deadline.');
-      return;
-    }
-    if (deadline < todayStr) {
-      setError('Submission deadline cannot be in the past. Please select today or a future date.');
-      return;
-    }
-    setStep(2);
-  };
-
   const togglePlatform = (p: string) => {
     setError('');
-    if (selectedPlatforms.includes(p)) {
-      setSelectedPlatforms(selectedPlatforms.filter((item) => item !== p));
-    } else {
-      setSelectedPlatforms([...selectedPlatforms, p]);
+    setSelectedPlatforms((prev) =>
+      prev.includes(p) ? prev.filter((item) => item !== p) : [...prev, p]
+    );
+  };
+
+  const handleBudgetPresetChange = (val: string) => {
+    setBudgetPreset(val);
+    if (val !== 'custom') setBudget(val);
+  };
+
+  const validateAndGo = (target: 1 | 2 | 3) => {
+    setError('');
+    if (target >= 2) {
+      if (!title.trim() || !description.trim()) {
+        setError('Please enter a campaign title and description.');
+        return;
+      }
+      const parsedBudget = parseFloat(budget);
+      if (isNaN(parsedBudget) || parsedBudget <= 0) {
+        setError('Please enter a valid positive budget in ₹.');
+        return;
+      }
     }
+    if (target === 3) {
+      if (selectedPlatforms.length === 0) {
+        setError('Please select at least one target platform.');
+        return;
+      }
+      if (!deadline) {
+        setError('Please select a submission deadline.');
+        return;
+      }
+      if (deadline < todayStr) {
+        setError('Submission deadline cannot be in the past.');
+        return;
+      }
+    }
+    setStep(target);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -91,29 +119,20 @@ export const CreateCampaignModal: React.FC<CreateCampaignModalProps> = ({ isOpen
       setError('Please enter a valid positive budget amount in ₹.');
       return;
     }
-
     if (!title.trim() || !description.trim()) {
       setError('Please fill in all required fields.');
       return;
     }
-
     if (selectedPlatforms.length === 0) {
-      setError('Please select at least one target platform for your campaign.');
+      setError('Please select at least one target platform.');
       return;
     }
-
-    if (!deadline) {
-      setError('Please select a submission deadline.');
-      return;
-    }
-
-    if (deadline < todayStr) {
-      setError('Submission deadline cannot be in the past. Please select today or a future date.');
+    if (!deadline || deadline < todayStr) {
+      setError('Please select today or a future submission deadline.');
       return;
     }
 
     const isoDeadline = toIsoDate(deadline) || deadline;
-
     setIsSubmitting(true);
     try {
       let imageUrl = initialCampaign?.imageUrl || '';
@@ -121,250 +140,257 @@ export const CreateCampaignModal: React.FC<CreateCampaignModalProps> = ({ isOpen
         imageUrl = await uploadMedia(imageFile, 'campaigns');
       }
 
+      const payload = {
+        title: title.trim(),
+        category,
+        budget: parsedBudget,
+        platforms: selectedPlatforms,
+        platform: selectedPlatforms.join(', '),
+        deadline: isoDeadline,
+        contentType: `${collabType} • ${contentType.trim()}`,
+        description: description.trim(),
+        requirements: requirements.trim() || undefined,
+        imageUrl,
+      };
+
       if (isEditing && initialCampaign) {
-        await updateCampaign(initialCampaign.id, {
-          title: title.trim(),
-          category,
-          budget: parsedBudget,
-          platforms: selectedPlatforms,
-          platform: selectedPlatforms.join(', '),
-          deadline: isoDeadline || initialCampaign.deadline,
-          contentType: contentType.trim(),
-          description: description.trim(),
-          requirements: requirements.trim() || undefined,
-          imageUrl,
-        });
+        await updateCampaign(initialCampaign.id, payload);
       } else {
-        await createCampaign({
-          title: title.trim(),
-          category,
-          budget: parsedBudget,
-          platforms: selectedPlatforms,
-          platform: selectedPlatforms.join(', '),
-          deadline: isoDeadline,
-          contentType: contentType.trim(),
-          description: description.trim(),
-          requirements: requirements.trim() || undefined,
-          status: 'open',
-          imageUrl,
-        });
+        await createCampaign({ ...payload, status: 'open' });
       }
       onClose();
     } catch (err: any) {
-      setError(err.message || (isEditing ? 'Failed to save changes. Please try again.' : 'Failed to post campaign. Please try again.'));
+      setError(err.message || 'Failed to publish campaign. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 bg-[var(--modal-overlay)] backdrop-blur-xs">
-      <div className="bg-[var(--bg-card)] border border-[var(--border-primary)] text-[var(--text-primary)] rounded-2xl max-w-xl w-full flex flex-col shadow-xl transition-colors overflow-hidden">
-        
-        {/* Compact header with step indicator */}
-        <div className="flex items-center justify-between px-4 sm:px-5 py-3 border-b border-[var(--border-primary)] shrink-0 gap-3">
-          <div className="min-w-0">
-            <h3 className="text-base font-bold tracking-tight text-[var(--text-primary)] font-['Archivo'] truncate">
-              {isEditing ? 'Edit campaign' : 'Post a campaign'}
-            </h3>
-            <div className="flex items-center gap-2 mt-1">
-              <button
-                type="button"
-                onClick={() => setStep(1)}
-                className={`text-[10px] font-bold px-2 py-0.5 rounded-full cursor-pointer transition-colors ${
-                  step === 1
-                    ? 'bg-[var(--accent)] text-white'
-                    : 'bg-[var(--input-bg)] text-[var(--text-muted)] border border-[var(--border-primary)]'
-                }`}
-              >
-                1. Basics
-              </button>
-              <button
-                type="button"
-                onClick={handleNextStep}
-                className={`text-[10px] font-bold px-2 py-0.5 rounded-full cursor-pointer transition-colors ${
-                  step === 2
-                    ? 'bg-[var(--accent)] text-white'
-                    : 'bg-[var(--input-bg)] text-[var(--text-muted)] border border-[var(--border-primary)]'
-                }`}
-              >
-                2. Platforms & brief
-              </button>
-            </div>
-          </div>
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[var(--modal-overlay)]">
+      <div className="bg-[var(--bg-card)] border border-[var(--border-primary)] text-[var(--text-primary)] rounded-2xl max-w-2xl w-full shadow-lg overflow-hidden">
+        {/* Header */}
+        <div className="flex items-center justify-between px-5 sm:px-6 pt-5 pb-3">
+          <h3 className="text-lg sm:text-xl font-black tracking-tight text-[var(--text-primary)] font-['Archivo']">
+            {isEditing ? 'Edit Campaign' : 'Post a Campaign'}
+          </h3>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="p-1.5 rounded-lg hover:bg-[var(--border-primary)]/40 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer shrink-0"
+            className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="flex flex-col">
-          <div className="px-4 sm:px-5 py-3.5 space-y-3">
+        {/* 3-Step Stepper matching Screen 3 */}
+        <div className="px-5 sm:px-6 pb-4 flex items-center gap-3 text-xs font-semibold">
+          {[
+            { num: 1 as const, label: 'Basic Details' },
+            { num: 2 as const, label: 'Requirements' },
+            { num: 3 as const, label: 'Review & Publish' },
+          ].map((item, idx) => (
+            <React.Fragment key={item.num}>
+              <button
+                type="button"
+                onClick={() => validateAndGo(item.num)}
+                className="inline-flex items-center gap-2 cursor-pointer shrink-0"
+              >
+                <span
+                  className={`w-6 h-6 rounded-full inline-flex items-center justify-center text-[11px] font-bold ${
+                    step === item.num
+                      ? 'bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]'
+                      : step > item.num
+                      ? 'bg-[var(--accent)] text-white'
+                      : 'bg-[var(--bg-card-subtle)] text-[var(--text-secondary)] border border-[var(--border-primary)]'
+                  }`}
+                >
+                  {step > item.num ? <Check className="w-3.5 h-3.5" /> : item.num}
+                </span>
+                <span className={step === item.num ? 'text-[var(--text-primary)] font-bold' : 'text-[var(--text-muted)] hidden sm:inline'}>
+                  {item.label}
+                </span>
+              </button>
+              {idx < 2 && <div className="flex-1 h-px bg-[var(--border-primary)]" />}
+            </React.Fragment>
+          ))}
+        </div>
+
+        <form onSubmit={handleSubmit}>
+          <div className="px-5 sm:px-6 pb-5 pt-2">
             {error && (
-              <div className="p-2 rounded-xl bg-[var(--badge-pink-bg)] text-[var(--badge-pink-text)] text-xs font-semibold flex items-center gap-2 border border-[var(--border-primary)]">
+              <div className="mb-3 p-2.5 rounded-lg bg-[var(--badge-pink-bg)] text-[var(--badge-pink-text)] text-xs font-semibold flex items-center gap-2 border border-[var(--border-primary)]">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{error}</span>
               </div>
             )}
 
-            {step === 1 ? (
-              <div className="space-y-3">
-                <div>
-                  <label className="block text-[11px] font-semibold mb-1 text-[var(--text-primary)]">
-                    Campaign title *
-                  </label>
-                  <input
-                    type="text"
-                    value={title}
-                    onChange={(e) => setTitle(e.target.value)}
-                    placeholder="e.g. Summer Linen Resort Shirts Showcase"
-                    required
-                    className="w-full px-3 py-2 rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] text-sm text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
-                  />
-                </div>
-
-                <div className="grid grid-cols-2 gap-2.5">
+            {/* STEP 1: Basic Details matching Screen 3 */}
+            {step === 1 && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-3.5">
                   <div>
-                    <label className="block text-[11px] font-semibold mb-1 text-[var(--text-primary)]">
+                    <label className="block text-xs font-bold mb-1.5 text-[var(--text-primary)]">
+                      Campaign Title *
+                    </label>
+                    <input
+                      type="text"
+                      value={title}
+                      onChange={(e) => setTitle(e.target.value)}
+                      placeholder="Enter campaign title..."
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border-primary)] bg-[var(--input-bg)] text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold mb-1.5 text-[var(--text-primary)]">
                       Category *
                     </label>
                     <select
                       value={category}
                       onChange={(e) => setCategory(e.target.value)}
-                      className="w-full px-2.5 py-2 rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] text-sm text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] cursor-pointer"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border-primary)] bg-[var(--input-bg)] text-sm text-[var(--text-primary)] cursor-pointer"
                     >
                       {CATEGORIES.map((cat) => (
-                        <option key={cat.id} value={cat.name}>
-                          {cat.name}
-                        </option>
+                        <option key={cat.id} value={cat.name}>{cat.name}</option>
                       ))}
                     </select>
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-semibold mb-1 text-[var(--text-primary)]">
-                      Budget (₹ INR) *
+                    <label className="block text-xs font-bold mb-1.5 text-[var(--text-primary)]">
+                      Description *
                     </label>
-                    <div className="relative">
-                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-[var(--text-muted)]">
-                        ₹
-                      </span>
+                    <textarea
+                      rows={3}
+                      value={description}
+                      onChange={(e) => setDescription(e.target.value)}
+                      placeholder="Describe your campaign in detail..."
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border-primary)] bg-[var(--input-bg)] text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] resize-none"
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-3.5">
+                  <div>
+                    <label className="block text-xs font-bold mb-1.5 text-[var(--text-primary)]">
+                      Budget Range
+                    </label>
+                    <select
+                      value={budgetPreset}
+                      onChange={(e) => handleBudgetPresetChange(e.target.value)}
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border-primary)] bg-[var(--input-bg)] text-sm text-[var(--text-primary)] cursor-pointer"
+                    >
+                      {BUDGET_PRESETS.map((preset) => (
+                        <option key={preset.label} value={preset.value}>{preset.label}</option>
+                      ))}
+                    </select>
+                    {budgetPreset === 'custom' && (
                       <input
                         type="number"
                         value={budget}
                         onChange={(e) => setBudget(e.target.value)}
-                        placeholder="100"
-                        required
-                        step="any"
-                        className="w-full pl-7 pr-2.5 py-2 rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] text-sm text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+                        placeholder="Enter INR amount"
+                        className="mt-2 w-full px-3.5 py-2 rounded-lg border border-[var(--border-primary)] bg-[var(--input-bg)] text-sm text-[var(--text-primary)]"
                       />
+                    )}
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold mb-2 text-[var(--text-primary)]">
+                      Collaboration Type
+                    </label>
+                    <div className="flex items-center gap-4">
+                      {(['Paid', 'Gifted', 'Both'] as const).map((type) => (
+                        <label key={type} className="inline-flex items-center gap-2 text-sm text-[var(--text-primary)] cursor-pointer">
+                          <input
+                            type="radio"
+                            name="collabType"
+                            checked={collabType === type}
+                            onChange={() => setCollabType(type)}
+                            className="accent-[#171717]"
+                          />
+                          <span>{type}</span>
+                        </label>
+                      ))}
                     </div>
                   </div>
                 </div>
-
-                <div className="grid grid-cols-2 gap-2.5">
-                  <div>
-                    <label className="block text-[11px] font-semibold mb-1 text-[var(--text-primary)]">
-                      Deliverable *
-                    </label>
-                    <input
-                      type="text"
-                      value={contentType}
-                      onChange={(e) => setContentType(e.target.value)}
-                      placeholder="1x Reel + 2x Stories"
-                      required
-                      className="w-full px-2.5 py-2 rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] text-sm text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-[11px] font-semibold mb-1 text-[var(--text-primary)]">
-                      Deadline *
-                    </label>
-                    <input
-                      type="date"
-                      value={deadline}
-                      onChange={(e) => setDeadline(e.target.value)}
-                      min={todayStr}
-                      required
-                      className="w-full px-2.5 py-2 rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] text-sm text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] cursor-pointer"
-                    />
-                  </div>
-                </div>
               </div>
-            ) : (
-              <div className="space-y-2.5">
+            )}
+
+            {/* STEP 2: Requirements */}
+            {step === 2 && (
+              <div className="space-y-3.5">
                 <div>
-                  <div className="flex items-center justify-between mb-1">
-                    <label className="block text-[11px] font-semibold text-[var(--text-primary)]">
-                      Target platform *
-                    </label>
-                    <span className="text-[10px] text-[var(--text-muted)]">
-                      {selectedPlatforms.length} selected
-                    </span>
+                  <div className="flex items-center justify-between mb-1.5">
+                    <label className="text-xs font-bold text-[var(--text-primary)]">Target Platforms *</label>
+                    <span className="text-[11px] text-[var(--text-muted)]">{selectedPlatforms.length} selected</span>
                   </div>
-                  <div className="flex flex-wrap gap-1">
+                  <div className="flex flex-wrap gap-1.5">
                     {TARGET_PLATFORMS.map((plat) => {
-                      const isSelected = selectedPlatforms.includes(plat);
+                      const active = selectedPlatforms.includes(plat);
                       return (
                         <button
                           key={plat}
                           type="button"
                           onClick={() => togglePlatform(plat)}
-                          className={`px-2 py-1 rounded-lg text-[11px] font-semibold border transition-all cursor-pointer inline-flex items-center gap-1 ${
-                            isSelected
-                              ? 'bg-[var(--accent)] text-white border-[var(--accent)] font-bold'
-                              : 'bg-[var(--input-bg)] text-[var(--text-secondary)] border-[var(--border-primary)] hover:border-[var(--accent)] hover:text-[var(--text-primary)]'
+                          className={`px-2.5 py-1 rounded-lg text-xs font-semibold border cursor-pointer ${
+                            active
+                              ? 'bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] border-[var(--btn-primary-bg)]'
+                              : 'bg-[var(--input-bg)] text-[var(--text-secondary)] border-[var(--border-primary)]'
                           }`}
                         >
-                          {isSelected && <Check className="w-3 h-3 shrink-0" />}
-                          <span>{plat}</span>
+                          {plat}
                         </button>
                       );
                     })}
                   </div>
                 </div>
 
-                <div>
-                  <label className="block text-[11px] font-semibold mb-1 text-[var(--text-primary)]">
-                    Description & guidelines *
-                  </label>
-                  <textarea
-                    rows={2}
-                    value={description}
-                    onChange={(e) => setDescription(e.target.value)}
-                    placeholder="Creator vibe, key talking points, and visual style..."
-                    required
-                    className="w-full px-3 py-1.5 rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] text-sm text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] resize-none"
-                  />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-bold mb-1 text-[var(--text-primary)]">Deliverable Format *</label>
+                    <input
+                      type="text"
+                      value={contentType}
+                      onChange={(e) => setContentType(e.target.value)}
+                      className="w-full px-3 py-2 rounded-lg border border-[var(--border-primary)] bg-[var(--input-bg)] text-sm text-[var(--text-primary)]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold mb-1 text-[var(--text-primary)]">Submission Deadline *</label>
+                    <input
+                      type="date"
+                      value={deadline}
+                      min={todayStr}
+                      onChange={(e) => setDeadline(e.target.value)}
+                      className="w-full px-3 py-2 rounded-lg border border-[var(--border-primary)] bg-[var(--input-bg)] text-sm text-[var(--text-primary)]"
+                    />
+                  </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-end">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
                   <div>
-                    <label className="block text-[11px] font-semibold mb-1 text-[var(--text-primary)]">
-                      Requirements (Optional)
-                    </label>
+                    <label className="block text-xs font-bold mb-1 text-[var(--text-primary)]">Creator Requirements (Optional)</label>
                     <input
                       type="text"
                       value={requirements}
                       onChange={(e) => setRequirements(e.target.value)}
-                      placeholder="e.g. Min 15K followers"
-                      className="w-full px-2.5 py-2 rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] text-sm text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+                      placeholder="e.g. Min 15K followers, clean aesthetic"
+                      className="w-full px-3 py-2 rounded-lg border border-[var(--border-primary)] bg-[var(--input-bg)] text-sm text-[var(--text-primary)]"
                     />
                   </div>
 
-                  <label className="flex items-center gap-2 px-2.5 py-1.5 rounded-xl border border-dashed border-[var(--border-primary)] bg-[var(--input-bg)] cursor-pointer hover:border-[var(--accent)] transition-colors h-[38px]">
+                  <label className="flex items-center gap-2.5 px-3 py-2 rounded-lg border border-dashed border-[var(--border-subtle)] bg-[var(--bg-primary)] cursor-pointer">
                     {imagePreview ? (
                       <img src={imagePreview} alt="Preview" className="w-6 h-6 rounded object-cover shrink-0" />
                     ) : (
                       <ImagePlus className="w-4 h-4 text-[var(--text-muted)] shrink-0" />
                     )}
-                    <span className="text-[11px] font-semibold text-[var(--text-primary)] truncate">
-                      {imagePreview ? 'Replace image' : 'Cover image (optional)'}
+                    <span className="text-xs font-semibold text-[var(--text-primary)] truncate">
+                      {imagePreview ? 'Replace cover image' : 'Upload cover image'}
                     </span>
                     <input
                       type="file"
@@ -382,37 +408,68 @@ export const CreateCampaignModal: React.FC<CreateCampaignModalProps> = ({ isOpen
                 </div>
               </div>
             )}
+
+            {/* STEP 3: Review & Publish */}
+            {step === 3 && (
+              <div className="rounded-xl border border-[var(--border-primary)] bg-[var(--bg-primary)] p-4 space-y-2.5 text-xs">
+                <div className="flex items-center justify-between">
+                  <span className="text-[var(--text-muted)] font-medium">Title</span>
+                  <span className="font-bold text-[var(--text-primary)]">{title}</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-[var(--text-muted)] font-medium">Category & Type</span>
+                  <span className="font-semibold text-[var(--text-primary)]">{category} • {collabType}</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-[var(--text-muted)] font-medium">Budget</span>
+                  <span className="font-bold text-[var(--accent)]">₹{Number(budget || 0).toLocaleString('en-IN')}</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-[var(--text-muted)] font-medium">Deadline</span>
+                  <span className="font-semibold text-[var(--text-primary)]">{deadline}</span>
+                </div>
+                <div className="flex items-center justify-between gap-4">
+                  <span className="text-[var(--text-muted)] font-medium">Platforms</span>
+                  <span className="font-semibold text-[var(--text-primary)] text-right">{selectedPlatforms.join(', ')}</span>
+                </div>
+                <div className="pt-2 border-t border-[var(--border-primary)] text-[var(--text-secondary)]">
+                  {description}
+                </div>
+              </div>
+            )}
           </div>
 
-          {/* Fixed compact footer */}
-          <div className="px-4 sm:px-5 py-3 border-t border-[var(--border-primary)] bg-[var(--bg-card)] flex items-center justify-between gap-2.5 shrink-0">
+          {/* Footer matching Screen 3 */}
+          <div className="px-5 sm:px-6 py-4 border-t border-[var(--border-primary)] flex items-center justify-between">
             <button
               type="button"
-              onClick={step === 1 ? onClose : () => { setError(''); setStep(1); }}
-              className="px-4 py-2 rounded-xl border border-[var(--border-primary)] text-xs font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+              onClick={step === 1 ? onClose : () => { setError(''); setStep((s) => (s === 3 ? 2 : 1)); }}
+              className="px-4 py-2 rounded-lg border border-[var(--border-primary)] bg-[var(--bg-card)] text-xs font-semibold text-[var(--text-primary)] cursor-pointer"
             >
               {step === 1 ? 'Cancel' : 'Back'}
             </button>
-            {step === 1 ? (
+
+            {step < 3 ? (
               <button
                 type="button"
-                onClick={handleNextStep}
-                className="px-5 py-2 rounded-xl bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95 transition-opacity cursor-pointer shadow-xs"
+                onClick={() => validateAndGo((step + 1) as 2 | 3)}
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] text-xs font-semibold cursor-pointer"
               >
-                Next →
+                <span>Next Step</span>
+                <ArrowRight className="w-3.5 h-3.5" />
               </button>
             ) : (
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="px-5 py-2 rounded-xl bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95 transition-opacity disabled:opacity-50 cursor-pointer shadow-xs"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] text-xs font-semibold cursor-pointer disabled:opacity-50"
               >
-                {isSubmitting ? (isEditing ? 'Saving...' : 'Publishing...') : (isEditing ? 'Save changes' : 'Publish campaign')}
+                <span>{isSubmitting ? 'Publishing...' : isEditing ? 'Save Changes' : 'Publish Campaign'}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
               </button>
             )}
           </div>
         </form>
-
       </div>
     </div>
   );
