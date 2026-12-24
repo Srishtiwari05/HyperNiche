@@ -51,6 +51,8 @@ export const SignupFlow: React.FC<SignupFlowProps> = ({ initialMode = 'signup', 
     currentUser, 
     signUp, 
     signIn, 
+    signInWithGoogle,
+    requestPasswordReset,
     needsProfileCompletion, 
     completeProfileForCurrentUser,
     updateUserProfile,
@@ -89,6 +91,8 @@ export const SignupFlow: React.FC<SignupFlowProps> = ({ initialMode = 'signup', 
   const [errorMsg, setErrorMsg] = useState('');
   const [saveFailed, setSaveFailed] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isForgotMode, setIsForgotMode] = useState(false);
+  const [resetSentMsg, setResetSentMsg] = useState('');
   const [avatarFile, setAvatarFile] = useState<File | null>(null);
   const [avatarPreview, setAvatarPreview] = useState('');
 
@@ -746,112 +750,253 @@ export const SignupFlow: React.FC<SignupFlowProps> = ({ initialMode = 'signup', 
           </div>
         )}
 
-        {/* SLIDE 4: Create account / Log in */}
+        {/* SLIDE 4: Create account / Log in / Forgot Password / Google Sign-In */}
         {step === 4 && (
-          <div className="animate-in fade-in slide-in-from-right-4 duration-200">
+          <div className="motion-fade-up max-w-md w-full mx-auto bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-2xl p-6 sm:p-7 shadow-xs">
             <div className="text-center mb-6">
               <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] font-['Archivo']">
-                {accountType === 'new' ? 'Create your account' : 'Log into Hyperniche'}
+                {isForgotMode
+                  ? 'Reset your password'
+                  : accountType === 'new'
+                  ? 'Create your account'
+                  : 'Log into Hyperniche'}
               </h2>
-              {/* Role-aware subtitle */}
               <p className="mt-1 text-xs sm:text-sm text-[var(--text-secondary)]">
-                {accountType === 'new'
-                  ? 'Your profile data will be securely saved to Supabase.'
+                {isForgotMode
+                  ? 'Enter your registered email and we will send a secure reset link.'
+                  : accountType === 'new'
+                  ? 'Your profile data will be securely saved to your account.'
                   : role === 'business'
                   ? 'Enter your credentials to manage your brand deals.'
                   : 'Enter your credentials to manage your applications and deals.'}
               </p>
             </div>
 
-            <form onSubmit={handleStep4AuthSubmit} className="space-y-4">
-              <div>
-                <label className="block text-xs font-semibold mb-1.5 text-[var(--text-primary)]">
-                  Email address
-                </label>
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => {
-                    setEmail(e.target.value);
-                    if (errorMsg) { setErrorMsg(''); setSaveFailed(false); }
-                  }}
-                  placeholder="name@domain.com"
-                  required
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] text-[var(--text-primary)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold mb-1.5 text-[var(--text-primary)]">
-                  Password
-                </label>
-                <input
-                  type="password"
-                  value={password}
-                  onChange={(e) => {
-                    setPassword(e.target.value);
-                    if (errorMsg) { setErrorMsg(''); setSaveFailed(false); }
-                  }}
-                  placeholder="••••••••"
-                  required
-                  minLength={8}
-                  className={`w-full px-3.5 py-2.5 rounded-xl border ${
-                    password.length > 0 && password.length < 8
-                      ? 'border-red-500 focus:ring-red-500'
-                      : 'border-[var(--border-primary)] focus:ring-[var(--accent)]'
-                  } bg-[var(--input-bg)] text-[var(--text-primary)] text-sm focus:outline-none focus:ring-2`}
-                />
-                <div className="flex items-center justify-between mt-1">
-                  <span className="text-[10px] text-[var(--text-muted)]">
-                    Minimum 8 characters
-                  </span>
-                  {password.length > 0 && password.length < 8 && (
-                    <span className="text-[11px] font-semibold text-red-600 dark:text-red-400">
-                      Password is too short (minimum 8 characters)
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full py-3 px-4 rounded-xl bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95 transition-all shadow-2xs flex items-center justify-center gap-2 mt-6 disabled:opacity-50 cursor-pointer"
+            {isForgotMode ? (
+              <form
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  setErrorMsg('');
+                  setResetSentMsg('');
+                  setIsSubmitting(true);
+                  try {
+                    await requestPasswordReset(email);
+                    setResetSentMsg('Password reset link sent! Check your inbox and spam folder.');
+                  } catch (err: any) {
+                    setErrorMsg(err.message || 'Could not send reset email.');
+                  } finally {
+                    setIsSubmitting(false);
+                  }
+                }}
+                className="space-y-4"
               >
-                {isSubmitting ? (
-                  <span>Processing...</span>
-                ) : accountType === 'new' ? (
-                  <>
-                    <span>Create account & launch</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </>
-                ) : (
-                  <>
-                    <span>Sign in</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </>
-                )}
-              </button>
+                <div>
+                  <label className="block text-xs font-semibold mb-1.5 text-[var(--text-primary)]">
+                    Email address
+                  </label>
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      if (errorMsg) setErrorMsg('');
+                    }}
+                    placeholder="name@domain.com"
+                    required
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] text-[var(--text-primary)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+                  />
+                </div>
 
-              {/* Clear red error message displayed strictly under the form */}
-              {errorMsg && (
-                <div className="mt-3 p-3 rounded-xl bg-red-500/10 text-red-600 dark:text-red-400 text-xs font-semibold flex items-center justify-between gap-3 border border-red-500/20 animate-in fade-in duration-150">
-                  <div className="flex items-center gap-2">
+                {resetSentMsg && (
+                  <div className="p-3 rounded-xl bg-[var(--badge-green-bg)] text-[var(--badge-green-text)] text-xs font-semibold border border-[var(--border-primary)]">
+                    {resetSentMsg}
+                  </div>
+                )}
+
+                {errorMsg && (
+                  <div className="p-3 rounded-xl bg-red-500/10 text-red-600 dark:text-red-400 text-xs font-semibold flex items-center gap-2 border border-red-500/20">
                     <AlertCircle className="w-4 h-4 shrink-0" />
                     <span>{errorMsg}</span>
                   </div>
-                  {saveFailed && (
-                    <button
-                      type="button"
-                      onClick={handleStep4AuthSubmit}
-                      className="px-3 py-1 rounded-lg bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95 transition-opacity cursor-pointer shrink-0"
-                    >
-                      Retry
-                    </button>
-                  )}
+                )}
+
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="w-full py-3 px-4 rounded-xl bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95 shadow-2xs flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+                >
+                  <span>{isSubmitting ? 'Sending reset link...' : 'Send reset link'}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsForgotMode(false);
+                    setErrorMsg('');
+                    setResetSentMsg('');
+                  }}
+                  className="w-full py-2 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+                >
+                  ← Back to Sign In
+                </button>
+              </form>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  disabled={isSubmitting}
+                  onClick={async () => {
+                    setErrorMsg('');
+                    setIsSubmitting(true);
+                    try {
+                      const pending =
+                        accountType === 'new'
+                          ? role === 'creator'
+                            ? {
+                                name: creatorDisplayName.trim() || creatorHandle.replace('@', '') || undefined,
+                                handle: creatorHandle ? (creatorHandle.startsWith('@') ? creatorHandle : `@${creatorHandle}`) : undefined,
+                                followers: creatorFollowers,
+                                niche: creatorNiche,
+                                bio: creatorBio.trim() || undefined,
+                                city: formatLocation(creatorCity, creatorState, creatorCountry),
+                              }
+                            : {
+                                name: businessName || undefined,
+                                websiteOrInstagram: businessWebOrInsta || undefined,
+                                whatYouSell: businessWhatYouSell,
+                                bio: businessBio.trim() || undefined,
+                                city: formatLocation(businessCity, businessState, businessCountry),
+                              }
+                          : undefined;
+                      await signInWithGoogle(role, pending);
+                    } catch (err: any) {
+                      setErrorMsg(err.message || 'Google sign-in failed.');
+                      setIsSubmitting(false);
+                    }
+                  }}
+                  className="w-full py-2.5 px-4 rounded-xl border border-[var(--border-primary)] bg-[var(--bg-primary)] text-[var(--text-primary)] text-xs font-bold hover:border-[var(--accent)] flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-50"
+                >
+                  <svg viewBox="0 0 24 24" className="w-4 h-4 shrink-0" aria-hidden="true">
+                    <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-8.97z" />
+                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.37 24 12 24z" />
+                    <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z" />
+                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.37 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z" />
+                  </svg>
+                  <span>Continue with Google</span>
+                </button>
+
+                <div className="my-4 flex items-center gap-3">
+                  <div className="flex-1 h-px bg-[var(--border-primary)]" />
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">or</span>
+                  <div className="flex-1 h-px bg-[var(--border-primary)]" />
                 </div>
-              )}
-            </form>
+
+                <form onSubmit={handleStep4AuthSubmit} className="space-y-4">
+                  <div>
+                    <label className="block text-xs font-semibold mb-1.5 text-[var(--text-primary)]">
+                      Email address
+                    </label>
+                    <input
+                      type="email"
+                      value={email}
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        if (errorMsg) { setErrorMsg(''); setSaveFailed(false); }
+                      }}
+                      placeholder="name@domain.com"
+                      required
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] text-[var(--text-primary)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+                    />
+                  </div>
+
+                  <div>
+                    <div className="flex items-center justify-between mb-1.5">
+                      <label className="block text-xs font-semibold text-[var(--text-primary)]">
+                        Password
+                      </label>
+                      {accountType === 'existing' && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setIsForgotMode(true);
+                            setErrorMsg('');
+                            setResetSentMsg('');
+                          }}
+                          className="text-[11px] font-semibold text-[var(--accent)] hover:underline cursor-pointer"
+                        >
+                          Forgot Password?
+                        </button>
+                      )}
+                    </div>
+                    <input
+                      type="password"
+                      value={password}
+                      onChange={(e) => {
+                        setPassword(e.target.value);
+                        if (errorMsg) { setErrorMsg(''); setSaveFailed(false); }
+                      }}
+                      placeholder="••••••••"
+                      required
+                      minLength={8}
+                      className={`w-full px-3.5 py-2.5 rounded-xl border ${
+                        password.length > 0 && password.length < 8
+                          ? 'border-red-500 focus:ring-red-500'
+                          : 'border-[var(--border-primary)] focus:ring-[var(--accent)]'
+                      } bg-[var(--input-bg)] text-[var(--text-primary)] text-sm focus:outline-none focus:ring-2`}
+                    />
+                    <div className="flex items-center justify-between mt-1">
+                      <span className="text-[10px] text-[var(--text-muted)]">
+                        Minimum 8 characters
+                      </span>
+                      {password.length > 0 && password.length < 8 && (
+                        <span className="text-[11px] font-semibold text-red-600 dark:text-red-400">
+                          Password is too short (minimum 8 characters)
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="w-full py-3 px-4 rounded-xl bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95 shadow-2xs flex items-center justify-center gap-2 mt-4 disabled:opacity-50 cursor-pointer"
+                  >
+                    {isSubmitting ? (
+                      <span>Processing...</span>
+                    ) : accountType === 'new' ? (
+                      <>
+                        <span>Create account & launch</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </>
+                    ) : (
+                      <>
+                        <span>Sign in</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </>
+                    )}
+                  </button>
+
+                  {errorMsg && (
+                    <div className="mt-3 p-3 rounded-xl bg-red-500/10 text-red-600 dark:text-red-400 text-xs font-semibold flex items-center justify-between gap-3 border border-red-500/20">
+                      <div className="flex items-center gap-2">
+                        <AlertCircle className="w-4 h-4 shrink-0" />
+                        <span>{errorMsg}</span>
+                      </div>
+                      {saveFailed && (
+                        <button
+                          type="button"
+                          onClick={handleStep4AuthSubmit}
+                          className="px-3 py-1 rounded-lg bg-[var(--accent)] text-white text-xs font-bold cursor-pointer shrink-0"
+                        >
+                          Retry
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </form>
+              </>
+            )}
           </div>
         )}
 

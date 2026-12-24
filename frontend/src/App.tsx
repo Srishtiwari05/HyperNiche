@@ -33,11 +33,24 @@ import { MyApplicationsView } from './components/MyApplicationsView';
 import { UserProfile, Campaign, UserRole } from './types';
 
 const MainAppContent: React.FC = () => {
-  const { userProfile, currentUser, isLoading, authError, retryAuth } = useAuth();
+  const {
+    userProfile,
+    currentUser,
+    isLoading,
+    authError,
+    isPasswordRecovery,
+    updatePassword,
+    dismissPasswordRecovery,
+    retryAuth,
+  } = useAuth();
   const { messages } = useMarketplace();
   const [publicScreen, setPublicScreen] = useState<'home' | 'signup' | 'login'>('home');
   const [preferredRole, setPreferredRole] = useState<UserRole | undefined>(undefined);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+  const [recoveryPassword, setRecoveryPassword] = useState('');
+  const [recoveryConfirm, setRecoveryConfirm] = useState('');
+  const [recoveryError, setRecoveryError] = useState('');
+  const [recoverySaving, setRecoverySaving] = useState(false);
 
   useEffect(() => {
     if (!currentUser) setPublicScreen('home');
@@ -79,6 +92,95 @@ const MainAppContent: React.FC = () => {
         <span className="text-xs font-bold tracking-wider text-[var(--text-secondary)] font-['Archivo']">
           Loading Hyperniche...
         </span>
+      </div>
+    );
+  }
+
+  if (isPasswordRecovery) {
+    return (
+      <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] flex items-center justify-center p-4">
+        <div className="max-w-md w-full rounded-2xl border border-[var(--border-primary)] bg-[var(--bg-card)] p-6 shadow-lg space-y-4">
+          <div>
+            <h2 className="text-xl font-black tracking-tight font-['Archivo']">Set a new password</h2>
+            <p className="text-xs text-[var(--text-secondary)] mt-1">
+              Choose a strong password (minimum 8 characters) for your Hyperniche account.
+            </p>
+          </div>
+
+          {recoveryError && (
+            <div className="p-3 rounded-xl bg-red-500/10 text-red-600 dark:text-red-400 text-xs font-semibold border border-red-500/20">
+              {recoveryError}
+            </div>
+          )}
+
+          <form
+            onSubmit={async (e) => {
+              e.preventDefault();
+              setRecoveryError('');
+              if (recoveryPassword !== recoveryConfirm) {
+                setRecoveryError('Passwords do not match.');
+                return;
+              }
+              setRecoverySaving(true);
+              try {
+                await updatePassword(recoveryPassword);
+                setRecoveryPassword('');
+                setRecoveryConfirm('');
+                if (typeof window !== 'undefined' && window.location.hash.includes('type=recovery')) {
+                  window.history.replaceState(null, '', window.location.pathname);
+                }
+              } catch (err: any) {
+                setRecoveryError(err.message || 'Could not update password.');
+              } finally {
+                setRecoverySaving(false);
+              }
+            }}
+            className="space-y-3"
+          >
+            <div>
+              <label className="block text-xs font-semibold mb-1">New password</label>
+              <input
+                type="password"
+                required
+                minLength={8}
+                value={recoveryPassword}
+                onChange={(e) => setRecoveryPassword(e.target.value)}
+                placeholder="••••••••"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] text-sm"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold mb-1">Confirm new password</label>
+              <input
+                type="password"
+                required
+                minLength={8}
+                value={recoveryConfirm}
+                onChange={(e) => setRecoveryConfirm(e.target.value)}
+                placeholder="••••••••"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] text-sm"
+              />
+            </div>
+
+            <div className="flex items-center justify-end gap-2 pt-2">
+              <button
+                type="button"
+                onClick={dismissPasswordRecovery}
+                className="px-4 py-2 rounded-xl border border-[var(--border-primary)] text-xs font-bold text-[var(--text-secondary)] cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={recoverySaving}
+                className="px-5 py-2 rounded-xl bg-[var(--accent)] text-white text-xs font-bold cursor-pointer disabled:opacity-50"
+              >
+                {recoverySaving ? 'Updating...' : 'Update password'}
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
     );
   }

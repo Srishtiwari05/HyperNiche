@@ -48,8 +48,17 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
   onNavigateToMessages,
   onOpenCreateCampaign,
 }) => {
-  const { userProfile, updateUserProfile } = useAuth();
+  const {
+    userProfile,
+    updateUserProfile,
+    linkedProviders,
+    linkGoogleAccount,
+    unlinkGoogleAccount,
+    requestPasswordReset,
+  } = useAuth();
   const { campaigns, applications, setActiveConversation, getApplicationUsageStats } = useMarketplace();
+  const [securityMsg, setSecurityMsg] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+  const [securityBusy, setSecurityBusy] = useState(false);
 
   // If viewingProfile is provided, we view that user; otherwise we view own profile
   const isOwnProfile = !viewingProfile || viewingProfile.id === userProfile?.id;
@@ -843,6 +852,109 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
                 )}
 
               </div>
+
+              {isOwnProfile && (
+                <div className="pt-6 border-t border-[var(--border-primary)] space-y-3">
+                  <div>
+                    <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] font-['Archivo']">
+                      Account &amp; Security
+                    </h2>
+                    <p className="text-xs text-[var(--text-secondary)] mt-0.5">
+                      Manage linked sign-in methods and password recovery for {profile.email}.
+                    </p>
+                  </div>
+
+                  {securityMsg && (
+                    <div
+                      className={`p-3 rounded-xl text-xs font-semibold border ${
+                        securityMsg.type === 'success'
+                          ? 'bg-[var(--badge-green-bg)] text-[var(--badge-green-text)] border-[var(--border-primary)]'
+                          : 'bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20'
+                      }`}
+                    >
+                      {securityMsg.text}
+                    </div>
+                  )}
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="p-4 rounded-xl bg-[var(--input-bg)] border border-[var(--border-primary)] flex items-center justify-between gap-3">
+                      <div className="min-w-0">
+                        <div className="text-xs font-bold text-[var(--text-primary)]">Google Sign-In</div>
+                        <div className="text-[11px] text-[var(--text-muted)] truncate">
+                          {linkedProviders.includes('google') ? 'Linked to this account' : 'Not linked yet'}
+                        </div>
+                      </div>
+                      {linkedProviders.includes('google') ? (
+                        <button
+                          type="button"
+                          disabled={securityBusy || linkedProviders.length < 2}
+                          onClick={async () => {
+                            setSecurityBusy(true);
+                            setSecurityMsg(null);
+                            try {
+                              await unlinkGoogleAccount();
+                              setSecurityMsg({ type: 'success', text: 'Google account unlinked.' });
+                            } catch (err: any) {
+                              setSecurityMsg({ type: 'error', text: err.message || 'Could not unlink Google.' });
+                            } finally {
+                              setSecurityBusy(false);
+                            }
+                          }}
+                          className="px-3 py-1.5 rounded-lg border border-[var(--border-primary)] text-[11px] font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer disabled:opacity-50 shrink-0"
+                        >
+                          Unlink
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          disabled={securityBusy}
+                          onClick={async () => {
+                            setSecurityBusy(true);
+                            setSecurityMsg(null);
+                            try {
+                              await linkGoogleAccount();
+                            } catch (err: any) {
+                              setSecurityMsg({ type: 'error', text: err.message || 'Could not link Google account.' });
+                              setSecurityBusy(false);
+                            }
+                          }}
+                          className="px-3 py-1.5 rounded-lg bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] text-[11px] font-bold cursor-pointer disabled:opacity-50 shrink-0"
+                        >
+                          Link Google
+                        </button>
+                      )}
+                    </div>
+
+                    <div className="p-4 rounded-xl bg-[var(--input-bg)] border border-[var(--border-primary)] flex items-center justify-between gap-3">
+                      <div className="min-w-0">
+                        <div className="text-xs font-bold text-[var(--text-primary)]">Password</div>
+                        <div className="text-[11px] text-[var(--text-muted)] truncate">
+                          Send a secure reset link via email
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        disabled={securityBusy || !profile.email}
+                        onClick={async () => {
+                          setSecurityBusy(true);
+                          setSecurityMsg(null);
+                          try {
+                            await requestPasswordReset(profile.email);
+                            setSecurityMsg({ type: 'success', text: `Reset link sent to ${profile.email}.` });
+                          } catch (err: any) {
+                            setSecurityMsg({ type: 'error', text: err.message || 'Could not send reset email.' });
+                          } finally {
+                            setSecurityBusy(false);
+                          }
+                        }}
+                        className="px-3 py-1.5 rounded-lg border border-[var(--border-primary)] bg-[var(--bg-card)] text-[11px] font-bold text-[var(--text-primary)] hover:border-[var(--accent)] cursor-pointer disabled:opacity-50 shrink-0"
+                      >
+                        Reset Password
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
 
             </div>
           )}

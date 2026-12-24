@@ -54,9 +54,17 @@ export interface AuthContextType {
   isLoading: boolean;
   authError: string | null;
   needsProfileCompletion: boolean;
+  isPasswordRecovery: boolean;
+  linkedProviders: string[];
   retryAuth: () => void;
   signUp: (email: string, password: string, role: UserRole, extra: Partial<UserProfile>) => Promise<void>;
   signIn: (email: string, password: string) => Promise<void>;
+  signInWithGoogle: (preferredRole?: UserRole, pendingProfile?: Partial<UserProfile>) => Promise<void>;
+  linkGoogleAccount: () => Promise<void>;
+  unlinkGoogleAccount: () => Promise<void>;
+  requestPasswordReset: (email: string) => Promise<void>;
+  updatePassword: (newPassword: string) => Promise<void>;
+  dismissPasswordRecovery: () => void;
   signOut: () => Promise<void>;
   updateUserProfile: (data: Partial<UserProfile>) => Promise<void>;
   toggleRolePreview: () => void;
@@ -108,7 +116,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [isLoading, setIsLoading] = useState(true);
   const [authError, setAuthError] = useState<string | null>(null);
   const [needsProfileCompletion, setNeedsProfileCompletion] = useState(false);
+  const [isPasswordRecovery, setIsPasswordRecovery] = useState(false);
+  const [linkedProviders, setLinkedProviders] = useState<string[]>([]);
   const [authCycle, setAuthCycle] = useState(0);
+
+  const refreshIdentities = async () => {
+    try {
+      const { data } = await supabase.auth.getUserIdentities();
+      if (data?.identities) {
+        setLinkedProviders(data.identities.map((id) => id.provider));
+      }
+    } catch {
+      // ignore if identities endpoint is unavailable
+    }
+  };
 
   const retryAuth = () => {
     setIsLoading(true);
@@ -233,10 +254,32 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         return;
       }
 
-      // 3. Fallback: build a complete profile from user metadata and email
-      const activeRole: UserRole = toAppRole(user.user_metadata?.role);
-      const displayName = user.user_metadata?.displayName || user.user_metadata?.name || user.email?.split('@')[0] || 'User';
-      const cleanHandle = `@${displayName.toLowerCase().replace(/[^a-z0-9_]/g, '') || 'user'}`;
+      // 3. Check if user just signed up via Google OAuth with pending Step 3 details
+      let pendingOAuth: (Partial<UserProfile> & { role?: UserRole }) | null = null;
+      if (typeof window !== 'undefined') {
+        try {
+          const rawPending = localStorage.getItem('hyperniche_pending_oauth_profile');
+          if (rawPending) {
+            pendingOAuth = JSON.parse(rawPending);
+            localStorage.removeItem('hyperniche_pending_oauth_profile');
+          }
+        } catch {
+          // ignore
+        }
+      }
+
+      // 4. Fallback: build a complete profile from pending OAuth data, user metadata, and email
+      const activeRole: UserRole = toAppRole(pendingOAuth?.role || user.user_metadata?.role);
+      const displayName =
+        pendingOAuth?.name ||
+        user.user_metadata?.full_name ||
+        user.user_metadata?.displayName ||
+        user.user_metadata?.name ||
+        user.email?.split('@')[0] ||
+        'User';
+      const cleanHandle =
+        pendingOAuth?.handle ||
+        `@${displayName.toLowerCase().replace(/[^a-z0-9_]/g, '') || 'user'}`;
 
       const fallbackProfile: UserProfile = {
         id: user.id,
@@ -249,11 +292,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         email: user.email || '',
         name: displayName,
         handle: cleanHandle,
-        followers: user.user_metadata?.followers || '10K-50K',
-        niche: user.user_metadata?.niche || 'Fashion & Lifestyle',
-        websiteOrInstagram: user.user_metadata?.websiteOrInstagram || '',
-        whatYouSell: user.user_metadata?.whatYouSell || 'Direct to Consumer',
-        bio: 'Hyperniche member',
+        followers: pendingOAuth?.followers || user.user_metadata?.followers || '10K-50K',
+        niche: pendingOAuth?.niche || user.user_metadata?.niche || 'Fashion & Lifestyle',
+        websiteOrInstagram: pendingOAuth?.websiteOrInstagram || user.user_metadata?.websiteOrInstagram || '',
+        whatYouSell: pendingOAuth?.whatYouSell || user.user_metadata?.whatYouSell || 'Direct to Consumer',
+        bio: pendingOAuth?.bio || 'Hyperniche member',
+        city: pendingOAuth?.city || 'India',
+        avatarUrl: pendingOAuth?.avatarUrl || user.user_metadata?.avatar_url || '',
         platform: 'Instagram Reels',
         contentType: 'Reels & Stories',
         letBrandsFindMe: true,
@@ -342,6 +387,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     Promise.race([sessionPromise, timeoutPromise]).then(({ data: { session } }) => {
       if (!isMounted) return;
       if (session?.user) {
+        if (typeof window !== 'undefined' && window.location.hash.includes('type=recovery')) {
+          setIsPasswordRecovery(true);
+        }
         const user: AuthUser = {
           id: session.user.id,
           uid: session.user.id,
@@ -349,6 +397,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           user_metadata: session.user.user_metadata,
         };
         setCurrentUser(user);
+        void refreshIdentities();
         loadUserProfile(user).finally(() => {
           if (isMounted) setIsLoading(false);
         });
@@ -375,6 +424,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
       if (!isMounted) return;
+      if (event === 'PASSWORD_RECOVERY') {
+        setIsPasswordRecovery(true);
+      }
       if (session?.user) {
         const user: AuthUser = {
           id: session.user.id,
@@ -383,10 +435,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           user_metadata: session.user.user_metadata,
         };
         setCurrentUser(user);
+        void refreshIdentities();
         await loadUserProfile(user);
       } else if (event === 'SIGNED_OUT') {
         setCurrentUser(null);
         setUserProfile(null);
+        setLinkedProviders([]);
         saveProfileLocally(null);
       }
       setIsLoading(false);
@@ -877,6 +931,89 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
+  const signInWithGoogle = async (preferredRole?: UserRole, pendingProfile?: Partial<UserProfile>) => {
+    setAuthError(null);
+    if (typeof window !== 'undefined' && (preferredRole || pendingProfile)) {
+      try {
+        localStorage.setItem(
+          'hyperniche_pending_oauth_profile',
+          JSON.stringify({ ...pendingProfile, role: preferredRole || pendingProfile?.role })
+        );
+      } catch {
+        // ignore storage errors
+      }
+    }
+
+    const redirectTo = typeof window !== 'undefined' ? window.location.origin : undefined;
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo,
+        queryParams: {
+          access_type: 'offline',
+          prompt: 'select_account',
+        },
+      },
+    });
+    if (error) {
+      throw new Error(error.message || 'Could not start Google sign-in.');
+    }
+  };
+
+  const linkGoogleAccount = async () => {
+    const redirectTo = typeof window !== 'undefined' ? window.location.origin : undefined;
+    const { error } = await supabase.auth.linkIdentity({
+      provider: 'google',
+      options: { redirectTo },
+    });
+    if (error) {
+      throw new Error(error.message || 'Could not link Google account. Make sure Manual Linking is enabled in Supabase Auth.');
+    }
+  };
+
+  const unlinkGoogleAccount = async () => {
+    const { data, error: fetchErr } = await supabase.auth.getUserIdentities();
+    if (fetchErr || !data?.identities) {
+      throw new Error('Could not load linked accounts.');
+    }
+    if (data.identities.length < 2) {
+      throw new Error('You must keep at least one sign-in method on your account.');
+    }
+    const googleIdentity = data.identities.find((id) => id.provider === 'google');
+    if (!googleIdentity) {
+      throw new Error('No Google account is linked.');
+    }
+    const { error } = await supabase.auth.unlinkIdentity(googleIdentity);
+    if (error) {
+      throw new Error(error.message || 'Could not unlink Google account.');
+    }
+    await refreshIdentities();
+  };
+
+  const requestPasswordReset = async (resetEmail: string) => {
+    const cleanEmail = resetEmail.trim();
+    if (!cleanEmail || !cleanEmail.includes('@')) {
+      throw new Error('Please enter a valid email address.');
+    }
+    const redirectTo = typeof window !== 'undefined' ? window.location.origin : undefined;
+    const { error } = await supabase.auth.resetPasswordForEmail(cleanEmail, { redirectTo });
+    if (error) {
+      throw new Error(error.message || 'Could not send password reset email.');
+    }
+  };
+
+  const updatePassword = async (newPassword: string) => {
+    const pwdErr = validatePassword(newPassword);
+    if (pwdErr) throw new Error(pwdErr);
+    const { error } = await supabase.auth.updateUser({ password: newPassword });
+    if (error) {
+      throw new Error(error.message || 'Could not update password.');
+    }
+    setIsPasswordRecovery(false);
+  };
+
+  const dismissPasswordRecovery = () => setIsPasswordRecovery(false);
+
   const signOut = async () => {
     setIsLoading(true);
     try {
@@ -944,9 +1081,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         isLoading,
         authError,
         needsProfileCompletion,
+        isPasswordRecovery,
+        linkedProviders,
         retryAuth,
         signUp,
         signIn,
+        signInWithGoogle,
+        linkGoogleAccount,
+        unlinkGoogleAccount,
+        requestPasswordReset,
+        updatePassword,
+        dismissPasswordRecovery,
         signOut,
         updateUserProfile,
         toggleRolePreview,
