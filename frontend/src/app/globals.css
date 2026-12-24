@@ -110,7 +110,6 @@
   body {
     min-height: 100vh;
     text-rendering: optimizeLegibility;
-    transform: translateZ(0);
     -webkit-font-smoothing: antialiased;
   }
 
