@@ -6,6 +6,16 @@ import { ArrowLeft, ArrowRight, Building2, User, Sparkles, AlertCircle, Camera }
 import { ThemeToggle } from './ThemeToggle';
 import { useTheme } from '../context/ThemeContext';
 import { uploadMedia } from '../lib/storage';
+import { LocationPicker } from './LocationPicker';
+
+const MOODBOARD_PINS = [
+  { img: '/images/fashion.jpg', label: 'Fashion & Apparel', aspect: 'aspect-[3/4]' },
+  { img: '/images/ritu-culinary.jpg', label: 'Food & D2C', aspect: 'aspect-square' },
+  { img: '/images/categories/travel.jpg', label: 'Travel Stories', aspect: 'aspect-[4/3]' },
+  { img: '/images/arjun-tech.jpg', label: 'Tech & Gear', aspect: 'aspect-[3/4]' },
+  { img: '/images/categories/beauty.jpg', label: 'Beauty & Care', aspect: 'aspect-[4/3]' },
+  { img: '/images/categories/fitness.jpg', label: 'Fitness & Wellness', aspect: 'aspect-square' },
+];
 
 const BUSINESS_SELL_OPTIONS = [
   'Clothing & Streetwear',
@@ -51,16 +61,27 @@ export const SignupFlow: React.FC<SignupFlowProps> = ({ initialMode = 'signup', 
   const [role, setRole] = useState<UserRole>(initialRole || 'business');
   const [accountType, setAccountType] = useState<'new' | 'existing'>(initialMode === 'login' ? 'existing' : 'new');
 
-  // Step 3 Creator fields
+  // Step 3 Creator fields (fully manual & customizable)
+  const [creatorDisplayName, setCreatorDisplayName] = useState('');
   const [creatorHandle, setCreatorHandle] = useState('');
   const [creatorFollowers, setCreatorFollowers] = useState('10K-50K');
   const [creatorNiche, setCreatorNiche] = useState('Fashion');
+  const [creatorBio, setCreatorBio] = useState('');
   const [creatorCity, setCreatorCity] = useState('Mumbai');
+  const [creatorState, setCreatorState] = useState('Maharashtra');
+  const [creatorCountry, setCreatorCountry] = useState('India');
 
-  // Step 3 Business fields
+  // Step 3 Business fields (fully manual & customizable)
   const [businessName, setBusinessName] = useState('');
   const [businessWebOrInsta, setBusinessWebOrInsta] = useState('');
   const [businessWhatYouSell, setBusinessWhatYouSell] = useState('Clothing & Streetwear');
+  const [businessBio, setBusinessBio] = useState('');
+  const [businessCity, setBusinessCity] = useState('Bengaluru');
+  const [businessState, setBusinessState] = useState('Karnataka');
+  const [businessCountry, setBusinessCountry] = useState('India');
+
+  const formatLocation = (c: string, s: string, co: string) =>
+    [c, s, co].map((v) => v.trim()).filter(Boolean).join(', ') || 'India';
 
   // Step 4 Auth fields
   const [email, setEmail] = useState('');
@@ -169,13 +190,16 @@ export const SignupFlow: React.FC<SignupFlowProps> = ({ initialMode = 'signup', 
           handle: creatorHandle.startsWith('@') ? creatorHandle : `@${creatorHandle}`,
           followers: creatorFollowers,
           niche: creatorNiche,
-          city: creatorCity,
-          name: creatorHandle.replace('@', ''),
+          city: formatLocation(creatorCity, creatorState, creatorCountry),
+          bio: creatorBio.trim() || undefined,
+          name: creatorDisplayName.trim() || creatorHandle.replace('@', ''),
         } : {
           name: businessName,
           handle: businessWebOrInsta.startsWith('@') ? businessWebOrInsta : `@${businessName.toLowerCase().replace(/\s+/g, '')}`,
           websiteOrInstagram: businessWebOrInsta,
           whatYouSell: businessWhatYouSell,
+          bio: businessBio.trim() || undefined,
+          city: formatLocation(businessCity, businessState, businessCountry),
         };
 
         let avatarUrl = '';
@@ -223,16 +247,19 @@ export const SignupFlow: React.FC<SignupFlowProps> = ({ initialMode = 'signup', 
     try {
       if (accountType === 'new') {
         const extra = role === 'creator' ? {
-          name: creatorHandle.replace('@', ''),
+          name: creatorDisplayName.trim() || creatorHandle.replace('@', ''),
           handle: creatorHandle.startsWith('@') ? creatorHandle : `@${creatorHandle}`,
           followers: creatorFollowers,
           niche: creatorNiche,
-          city: creatorCity,
+          bio: creatorBio.trim() || undefined,
+          city: formatLocation(creatorCity, creatorState, creatorCountry),
         } : {
           name: businessName,
           handle: businessWebOrInsta.startsWith('@') ? businessWebOrInsta : `@${businessName.toLowerCase().replace(/\s+/g, '')}`,
           websiteOrInstagram: businessWebOrInsta,
           whatYouSell: businessWhatYouSell,
+          bio: businessBio.trim() || undefined,
+          city: formatLocation(businessCity, businessState, businessCountry),
         };
 
         await signUp(email, password, role, extra);
@@ -292,7 +319,7 @@ export const SignupFlow: React.FC<SignupFlowProps> = ({ initialMode = 'signup', 
         </div>
       </header>
 
-      <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 flex flex-col justify-center relative z-10">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 flex flex-col justify-center relative z-10">
         <div className="flex items-center justify-between mb-6 sm:mb-8 text-[var(--text-secondary)]">
           {step > 1 ? (
             <button
@@ -434,236 +461,288 @@ export const SignupFlow: React.FC<SignupFlowProps> = ({ initialMode = 'signup', 
           </div>
         )}
 
-        {/* SLIDE 3: 3 Questions Only (Same 3-question slide used for new users and completing profiles) */}
+        {/* SLIDE 3: Customizable Profile Setup + Location Picker + Pinterest-style Moodboard */}
         {step === 3 && (
-          <div className="animate-in fade-in slide-in-from-right-4 duration-200">
-            <div className="text-center mb-6">
-              <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] font-['Archivo']">
-                Tell us about yourself
-              </h2>
-              <p className="mt-1 text-xs sm:text-sm text-[var(--text-secondary)]">
-                Just 3 questions to tailor your marketplace experience.
-              </p>
-            </div>
-
-            {errorMsg && (
-              <div className="mb-4 p-3 rounded-xl bg-red-500/10 text-red-600 dark:text-red-400 text-xs font-semibold flex items-center justify-between gap-3 border border-red-500/20">
-                <div className="flex items-center gap-2">
-                  <AlertCircle className="w-4 h-4 shrink-0" />
-                  <span>{errorMsg}</span>
-                </div>
-                {saveFailed && (
-                  <button
-                    type="button"
-                    onClick={handleStep3SubmitQuestions}
-                    className="px-3 py-1 rounded-lg bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95 transition-opacity cursor-pointer shrink-0"
-                  >
-                    Retry
-                  </button>
-                )}
+          <div className="motion-fade-up grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+            {/* Left Column: Fully Customizable Manual Form */}
+            <div className="lg:col-span-7 bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-2xl p-5 sm:p-6 shadow-xs">
+              <div className="mb-5">
+                <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] font-['Archivo']">
+                  Customize your {role === 'creator' ? 'creator' : 'brand'} profile
+                </h2>
+                <p className="mt-1 text-xs sm:text-sm text-[var(--text-secondary)]">
+                  Every detail is manual and customizable — detect your location or type it in.
+                </p>
               </div>
-            )}
 
-            <form onSubmit={handleStep3SubmitQuestions} className="space-y-4">
-              <div className="flex items-center gap-4">
-                <label className="relative w-16 h-16 rounded-2xl border border-[var(--border-primary)] bg-[var(--bg-card)] overflow-hidden cursor-pointer shrink-0 group">
-                  {avatarPreview ? (
-                    <img src={avatarPreview} alt="Profile preview" loading="lazy" decoding="async" className="w-full h-full object-cover" />
-                  ) : (
-                    <span className="w-full h-full flex items-center justify-center text-[var(--text-muted)]">
-                      <Camera className="w-5 h-5" />
-                    </span>
+              {errorMsg && (
+                <div className="mb-4 p-3 rounded-xl bg-red-500/10 text-red-600 dark:text-red-400 text-xs font-semibold flex items-center justify-between gap-3 border border-red-500/20">
+                  <div className="flex items-center gap-2">
+                    <AlertCircle className="w-4 h-4 shrink-0" />
+                    <span>{errorMsg}</span>
+                  </div>
+                  {saveFailed && (
+                    <button
+                      type="button"
+                      onClick={handleStep3SubmitQuestions}
+                      className="px-3 py-1 rounded-lg bg-[var(--accent)] text-white text-xs font-bold cursor-pointer shrink-0"
+                    >
+                      Retry
+                    </button>
                   )}
-                  <input
-                    type="file"
-                    accept="image/jpeg,image/png,image/webp,image/gif"
-                    className="absolute inset-0 opacity-0 cursor-pointer"
-                    onChange={(e) => handleAvatarPick(e.target.files?.[0])}
-                  />
-                </label>
-                <div>
-                  <p className="text-xs font-semibold text-[var(--text-primary)]">Profile photo</p>
-                  <p className="text-[11px] text-[var(--text-muted)]">JPG, PNG or WEBP up to 5 MB. Stored in your account.</p>
                 </div>
-              </div>
-              {role === 'creator' ? (
-                <>
-                  {/* Q1: Instagram handle */}
-                  <div>
-                    <label className="block text-xs font-semibold mb-1.5 text-[var(--text-primary)]">
-                      1. Instagram handle
-                    </label>
-                    <input
-                      type="text"
-                      value={creatorHandle}
-                      onChange={(e) => {
-                        setCreatorHandle(e.target.value);
-                        if (errorMsg) { setErrorMsg(''); setSaveFailed(false); }
-                      }}
-                      placeholder="@yourhandle"
-                      required
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] text-[var(--text-primary)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
-                    />
-                  </div>
-
-                  {/* Q2: Follower range */}
-                  <div>
-                    <label className="block text-xs font-semibold mb-1.5 text-[var(--text-primary)]">
-                      2. Follower range
-                    </label>
-                    <div className="grid grid-cols-2 gap-2">
-                      {FOLLOWER_RANGES.map((f) => (
-                        <button
-                          key={f}
-                          type="button"
-                          onClick={() => {
-                            setCreatorFollowers(f);
-                            if (errorMsg) { setErrorMsg(''); setSaveFailed(false); }
-                          }}
-                          className={`py-2 px-3 text-xs font-semibold rounded-xl border text-center transition-colors cursor-pointer ${
-                            creatorFollowers === f
-                              ? 'border-[var(--btn-primary-bg)] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]'
-                              : 'border-[var(--border-primary)] bg-[var(--bg-card)] text-[var(--text-primary)]'
-                          }`}
-                        >
-                          {f}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Q3: Niche */}
-                  <div>
-                    <label className="block text-xs font-semibold mb-1.5 text-[var(--text-primary)]">
-                      3. Primary niche
-                    </label>
-                    <select
-                      value={creatorNiche}
-                      onChange={(e) => {
-                        setCreatorNiche(e.target.value);
-                        if (errorMsg) { setErrorMsg(''); setSaveFailed(false); }
-                      }}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] text-[var(--text-primary)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
-                    >
-                      {CATEGORIES.map((c) => (
-                        <option key={c.id} value={c.name}>
-                          {c.name}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  {/* Q4: City / Location */}
-                  <div>
-                    <label className="block text-xs font-semibold mb-1.5 text-[var(--text-primary)]">
-                      4. Your city / base location
-                    </label>
-                    <select
-                      value={creatorCity}
-                      onChange={(e) => setCreatorCity(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] text-[var(--text-primary)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
-                    >
-                      <option value="Mumbai">Mumbai</option>
-                      <option value="Delhi NCR">Delhi NCR</option>
-                      <option value="Bengaluru">Bengaluru</option>
-                      <option value="Hyderabad">Hyderabad</option>
-                      <option value="Pune">Pune</option>
-                      <option value="Chennai">Chennai</option>
-                      <option value="Kolkata">Kolkata</option>
-                      <option value="Ahmedabad">Ahmedabad</option>
-                      <option value="Jaipur">Jaipur</option>
-                      <option value="Lucknow">Lucknow</option>
-                      <option value="Chandigarh">Chandigarh</option>
-                      <option value="Surat">Surat</option>
-                      <option value="Indore">Indore</option>
-                      <option value="Noida">Noida</option>
-                      <option value="Gurgaon">Gurgaon</option>
-                      <option value="Pan India">Pan India</option>
-                      <option value="Remote / Flexible">Remote / Flexible</option>
-                    </select>
-                  </div>
-                </>
-              ) : (
-                <>
-                  {/* Q1: Business name */}
-                  <div>
-                    <label className="block text-xs font-semibold mb-1.5 text-[var(--text-primary)]">
-                      1. Business name
-                    </label>
-                    <input
-                      type="text"
-                      value={businessName}
-                      onChange={(e) => {
-                        setBusinessName(e.target.value);
-                        if (errorMsg) { setErrorMsg(''); setSaveFailed(false); }
-                      }}
-                      placeholder="e.g. Kanso Wear, Veda Botanics"
-                      required
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] text-[var(--text-primary)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
-                    />
-                  </div>
-
-                  {/* Q2: Website or Instagram */}
-                  <div>
-                    <label className="block text-xs font-semibold mb-1.5 text-[var(--text-primary)]">
-                      2. Website or Instagram
-                    </label>
-                    <input
-                      type="text"
-                      value={businessWebOrInsta}
-                      onChange={(e) => {
-                        setBusinessWebOrInsta(e.target.value);
-                        if (errorMsg) { setErrorMsg(''); setSaveFailed(false); }
-                      }}
-                      placeholder="e.g. kansowear.in or @kansowear"
-                      required
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] text-[var(--text-primary)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
-                    />
-                  </div>
-
-                  {/* Q3: What you sell */}
-                  <div>
-                    <label className="block text-xs font-semibold mb-1.5 text-[var(--text-primary)]">
-                      3. What you sell
-                    </label>
-                    <select
-                      value={businessWhatYouSell}
-                      onChange={(e) => {
-                        setBusinessWhatYouSell(e.target.value);
-                        if (errorMsg) { setErrorMsg(''); setSaveFailed(false); }
-                      }}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] text-[var(--text-primary)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
-                    >
-                      {BUSINESS_SELL_OPTIONS.map((opt) => (
-                        <option key={opt} value={opt}>
-                          {opt}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </>
               )}
 
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full py-3 px-4 rounded-xl bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] text-xs font-bold hover:bg-[var(--accent)] hover:text-white transition-all shadow-2xs flex items-center justify-center gap-2 mt-6 cursor-pointer disabled:opacity-50"
-              >
-                {isSubmitting ? (
-                  <span>Saving profile...</span>
-                ) : isCompletionMode ? (
+              <form onSubmit={handleStep3SubmitQuestions} className="space-y-4">
+                <div className="flex items-center gap-4">
+                  <label className="relative w-16 h-16 rounded-2xl border border-[var(--border-primary)] bg-[var(--bg-primary)] overflow-hidden cursor-pointer shrink-0 group">
+                    {avatarPreview ? (
+                      <img src={avatarPreview} alt="Profile preview" loading="lazy" decoding="async" className="w-full h-full object-cover" />
+                    ) : (
+                      <span className="w-full h-full flex items-center justify-center text-[var(--text-muted)]">
+                        <Camera className="w-5 h-5" />
+                      </span>
+                    )}
+                    <input
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp,image/gif"
+                      className="absolute inset-0 opacity-0 cursor-pointer"
+                      onChange={(e) => handleAvatarPick(e.target.files?.[0])}
+                    />
+                  </label>
+                  <div>
+                    <p className="text-xs font-bold text-[var(--text-primary)]">Profile photo</p>
+                    <p className="text-[11px] text-[var(--text-muted)]">Upload your own photo (JPG, PNG, WEBP up to 5 MB).</p>
+                  </div>
+                </div>
+
+                {role === 'creator' ? (
                   <>
-                    <span>Save profile & launch</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-xs font-semibold mb-1 text-[var(--text-primary)]">
+                          Full / Display name
+                        </label>
+                        <input
+                          type="text"
+                          value={creatorDisplayName}
+                          onChange={(e) => setCreatorDisplayName(e.target.value)}
+                          placeholder="e.g. Riya Sharma"
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] text-[var(--text-primary)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-semibold mb-1 text-[var(--text-primary)]">
+                          Social handle *
+                        </label>
+                        <input
+                          type="text"
+                          value={creatorHandle}
+                          onChange={(e) => {
+                            setCreatorHandle(e.target.value);
+                            if (errorMsg) { setErrorMsg(''); setSaveFailed(false); }
+                          }}
+                          placeholder="@yourhandle"
+                          required
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] text-[var(--text-primary)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-xs font-semibold mb-1 text-[var(--text-primary)]">
+                          Audience size (type or pick)
+                        </label>
+                        <input
+                          type="text"
+                          list="hn-follower-options"
+                          value={creatorFollowers}
+                          onChange={(e) => setCreatorFollowers(e.target.value)}
+                          placeholder="e.g. 25K, 120K, 10K-50K"
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] text-[var(--text-primary)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+                        />
+                        <datalist id="hn-follower-options">
+                          {FOLLOWER_RANGES.map((f) => <option key={f} value={f} />)}
+                        </datalist>
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-semibold mb-1 text-[var(--text-primary)]">
+                          Primary niche (type or pick)
+                        </label>
+                        <input
+                          type="text"
+                          list="hn-niche-options"
+                          value={creatorNiche}
+                          onChange={(e) => setCreatorNiche(e.target.value)}
+                          placeholder="e.g. Fashion, Tech, Custom..."
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] text-[var(--text-primary)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+                        />
+                        <datalist id="hn-niche-options">
+                          {CATEGORIES.map((c) => <option key={c.id} value={c.name} />)}
+                        </datalist>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-semibold mb-1 text-[var(--text-primary)]">
+                        Short bio (optional)
+                      </label>
+                      <textarea
+                        rows={2}
+                        value={creatorBio}
+                        onChange={(e) => setCreatorBio(e.target.value)}
+                        placeholder="Describe your content style, audience, and ideal brand collabs..."
+                        className="w-full px-3.5 py-2 rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] text-[var(--text-primary)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent)] resize-none"
+                      />
+                    </div>
+
+                    <LocationPicker
+                      city={creatorCity}
+                      stateName={creatorState}
+                      country={creatorCountry}
+                      onChange={({ city, stateName, country }) => {
+                        setCreatorCity(city);
+                        setCreatorState(stateName);
+                        setCreatorCountry(country);
+                      }}
+                    />
                   </>
                 ) : (
                   <>
-                    <span>Continue to account setup</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-xs font-semibold mb-1 text-[var(--text-primary)]">
+                          Business / Brand name *
+                        </label>
+                        <input
+                          type="text"
+                          value={businessName}
+                          onChange={(e) => {
+                            setBusinessName(e.target.value);
+                            if (errorMsg) { setErrorMsg(''); setSaveFailed(false); }
+                          }}
+                          placeholder="e.g. Kanso Wear, Veda Botanics"
+                          required
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] text-[var(--text-primary)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-semibold mb-1 text-[var(--text-primary)]">
+                          Website or social handle *
+                        </label>
+                        <input
+                          type="text"
+                          value={businessWebOrInsta}
+                          onChange={(e) => {
+                            setBusinessWebOrInsta(e.target.value);
+                            if (errorMsg) { setErrorMsg(''); setSaveFailed(false); }
+                          }}
+                          placeholder="e.g. kansowear.in or @kansowear"
+                          required
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] text-[var(--text-primary)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-semibold mb-1 text-[var(--text-primary)]">
+                        Industry / What you sell (type or pick)
+                      </label>
+                      <input
+                        type="text"
+                        list="hn-business-options"
+                        value={businessWhatYouSell}
+                        onChange={(e) => setBusinessWhatYouSell(e.target.value)}
+                        placeholder="e.g. Skincare, SaaS, Apparel..."
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] text-[var(--text-primary)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+                      />
+                      <datalist id="hn-business-options">
+                        {BUSINESS_SELL_OPTIONS.map((opt) => <option key={opt} value={opt} />)}
+                      </datalist>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-semibold mb-1 text-[var(--text-primary)]">
+                        About your brand (optional)
+                      </label>
+                      <textarea
+                        rows={2}
+                        value={businessBio}
+                        onChange={(e) => setBusinessBio(e.target.value)}
+                        placeholder="What products do you launch and what kind of creators do you partner with?"
+                        className="w-full px-3.5 py-2 rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] text-[var(--text-primary)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent)] resize-none"
+                      />
+                    </div>
+
+                    <LocationPicker
+                      city={businessCity}
+                      stateName={businessState}
+                      country={businessCountry}
+                      onChange={({ city, stateName, country }) => {
+                        setBusinessCity(city);
+                        setBusinessState(stateName);
+                        setBusinessCountry(country);
+                      }}
+                    />
                   </>
                 )}
-              </button>
-            </form>
+
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="w-full py-3 px-4 rounded-xl bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] text-xs font-bold hover:bg-[var(--accent)] hover:text-white shadow-xs flex items-center justify-center gap-2 mt-4 cursor-pointer disabled:opacity-50"
+                >
+                  {isSubmitting ? (
+                    <span>Saving profile...</span>
+                  ) : isCompletionMode ? (
+                    <>
+                      <span>Save profile & launch</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </>
+                  ) : (
+                    <>
+                      <span>Continue to account setup</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </>
+                  )}
+                </button>
+              </form>
+            </div>
+
+            {/* Right Column: Pinterest-style Masonry Visual Inspiration Board */}
+            <aside className="hidden lg:block lg:col-span-5">
+              <div className="mb-3 flex items-center justify-between">
+                <span className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                  Creator ecosystem preview
+                </span>
+                <span className="text-[11px] font-semibold text-[var(--accent)]">
+                  Live campaigns
+                </span>
+              </div>
+              <div className="columns-2 gap-3 space-y-3">
+                {MOODBOARD_PINS.map((pin) => (
+                  <div
+                    key={pin.label}
+                    className={`break-inside-avoid group relative rounded-2xl overflow-hidden border border-[var(--border-primary)] bg-[var(--bg-card)] card-motion ${pin.aspect}`}
+                  >
+                    <img
+                      src={pin.img}
+                      alt={pin.label}
+                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+                    <span className="absolute bottom-2.5 left-2.5 right-2.5 text-[11px] font-bold text-white leading-tight">
+                      {pin.label}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </aside>
           </div>
         )}
 
