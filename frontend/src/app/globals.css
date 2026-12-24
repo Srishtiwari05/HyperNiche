@@ -128,6 +128,14 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  /* Ensure no sharp 90-degree edges on interactive controls */
+  button:not([class*="rounded-"]),
+  input:not([type="checkbox"]):not([type="radio"]):not([class*="rounded-"]),
+  select:not([class*="rounded-"]),
+  textarea:not([class*="rounded-"]) {
+    border-radius: 0.75rem;
+  }
+
   button:active, a:active, [role="button"]:active {
     transform: scale(0.98);
   }

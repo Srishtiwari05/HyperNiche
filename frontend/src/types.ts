@@ -55,6 +55,22 @@ export interface CreatorProfile {
   verificationPaid: boolean;
 }
 
+export interface PortfolioSample {
+  id: string;
+  title: string;
+  url?: string;
+  imageUrl?: string;
+  brandName?: string;
+}
+
+export interface SocialLinks {
+  instagram?: string;
+  youtube?: string;
+  twitter?: string;
+  linkedin?: string;
+  website?: string;
+}
+
 export interface UserProfile {
   id: string;
   role: UserRole;
@@ -63,6 +79,16 @@ export interface UserProfile {
   handle: string;
   followers?: string;
   niche?: string;
+  categories?: string[];
+  languages?: string[];
+  instagramHandle?: string;
+  socialLinks?: SocialLinks;
+  selfReportedReach?: string;
+  selfReportedEngagement?: string;
+  collaborationPreferences?: string;
+  targetAudience?: string;
+  preferredNiches?: string[];
+  portfolioSamples?: PortfolioSample[];
   websiteOrInstagram?: string;
   whatYouSell?: string;
   bio?: string;

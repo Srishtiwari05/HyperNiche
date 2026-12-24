@@ -1036,6 +1036,43 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       ...data,
       updatedAt: new Date().toISOString(),
     };
+
+    // Keep nested role sub-profile synchronized so role switching never reverts edits
+    if (updated.role === 'creator') {
+      updated.hasCreatorProfile = true;
+      updated.creatorProfile = {
+        ...(userProfile.creatorProfile || {
+          handle: updated.handle,
+          followers: updated.followers || '10K-50K',
+          niche: updated.niche || 'Fashion',
+        }),
+        name: updated.name,
+        handle: updated.handle,
+        followers: updated.followers || '10K-50K',
+        niche: updated.niche || 'Fashion',
+        bio: updated.bio,
+        city: updated.city,
+        minRate: updated.minRate,
+        portfolio: updated.portfolio,
+        letBrandsFindMe: updated.letBrandsFindMe,
+      };
+    } else if (updated.role === 'business') {
+      updated.hasBusinessProfile = true;
+      updated.businessProfile = {
+        ...(userProfile.businessProfile || {
+          name: updated.name,
+          websiteOrInstagram: updated.websiteOrInstagram || '',
+          whatYouSell: updated.whatYouSell || '',
+        }),
+        name: updated.name,
+        handle: updated.handle,
+        websiteOrInstagram: updated.websiteOrInstagram || '',
+        whatYouSell: updated.whatYouSell || '',
+        bio: updated.bio,
+        city: updated.city,
+      };
+    }
+
     setUserProfile(updated);
     saveProfileLocally(updated);
 
@@ -1057,8 +1094,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           bio: updated.bio || '',
           handle: updated.handle,
           niche: updated.niche,
-          websiteUrl: updated.websiteOrInstagram || '',
+          rateReelInr: updated.minRate,
+          websiteUrl: updated.websiteOrInstagram || updated.socialLinks?.website || '',
           companyName: updated.name,
+          industry: updated.whatYouSell || '',
           whatYouSell: updated.whatYouSell || '',
         }).catch(() => null);
       } catch (err) {
