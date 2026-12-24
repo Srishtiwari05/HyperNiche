@@ -105,7 +105,7 @@ export const PortalTooltip: React.FC<PortalTooltipProps> = ({
               maxWidth: `${maxWidth}px`,
               zIndex: 9999,
             }}
-            className="pointer-events-none px-2.5 py-1.5 rounded-lg bg-[var(--bg-card)] text-[var(--text-primary)] border border-[var(--border-primary)] shadow-lg text-[11px] leading-tight font-medium font-sans animate-in fade-in zoom-in-95 duration-150 transition-colors"
+            className="pointer-events-none px-2.5 py-1.5 rounded-lg bg-[var(--bg-card)] text-[var(--text-primary)] border border-[var(--border-primary)] shadow-lg text-[11px] leading-tight font-medium font-sans     "
           >
             {content}
           </div>,

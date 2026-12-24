@@ -118,7 +118,7 @@ function CreatorsPageContent() {
     .sort((a, b) => b.score - a.score);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 motion-fade-up">
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 ">
       <div className="mb-8">
         <h1 className="text-3xl font-extrabold text-white tracking-tight">Verified Creators Directory</h1>
         <p className="text-sm text-zinc-400 mt-1">
@@ -143,7 +143,7 @@ function CreatorsPageContent() {
             <button
               key={niche}
               onClick={() => setSelectedNiche(niche)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium  cursor-pointer ${
                 selectedNiche === niche
                   ? "bg-indigo-600 text-white"
                   : "bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800"
@@ -169,9 +169,9 @@ function CreatorsPageContent() {
         <section className="mb-8 space-y-4" aria-live="polite">
           <div><h2 className="text-lg font-bold text-white">Instagram matches</h2><p className="text-xs text-zinc-400">Connected Instagram profiles appear only when the creator enables discovery.</p></div>
           {searchError && <p role="alert" className="rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-300">{searchError}</p>}
-          {searching ? <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"><div className="h-40 rounded-xl bg-zinc-900 animate-pulse" /><div className="h-40 rounded-xl bg-zinc-900 animate-pulse" /><div className="h-40 rounded-xl bg-zinc-900 animate-pulse" /></div> : filteredInstagram.length ? (
+          {searching ? <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"><div className="h-40 rounded-xl bg-zinc-900 " /><div className="h-40 rounded-xl bg-zinc-900 " /><div className="h-40 rounded-xl bg-zinc-900 " /></div> : filteredInstagram.length ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {filteredInstagram.map(({ creator, score }, index) => <Link key={creator.creatorId} href={`/creators/${creator.creatorId}`} className="relative rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 transition-all hover:-translate-y-0.5 hover:border-indigo-500/50 hover:shadow-lg motion-fade-up">
+              {filteredInstagram.map(({ creator, score }, index) => <Link key={creator.creatorId} href={`/creators/${creator.creatorId}`} className="relative rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5   hover:border-indigo-500/50 hover:shadow-lg ">
                 {selectedCampaign && index < 3 && score > 0 && <span className="absolute right-3 top-3 rounded-full bg-indigo-500 px-2.5 py-1 text-[10px] font-bold text-white">Campaign fit</span>}
                 <div className="flex items-center gap-3">
                   {creator.profilePictureUrl ? <img src={creator.profilePictureUrl} alt="" className="h-12 w-12 rounded-full object-cover" /> : <div className="h-12 w-12 rounded-full bg-zinc-800" />}

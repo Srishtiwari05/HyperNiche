@@ -55,7 +55,7 @@ const MainAppContent: React.FC = () => {
 
   if (authError) {
     return (
-      <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] flex items-center justify-center p-4 transition-colors">
+      <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] flex items-center justify-center p-4 ">
         <div className="max-w-md w-full p-6 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-primary)] shadow-sm text-center">
           <div className="w-12 h-12 rounded-xl bg-red-500/10 text-red-500 flex items-center justify-center mx-auto mb-3">
             <span className="text-xl font-bold">!</span>
@@ -66,7 +66,7 @@ const MainAppContent: React.FC = () => {
           </p>
           <button
             onClick={retryAuth}
-            className="w-full py-2.5 rounded-xl bg-[var(--accent)] text-white text-xs font-bold hover:opacity-90 transition-opacity cursor-pointer shadow-xs"
+            className="w-full py-2.5 rounded-xl bg-[var(--accent)] text-white text-xs font-bold hover:opacity-90  cursor-pointer shadow-xs"
           >
             Retry
           </button>
@@ -77,7 +77,7 @@ const MainAppContent: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] flex items-center justify-center transition-colors">
+      <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] flex items-center justify-center ">
         <div className="flex flex-col items-center gap-3">
           <div className="w-8 h-8 rounded-full border-2 border-[var(--accent)] border-t-transparent animate-spin"></div>
           <span className="text-xs font-bold tracking-wider text-[var(--text-secondary)] font-['Archivo']">
@@ -157,7 +157,7 @@ const MainAppContent: React.FC = () => {
   };
 
   return (
-    <div className={`min-h-screen ${currentTab === 'messages' ? 'h-[100dvh] max-h-[100dvh] overflow-hidden' : ''} bg-[var(--bg-primary)] text-[var(--text-primary)] flex flex-col justify-between selection:bg-[var(--accent)]/20 selection:text-[var(--accent)] transition-colors`}>
+    <div className={`min-h-screen ${currentTab === 'messages' ? 'h-[100dvh] max-h-[100dvh] overflow-hidden' : ''} bg-[var(--bg-primary)] text-[var(--text-primary)] flex flex-col justify-between selection:bg-[var(--accent)]/20 selection:text-[var(--accent)] `}>
       
       <div className={`flex-1 flex flex-col ${currentTab === 'messages' ? 'h-full min-h-0 overflow-hidden' : ''}`}>
         {/* Announcement Bar (hidden on messages) */}

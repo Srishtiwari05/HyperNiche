@@ -215,14 +215,14 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
   const userApplications = applications.filter((a) => a.creatorId === profile.id);
 
   return (
-    <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 transition-colors">
+    <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 ">
       
       {/* Top back button if viewing another user */}
       {!isOwnProfile && onBack && (
         <button
           onClick={onBack}
           type="button"
-          className="mb-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+          className="mb-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)]  cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to marketplace</span>
@@ -230,15 +230,15 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
       )}
 
       {/* Main Profile Card Container */}
-      <div className="bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-3xl shadow-sm overflow-hidden transition-colors">
+      <div className="bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-3xl shadow-sm overflow-hidden ">
         
         {/* SECTION: COVER BANNER */}
-        <div className="h-44 sm:h-56 w-full relative overflow-hidden bg-gradient-to-r from-[#2B2622] via-[#4A3B32] to-[#F06A4D]/80 dark:from-[#111111] dark:via-[#1F1718] dark:to-[#B3121E]/60">
+        <div className="h-44 sm:h-56 w-full relative overflow-hidden bg-[var(--btn-primary-bg)]">
           {/* Subtle graphic overlay texture */}
           <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]" />
           
           <div className="absolute top-4 right-4 flex items-center gap-2">
-            <span className="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-black/40 text-white backdrop-blur-md border border-white/20 font-mono">
+            <span className="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-black/40 text-white  border border-white/20 font-mono">
               Hyperniche Profile
             </span>
           </div>
@@ -300,7 +300,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
                   {!isEditing ? (
                     <button
                       onClick={startEditing}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-[var(--border-primary)] bg-[var(--bg-card)] text-xs font-bold text-[var(--text-primary)] hover:border-[var(--accent)] transition-all shadow-2xs cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-[var(--border-primary)] bg-[var(--bg-card)] text-xs font-bold text-[var(--text-primary)] hover:border-[var(--accent)]  shadow-2xs cursor-pointer"
                     >
                       <Edit3 className="w-3.5 h-3.5 text-[var(--accent)]" />
                       <span>Edit profile</span>
@@ -313,7 +313,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
                   {hasAcceptedDealWithUser ? (
                     <button
                       onClick={handleOpenDirectChat}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95 transition-opacity shadow-xs cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95  shadow-xs cursor-pointer"
                     >
                       <MessageSquare className="w-4 h-4" />
                       <span>Message</span>
@@ -339,7 +339,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
 
           {/* Success Notification on save */}
           {saveSuccess && (
-            <div className="mb-6 p-3 rounded-xl bg-[var(--badge-green-bg)] text-[var(--badge-green-text)] border border-[var(--border-primary)] text-xs font-bold flex items-center gap-2 animate-in fade-in duration-200">
+            <div className="mb-6 p-3 rounded-xl bg-[var(--badge-green-bg)] text-[var(--badge-green-text)] border border-[var(--border-primary)] text-xs font-bold flex items-center gap-2   duration-200">
               <Check className="w-4 h-4" />
               <span>Profile details successfully updated!</span>
             </div>
@@ -347,7 +347,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
 
           {/* EDIT FORM (INLINE ON PAGE) OR DISPLAY VIEW */}
           {isEditing ? (
-            <form onSubmit={handleSaveProfile} className="space-y-6 pt-4 border-t border-[var(--border-primary)] animate-in fade-in duration-150">
+            <form onSubmit={handleSaveProfile} className="space-y-6 pt-4 border-t border-[var(--border-primary)]   duration-150">
               
               <div className="flex items-center justify-between pb-2">
                 <h2 className="text-base font-bold text-[var(--text-primary)] font-['Archivo']">
@@ -357,14 +357,14 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
                   <button
                     type="button"
                     onClick={cancelEditing}
-                    className="px-3.5 py-1.5 rounded-xl border border-[var(--border-primary)] text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+                    className="px-3.5 py-1.5 rounded-xl border border-[var(--border-primary)] text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)]  cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={isSaving}
-                    className="px-4 py-1.5 rounded-xl bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95 transition-opacity disabled:opacity-50 flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-1.5 rounded-xl bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95  disabled:opacity-50 flex items-center gap-1.5 cursor-pointer"
                   >
                     <Check className="w-3.5 h-3.5" />
                     <span>{isSaving ? 'Saving...' : 'Save changes'}</span>
@@ -541,14 +541,14 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
                 <button
                   type="button"
                   onClick={cancelEditing}
-                  className="px-4 py-2 rounded-xl border border-[var(--border-primary)] text-xs font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+                  className="px-4 py-2 rounded-xl border border-[var(--border-primary)] text-xs font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)]  cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="px-5 py-2 rounded-xl bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95 transition-opacity disabled:opacity-50 cursor-pointer"
+                  className="px-5 py-2 rounded-xl bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95  disabled:opacity-50 cursor-pointer"
                 >
                   {isSaving ? 'Saving...' : 'Save Profile'}
                 </button>
@@ -762,7 +762,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
                       {userCampaigns.map((camp) => (
                         <div
                           key={camp.id}
-                          className="p-4 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-primary)] hover:border-[var(--accent)] transition-all flex flex-col justify-between"
+                          className="p-4 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-primary)] hover:border-[var(--accent)]  flex flex-col justify-between"
                         >
                           <div>
                             <div className="flex items-center justify-between mb-1.5">

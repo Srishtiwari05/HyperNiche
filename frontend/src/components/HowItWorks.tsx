@@ -61,7 +61,7 @@ export const HowItWorks: React.FC = () => {
       ];
 
   return (
-    <section className="py-12 border-b border-[var(--border-primary)] transition-colors">
+    <section className="py-12 border-b border-[var(--border-primary)] ">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div className="text-center max-w-xl mx-auto mb-10">
@@ -80,7 +80,7 @@ export const HowItWorks: React.FC = () => {
           {steps.map((s) => (
             <div
               key={s.num}
-              className="bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-xl p-6 relative hover:-translate-y-0.5 hover:shadow-2xs hover:border-[var(--accent)]/25 transition-all flex flex-col justify-between motion-fade-up"
+              className="bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-xl p-6 relative  hover:shadow-2xs hover:border-[var(--accent)]/25  flex flex-col justify-between "
             >
               <div>
                 <div className="flex items-center justify-between mb-4">

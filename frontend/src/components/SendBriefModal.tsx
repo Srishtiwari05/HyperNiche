@@ -112,8 +112,8 @@ export const SendBriefModal: React.FC<SendBriefModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--modal-overlay)] backdrop-blur-xs animate-in fade-in duration-200">
-      <div className="bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 shadow-xl transition-colors">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--modal-overlay)]    ">
+      <div className="bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 shadow-xl ">
         
         {/* Header */}
         <div className="flex items-center justify-between pb-4 border-b border-[var(--border-primary)]">
@@ -127,7 +127,7 @@ export const SendBriefModal: React.FC<SendBriefModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg hover:bg-[var(--border-primary)]/40 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg hover:bg-[var(--border-primary)]/40 text-[var(--text-secondary)] hover:text-[var(--text-primary)]  cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -191,7 +191,7 @@ export const SendBriefModal: React.FC<SendBriefModalProps> = ({
               className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-primary)] bg-[var(--input-bg)] text-sm text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
             />
             {safetyWarning && (
-              <p className="mt-1.5 text-xs font-medium text-red-500 flex items-center gap-1.5 animate-in fade-in duration-150">
+              <p className="mt-1.5 text-xs font-medium text-red-500 flex items-center gap-1.5   ">
                 <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                 <span>{safetyWarning}</span>
               </p>
@@ -204,14 +204,14 @@ export const SendBriefModal: React.FC<SendBriefModalProps> = ({
               type="button"
               onClick={onClose}
               disabled={isSending}
-              className="px-4 py-2.5 rounded-xl border border-[var(--border-primary)] text-xs font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+              className="px-4 py-2.5 rounded-xl border border-[var(--border-primary)] text-xs font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)]  cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSending || Boolean(safetyWarning)}
-              className="px-5 py-2.5 rounded-xl bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95 transition-opacity disabled:opacity-50 flex items-center gap-1.5 cursor-pointer shadow-2xs"
+              className="px-5 py-2.5 rounded-xl bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95  disabled:opacity-50 flex items-center gap-1.5 cursor-pointer shadow-2xs"
             >
               <Send className="w-3.5 h-3.5" />
               <span>{isSending ? 'Sending...' : 'Send collab invitation'}</span>

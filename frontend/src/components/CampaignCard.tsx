@@ -32,10 +32,10 @@ export const CampaignCard: React.FC<CampaignCardProps> = ({
   const isClosed = campaign.status === 'closed' || isExpired;
 
   return (
-    <div className="bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-2xl overflow-hidden hover:-translate-y-0.5 hover:shadow-[0_16px_38px_rgba(32,24,18,0.08)] hover:border-[var(--accent)]/30 transition-all duration-200 flex flex-col justify-between group min-h-[320px] sm:min-h-[360px]">
+    <div className="bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-2xl overflow-hidden  hover:shadow-[0_16px_38px_rgba(32,24,18,0.08)] hover:border-[var(--accent)]/30   flex flex-col justify-between group min-h-[320px] sm:min-h-[360px]">
       {campaign.imageUrl && (
         <div className="h-36 overflow-hidden bg-[var(--bg-card-subtle)]">
-          <img src={campaign.imageUrl} alt={campaign.title} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
+          <img src={campaign.imageUrl} alt={campaign.title} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-[1.03]  " />
         </div>
       )}
       <div className="p-4 sm:p-5 flex flex-col justify-between flex-1">
@@ -47,7 +47,7 @@ export const CampaignCard: React.FC<CampaignCardProps> = ({
               <button
                 type="button"
                 onClick={() => onViewBusinessProfile && onViewBusinessProfile(campaign)}
-                className="text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--accent)] text-left cursor-pointer transition-colors"
+                className="text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--accent)] text-left cursor-pointer "
               >
                 {campaign.businessName}
               </button>
@@ -84,7 +84,7 @@ export const CampaignCard: React.FC<CampaignCardProps> = ({
             {platforms.map((plat) => (
               <span
                 key={plat}
-                className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[var(--input-bg)] text-[var(--text-secondary)] border border-[var(--border-primary)] group-hover:border-[var(--accent)]/40 transition-colors"
+                className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[var(--input-bg)] text-[var(--text-secondary)] border border-[var(--border-primary)] group-hover:border-[var(--accent)]/40 "
               >
                 {plat}
               </span>
@@ -133,7 +133,7 @@ export const CampaignCard: React.FC<CampaignCardProps> = ({
         ) : onApply ? (
           <button
             onClick={() => onApply(campaign)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95 hover:-translate-y-0.5 transition-all shadow-2xs cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95   shadow-2xs cursor-pointer"
           >
             <span>Apply</span>
             <ArrowRight className="w-3.5 h-3.5" />

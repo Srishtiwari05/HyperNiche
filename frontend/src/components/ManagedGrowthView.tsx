@@ -410,7 +410,7 @@ export const ManagedGrowthView: React.FC = () => {
   const activePlanInfo = plans.find((p) => p.code === subscription?.planCode);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 transition-colors">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 ">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-6 border-b border-[var(--border-primary)]">
         <div>
@@ -433,7 +433,7 @@ export const ManagedGrowthView: React.FC = () => {
         <div className="flex items-center gap-2 flex-wrap">
           <button
             onClick={() => setActiveTab('plans')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+            className={`px-4 py-2 rounded-xl text-xs font-bold  cursor-pointer ${
               activeTab === 'plans'
                 ? 'bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]'
                 : 'border border-[var(--border-primary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -443,7 +443,7 @@ export const ManagedGrowthView: React.FC = () => {
           </button>
           <button
             onClick={() => setActiveTab('dashboard')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+            className={`px-4 py-2 rounded-xl text-xs font-bold  cursor-pointer ${
               activeTab === 'dashboard'
                 ? 'bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]'
                 : 'border border-[var(--border-primary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -454,7 +454,7 @@ export const ManagedGrowthView: React.FC = () => {
           {isAdmin && (
             <button
               onClick={() => setActiveTab('agency')}
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer inline-flex items-center gap-1.5 ${
+              className={`px-4 py-2 rounded-xl text-xs font-bold  cursor-pointer inline-flex items-center gap-1.5 ${
                 activeTab === 'agency'
                   ? 'bg-[var(--accent)] text-white'
                   : 'border border-[var(--border-primary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -527,7 +527,7 @@ export const ManagedGrowthView: React.FC = () => {
                   <button
                     key={cycle}
                     onClick={() => setBillingCycle(cycle)}
-                    className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+                    className={`px-3.5 py-1.5 rounded-lg text-xs font-bold  cursor-pointer ${
                       billingCycle === cycle
                         ? 'bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]'
                         : 'text-[var(--text-secondary)]'
@@ -600,7 +600,7 @@ export const ManagedGrowthView: React.FC = () => {
                     <button
                       disabled={submitting || isCurrent}
                       onClick={() => handleSubscribe(plan)}
-                      className={`w-full py-2.5 rounded-xl text-xs font-bold transition-opacity cursor-pointer disabled:opacity-60 ${
+                      className={`w-full py-2.5 rounded-xl text-xs font-bold  cursor-pointer disabled:opacity-60 ${
                         plan.popular
                           ? 'bg-[var(--accent)] text-white hover:opacity-95'
                           : 'bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] hover:opacity-90'
@@ -1056,7 +1056,7 @@ export const ManagedGrowthView: React.FC = () => {
 
       {/* Enterprise Custom Package Modal */}
       {enterpriseOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--modal-overlay)] backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--modal-overlay)] ">
           <div className="bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-2xl max-w-md w-full p-6 shadow-xl">
             <div className="flex items-center justify-between pb-3 border-b border-[var(--border-primary)]">
               <h3 className="text-base font-black text-[var(--text-primary)] font-['Archivo']">

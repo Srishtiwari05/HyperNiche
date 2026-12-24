@@ -29,7 +29,7 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-zinc-800 bg-zinc-950/80 backdrop-blur-md">
+    <header className="sticky top-0 z-50 w-full border-b border-zinc-800 bg-zinc-950/80 ">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-2">
           <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 text-white shadow-lg shadow-indigo-500/30">
@@ -41,18 +41,18 @@ export function Navbar() {
         </Link>
 
         <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-400">
-          <Link href="/campaigns" className="flex items-center gap-1.5 hover:text-white transition-colors">
+          <Link href="/campaigns" className="flex items-center gap-1.5 hover:text-white ">
             <Briefcase className="h-4 w-4" />
             Campaigns
           </Link>
-          <Link href="/creators" className="flex items-center gap-1.5 hover:text-white transition-colors">
+          <Link href="/creators" className="flex items-center gap-1.5 hover:text-white ">
             <Users className="h-4 w-4" />
             Creators
           </Link>
-          <Link href="/applications" className="flex items-center gap-1.5 hover:text-white transition-colors">
+          <Link href="/applications" className="flex items-center gap-1.5 hover:text-white ">
             Applications
           </Link>
-          <Link href="/messages" className="flex items-center gap-1.5 hover:text-white transition-colors">
+          <Link href="/messages" className="flex items-center gap-1.5 hover:text-white ">
             <MessageSquare className="h-4 w-4" />
             Messages
           </Link>

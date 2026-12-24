@@ -158,8 +158,8 @@ export const CreateCampaignModal: React.FC<CreateCampaignModalProps> = ({ isOpen
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 bg-[var(--modal-overlay)] backdrop-blur-xs">
-      <div className="bg-[var(--bg-card)] border border-[var(--border-primary)] text-[var(--text-primary)] rounded-2xl max-w-xl w-full flex flex-col shadow-xl transition-colors overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 bg-[var(--modal-overlay)] ">
+      <div className="bg-[var(--bg-card)] border border-[var(--border-primary)] text-[var(--text-primary)] rounded-2xl max-w-xl w-full flex flex-col shadow-xl  overflow-hidden">
         
         {/* Compact header with step indicator */}
         <div className="flex items-center justify-between px-4 sm:px-5 py-3 border-b border-[var(--border-primary)] shrink-0 gap-3">
@@ -171,7 +171,7 @@ export const CreateCampaignModal: React.FC<CreateCampaignModalProps> = ({ isOpen
               <button
                 type="button"
                 onClick={() => setStep(1)}
-                className={`text-[10px] font-bold px-2 py-0.5 rounded-full cursor-pointer transition-colors ${
+                className={`text-[10px] font-bold px-2 py-0.5 rounded-full cursor-pointer  ${
                   step === 1
                     ? 'bg-[var(--accent)] text-white'
                     : 'bg-[var(--input-bg)] text-[var(--text-muted)] border border-[var(--border-primary)]'
@@ -182,7 +182,7 @@ export const CreateCampaignModal: React.FC<CreateCampaignModalProps> = ({ isOpen
               <button
                 type="button"
                 onClick={handleNextStep}
-                className={`text-[10px] font-bold px-2 py-0.5 rounded-full cursor-pointer transition-colors ${
+                className={`text-[10px] font-bold px-2 py-0.5 rounded-full cursor-pointer  ${
                   step === 2
                     ? 'bg-[var(--accent)] text-white'
                     : 'bg-[var(--input-bg)] text-[var(--text-muted)] border border-[var(--border-primary)]'
@@ -196,7 +196,7 @@ export const CreateCampaignModal: React.FC<CreateCampaignModalProps> = ({ isOpen
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="p-1.5 rounded-lg hover:bg-[var(--border-primary)]/40 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer shrink-0"
+            className="p-1.5 rounded-lg hover:bg-[var(--border-primary)]/40 text-[var(--text-secondary)] hover:text-[var(--text-primary)]  cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
@@ -315,7 +315,7 @@ export const CreateCampaignModal: React.FC<CreateCampaignModalProps> = ({ isOpen
                           key={plat}
                           type="button"
                           onClick={() => togglePlatform(plat)}
-                          className={`px-2 py-1 rounded-lg text-[11px] font-semibold border transition-all cursor-pointer inline-flex items-center gap-1 ${
+                          className={`px-2 py-1 rounded-lg text-[11px] font-semibold border  cursor-pointer inline-flex items-center gap-1 ${
                             isSelected
                               ? 'bg-[var(--accent)] text-white border-[var(--accent)] font-bold'
                               : 'bg-[var(--input-bg)] text-[var(--text-secondary)] border-[var(--border-primary)] hover:border-[var(--accent)] hover:text-[var(--text-primary)]'
@@ -357,7 +357,7 @@ export const CreateCampaignModal: React.FC<CreateCampaignModalProps> = ({ isOpen
                     />
                   </div>
 
-                  <label className="flex items-center gap-2 px-2.5 py-1.5 rounded-xl border border-dashed border-[var(--border-primary)] bg-[var(--input-bg)] cursor-pointer hover:border-[var(--accent)] transition-colors h-[38px]">
+                  <label className="flex items-center gap-2 px-2.5 py-1.5 rounded-xl border border-dashed border-[var(--border-primary)] bg-[var(--input-bg)] cursor-pointer hover:border-[var(--accent)]  h-[38px]">
                     {imagePreview ? (
                       <img src={imagePreview} alt="Preview" className="w-6 h-6 rounded object-cover shrink-0" />
                     ) : (
@@ -389,7 +389,7 @@ export const CreateCampaignModal: React.FC<CreateCampaignModalProps> = ({ isOpen
             <button
               type="button"
               onClick={step === 1 ? onClose : () => { setError(''); setStep(1); }}
-              className="px-4 py-2 rounded-xl border border-[var(--border-primary)] text-xs font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+              className="px-4 py-2 rounded-xl border border-[var(--border-primary)] text-xs font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)]  cursor-pointer"
             >
               {step === 1 ? 'Cancel' : 'Back'}
             </button>
@@ -397,7 +397,7 @@ export const CreateCampaignModal: React.FC<CreateCampaignModalProps> = ({ isOpen
               <button
                 type="button"
                 onClick={handleNextStep}
-                className="px-5 py-2 rounded-xl bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95 transition-opacity cursor-pointer shadow-xs"
+                className="px-5 py-2 rounded-xl bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95  cursor-pointer shadow-xs"
               >
                 Next →
               </button>
@@ -405,7 +405,7 @@ export const CreateCampaignModal: React.FC<CreateCampaignModalProps> = ({ isOpen
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="px-5 py-2 rounded-xl bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95 transition-opacity disabled:opacity-50 cursor-pointer shadow-xs"
+                className="px-5 py-2 rounded-xl bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95  disabled:opacity-50 cursor-pointer shadow-xs"
               >
                 {isSubmitting ? (isEditing ? 'Saving...' : 'Publishing...') : (isEditing ? 'Save changes' : 'Publish campaign')}
               </button>

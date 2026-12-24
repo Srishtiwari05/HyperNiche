@@ -275,27 +275,14 @@ export const SignupFlow: React.FC<SignupFlowProps> = ({ initialMode = 'signup', 
 
   return (
     <div
-      className={`min-h-screen ${isLightMode ? 'bg-[var(--bg-primary)]' : 'bg-[#0b0d0f]'} text-[var(--text-primary)] flex flex-col justify-between transition-colors relative overflow-hidden`}
+      className={`min-h-screen ${isLightMode ? 'bg-[var(--bg-primary)]' : 'bg-[#0b0d0f]'} text-[var(--text-primary)] flex flex-col justify-between  relative overflow-hidden`}
     >
       
-    {step === 1 && (
-      <div
-        className="fixed inset-0 pointer-events-none select-none overflow-hidden z-0"
-        aria-hidden="true"
-      >
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.02),transparent_50%)] backdrop-blur-[2px]" />
-        <div className="absolute left-1/2 top-1/2 h-[28rem] w-[28rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/[0.02] blur-3xl" />
-        <div className={`absolute left-8 top-28 h-14 w-14 rounded-full ${isLightMode ? 'bg-[#d7c8c4]/70' : 'bg-[#3a2d2c]/70'} blur-[2px]`} />
-        <div className={`absolute right-10 top-40 h-10 w-10 rounded-full ${isLightMode ? 'bg-[#d3e7dd]/70' : 'bg-[#2d3a32]/60'} blur-[2px]`} />
-        <div className={`absolute left-1/4 bottom-20 h-16 w-16 rounded-full ${isLightMode ? 'bg-[#e9dfe8]/70' : 'bg-[#2f2a2d]/60'} blur-[2px]`} />
-      </div>
-    )}
-
-    <div className={`w-full border-b border-[#f35050] ${isLightMode ? 'bg-[var(--header-bg)]' : 'bg-[#0d0f12]/90'} backdrop-blur-[2px] relative z-10`}>
+    <div className={`w-full border-b border-[var(--border-primary)] bg-[var(--header-bg)] relative z-10`}>
         <div className="max-w-[1300px] mx-auto px-4 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <span className={`text-[1.7rem] font-black tracking-[-0.06em] ${isLightMode ? 'text-[#111214]' : 'text-[#f5f3ee]'} font-['Archivo']`}>
-              Hyperniche<span className="text-[#ff5d5d]">.</span>
+            <span className="text-xl font-black tracking-tight text-[var(--text-primary)] font-['Archivo']">
+              Hyperniche<span className="text-[var(--accent)]">.</span>
             </span>
             <span className={`text-[11px] font-medium ${isLightMode ? 'text-[#4b4b4d]' : 'text-[#d9d4ce]'} hidden sm:inline`}>
               Creator marketplace
@@ -317,7 +304,7 @@ export const SignupFlow: React.FC<SignupFlowProps> = ({ initialMode = 'signup', 
             <button
               onClick={handleBack}
               type="button"
-              className={`inline-flex items-center gap-1.5 text-xs font-semibold ${isLightMode ? 'text-[#323334] hover:text-[#111214]' : 'text-[#d9d4ce] hover:text-white'} transition-colors cursor-pointer`}
+              className={`inline-flex items-center gap-1.5 text-xs font-semibold ${isLightMode ? 'text-[#323334] hover:text-[#111214]' : 'text-[#d9d4ce] hover:text-white'}  cursor-pointer`}
             >
               <ArrowLeft className="w-4 h-4" />
               <span>{initialMode === 'login' && step === 4 ? 'Back to home' : 'Back'}</span>
@@ -334,13 +321,7 @@ export const SignupFlow: React.FC<SignupFlowProps> = ({ initialMode = 'signup', 
         </div>
 
         {step === 1 && (
-          <div className="motion-fade-up relative w-full">
-            <div className="pointer-events-none absolute inset-[-8%] -z-10 overflow-hidden rounded-[40px]" aria-hidden="true">
-              <div className="absolute left-1/2 top-10 h-28 w-28 -translate-x-1/2 rounded-full border border-[#f35050]/10 bg-[#f35050]/5 blur-3xl" />
-              <div className="absolute left-6 top-20 h-8 w-8 rounded-full bg-[#312b2c]/80 blur-[1px]" />
-              <div className="absolute right-8 top-24 h-8 w-8 rounded-full bg-[#29423b]/80 blur-[1px]" />
-            </div>
-
+          <div className="relative w-full">
             <div className="px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-10">
               <div className="text-center mb-8 sm:mb-10">
                 <h2 className={`text-[clamp(3.6rem,6vw,7.2rem)] font-black tracking-[-0.08em] ${isLightMode ? 'text-[#111214]' : 'text-[#f5f3ee]'} font-['Archivo'] leading-none`}>
@@ -361,9 +342,9 @@ export const SignupFlow: React.FC<SignupFlowProps> = ({ initialMode = 'signup', 
                 <button
                   onClick={() => handleStep1SelectRole('business')}
                   type="button"
-                  className="group relative overflow-hidden rounded-[24px] border border-white/10 bg-[#111417]/90 p-6 text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#f35050]/35 hover:shadow-[0_20px_45px_rgba(243,80,80,0.08)] cursor-pointer"
+                  className="group relative overflow-hidden rounded-[24px] border border-white/10 bg-[#111417]/90 p-6 text-left  duration-300 hover:-translate-y-1 hover:border-[#f35050]/35 hover:shadow-[0_20px_45px_rgba(243,80,80,0.08)] cursor-pointer"
                 >
-                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(243,80,80,0.12),transparent_44%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(243,80,80,0.12),transparent_44%)] opacity-0  duration-300 group-hover:opacity-100" />
                   <div className="relative">
                     <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#ff5d5d]/10 text-[#ff6b6b] ring-1 ring-[#ff6b6b]/20">
                       <Building2 className="w-6 h-6" />
@@ -374,7 +355,7 @@ export const SignupFlow: React.FC<SignupFlowProps> = ({ initialMode = 'signup', 
                     <p className="mt-3 text-[0.96rem] leading-[1.5] text-[#d7d2cd]/80">
                       Post campaigns, browse verified Indian creators, and hire talent with milestone payouts.
                     </p>
-                    <div className="mt-5 flex items-center gap-1 text-[0.98rem] font-semibold text-[#ff6b6b] transition-transform group-hover:translate-x-0.5">
+                    <div className="mt-5 flex items-center gap-1 text-[0.98rem] font-semibold text-[#ff6b6b]  group-hover:translate-x-0.5">
                       <span>Continue as business</span>
                       <ArrowRight className="w-4 h-4" />
                     </div>
@@ -384,9 +365,9 @@ export const SignupFlow: React.FC<SignupFlowProps> = ({ initialMode = 'signup', 
                 <button
                   onClick={() => handleStep1SelectRole('creator')}
                   type="button"
-                  className="group relative overflow-hidden rounded-[24px] border border-white/10 bg-[#111417]/90 p-6 text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#5bd19a]/35 hover:shadow-[0_20px_45px_rgba(91,209,154,0.08)] cursor-pointer"
+                  className="group relative overflow-hidden rounded-[24px] border border-white/10 bg-[#111417]/90 p-6 text-left  duration-300 hover:-translate-y-1 hover:border-[#5bd19a]/35 hover:shadow-[0_20px_45px_rgba(91,209,154,0.08)] cursor-pointer"
                 >
-                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(91,209,154,0.12),transparent_44%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(91,209,154,0.12),transparent_44%)] opacity-0  duration-300 group-hover:opacity-100" />
                   <div className="relative">
                     <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#64d1a0]/10 text-[#78e0b0] ring-1 ring-[#64d1a0]/20">
                       <User className="w-6 h-6" />
@@ -397,7 +378,7 @@ export const SignupFlow: React.FC<SignupFlowProps> = ({ initialMode = 'signup', 
                     <p className="mt-3 text-[0.96rem] leading-[1.5] text-[#d7d2cd]/80">
                       Find paid brand deals, send pitches directly to verified companies, and get paid in INR.
                     </p>
-                    <div className="mt-5 flex items-center gap-1 text-[0.98rem] font-semibold text-[#78e0b0] transition-transform group-hover:translate-x-0.5">
+                    <div className="mt-5 flex items-center gap-1 text-[0.98rem] font-semibold text-[#78e0b0]  group-hover:translate-x-0.5">
                       <span>Continue as creator</span>
                       <ArrowRight className="w-4 h-4" />
                     </div>
@@ -410,7 +391,7 @@ export const SignupFlow: React.FC<SignupFlowProps> = ({ initialMode = 'signup', 
 
         {/* SLIDE 2: Welcome to Hyperniche */}
         {step === 2 && (
-          <div className="animate-in fade-in slide-in-from-right-4 duration-200">
+          <div className="  slide-in-from-right-4 duration-200">
             <div className="text-center mb-8">
               <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] font-['Archivo']">
                 Welcome to Hyperniche
@@ -424,7 +405,7 @@ export const SignupFlow: React.FC<SignupFlowProps> = ({ initialMode = 'signup', 
               <button
                 onClick={() => handleStep2SelectAccount('new')}
                 type="button"
-                className="p-6 rounded-xl border border-[var(--border-primary)] bg-[var(--bg-card)] hover:border-[var(--accent)] hover:-translate-y-1 transition-all duration-200 text-left group shadow-2xs cursor-pointer"
+                className="p-6 rounded-xl border border-[var(--border-primary)] bg-[var(--bg-card)] hover:border-[var(--accent)] hover:-translate-y-1  duration-200 text-left group shadow-2xs cursor-pointer"
               >
                 <div className="w-12 h-12 rounded-xl bg-[var(--badge-green-bg)] text-[var(--badge-green-text)] flex items-center justify-center mb-4 border border-[var(--border-primary)]">
                   <Sparkles className="w-6 h-6" />
@@ -440,7 +421,7 @@ export const SignupFlow: React.FC<SignupFlowProps> = ({ initialMode = 'signup', 
               <button
                 onClick={() => handleStep2SelectAccount('existing')}
                 type="button"
-                className="p-6 rounded-xl border border-[var(--border-primary)] bg-[var(--bg-card)] hover:border-[var(--accent)] hover:-translate-y-1 transition-all duration-200 text-left group shadow-2xs cursor-pointer"
+                className="p-6 rounded-xl border border-[var(--border-primary)] bg-[var(--bg-card)] hover:border-[var(--accent)] hover:-translate-y-1  duration-200 text-left group shadow-2xs cursor-pointer"
               >
                 <div className="w-12 h-12 rounded-xl bg-[var(--badge-yellow-bg)] text-[var(--badge-yellow-text)] flex items-center justify-center mb-4 border border-[var(--border-primary)]">
                   <User className="w-6 h-6" />
@@ -458,7 +439,7 @@ export const SignupFlow: React.FC<SignupFlowProps> = ({ initialMode = 'signup', 
 
         {/* SLIDE 3: 3 Questions Only (Same 3-question slide used for new users and completing profiles) */}
         {step === 3 && (
-          <div className="animate-in fade-in slide-in-from-right-4 duration-200">
+          <div className="  slide-in-from-right-4 duration-200">
             <div className="text-center mb-6">
               <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] font-['Archivo']">
                 Tell us about yourself
@@ -478,7 +459,7 @@ export const SignupFlow: React.FC<SignupFlowProps> = ({ initialMode = 'signup', 
                   <button
                     type="button"
                     onClick={handleStep3SubmitQuestions}
-                    className="px-3 py-1 rounded-lg bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95 transition-opacity cursor-pointer shrink-0"
+                    className="px-3 py-1 rounded-lg bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95  cursor-pointer shrink-0"
                   >
                     Retry
                   </button>
@@ -542,7 +523,7 @@ export const SignupFlow: React.FC<SignupFlowProps> = ({ initialMode = 'signup', 
                             setCreatorFollowers(f);
                             if (errorMsg) { setErrorMsg(''); setSaveFailed(false); }
                           }}
-                          className={`py-2 px-3 text-xs font-semibold rounded-xl border text-center transition-colors cursor-pointer ${
+                          className={`py-2 px-3 text-xs font-semibold rounded-xl border text-center  cursor-pointer ${
                             creatorFollowers === f
                               ? 'border-[var(--btn-primary-bg)] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]'
                               : 'border-[var(--border-primary)] bg-[var(--bg-card)] text-[var(--text-primary)]'
@@ -669,7 +650,7 @@ export const SignupFlow: React.FC<SignupFlowProps> = ({ initialMode = 'signup', 
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3 px-4 rounded-xl bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] text-xs font-bold hover:bg-[var(--accent)] hover:text-white transition-all shadow-2xs flex items-center justify-center gap-2 mt-6 cursor-pointer disabled:opacity-50"
+                className="w-full py-3 px-4 rounded-xl bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] text-xs font-bold hover:bg-[var(--accent)] hover:text-white  shadow-2xs flex items-center justify-center gap-2 mt-6 cursor-pointer disabled:opacity-50"
               >
                 {isSubmitting ? (
                   <span>Saving profile...</span>
@@ -691,7 +672,7 @@ export const SignupFlow: React.FC<SignupFlowProps> = ({ initialMode = 'signup', 
 
         {/* SLIDE 4: Create account / Log in */}
         {step === 4 && (
-          <div className="animate-in fade-in slide-in-from-right-4 duration-200">
+          <div className="  slide-in-from-right-4 duration-200">
             <div className="text-center mb-6">
               <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] font-['Archivo']">
                 {accountType === 'new' ? 'Create your account' : 'Log into Hyperniche'}
@@ -759,7 +740,7 @@ export const SignupFlow: React.FC<SignupFlowProps> = ({ initialMode = 'signup', 
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3 px-4 rounded-xl bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95 transition-all shadow-2xs flex items-center justify-center gap-2 mt-6 disabled:opacity-50 cursor-pointer"
+                className="w-full py-3 px-4 rounded-xl bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95  shadow-2xs flex items-center justify-center gap-2 mt-6 disabled:opacity-50 cursor-pointer"
               >
                 {isSubmitting ? (
                   <span>Processing...</span>
@@ -778,7 +759,7 @@ export const SignupFlow: React.FC<SignupFlowProps> = ({ initialMode = 'signup', 
 
               {/* Clear red error message displayed strictly under the form */}
               {errorMsg && (
-                <div className="mt-3 p-3 rounded-xl bg-red-500/10 text-red-600 dark:text-red-400 text-xs font-semibold flex items-center justify-between gap-3 border border-red-500/20 animate-in fade-in duration-150">
+                <div className="mt-3 p-3 rounded-xl bg-red-500/10 text-red-600 dark:text-red-400 text-xs font-semibold flex items-center justify-between gap-3 border border-red-500/20   duration-150">
                   <div className="flex items-center gap-2">
                     <AlertCircle className="w-4 h-4 shrink-0" />
                     <span>{errorMsg}</span>
@@ -787,7 +768,7 @@ export const SignupFlow: React.FC<SignupFlowProps> = ({ initialMode = 'signup', 
                     <button
                       type="button"
                       onClick={handleStep4AuthSubmit}
-                      className="px-3 py-1 rounded-lg bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95 transition-opacity cursor-pointer shrink-0"
+                      className="px-3 py-1 rounded-lg bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95  cursor-pointer shrink-0"
                     >
                       Retry
                     </button>

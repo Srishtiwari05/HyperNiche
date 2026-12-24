@@ -142,7 +142,7 @@ function CampaignsPageContent() {
   );
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 motion-fade-up">
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 ">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
         <div>
           <h1 className="text-3xl font-extrabold text-white tracking-tight">Active Brand Campaigns</h1>
@@ -174,7 +174,7 @@ function CampaignsPageContent() {
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium  cursor-pointer ${
                 selectedCategory === cat
                   ? "bg-indigo-600 text-white"
                   : "bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800"
@@ -203,7 +203,7 @@ function CampaignsPageContent() {
 
       {/* Apply Modal */}
       {applyingCampaign && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70  p-4">
           <div className="w-full max-w-lg rounded-2xl border border-zinc-800 bg-zinc-900 p-6 shadow-xl">
             <h3 className="text-xl font-bold text-white mb-1">Apply to {applyingCampaign.title}</h3>
             <p className="text-xs text-zinc-400 mb-4">Submit your proposal directly to the brand.</p>
@@ -254,7 +254,7 @@ function CampaignsPageContent() {
 
       {/* Create Campaign Modal */}
       {showCreateModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70  p-4">
           <div className="w-full max-w-lg rounded-2xl border border-zinc-800 bg-zinc-900 p-6 shadow-xl">
             <h3 className="text-xl font-bold text-white mb-1">Create Campaign Brief</h3>
             <p className="text-xs text-zinc-400 mb-4">Post an opportunity for niche creators.</p>

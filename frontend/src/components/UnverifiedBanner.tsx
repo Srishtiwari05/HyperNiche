@@ -34,7 +34,7 @@ export const UnverifiedBanner: React.FC<UnverifiedBannerProps> = ({ onOpenVerifi
   };
 
   return (
-    <div className="w-full bg-[var(--bg-card)] border-b border-[var(--border-primary)] text-[var(--text-primary)] px-4 py-2.5 transition-colors shadow-2xs relative z-20">
+    <div className="w-full bg-[var(--bg-card)] border-b border-[var(--border-primary)] text-[var(--text-primary)] px-4 py-2.5  shadow-2xs relative z-20">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="w-6 h-6 rounded-lg bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center shrink-0">
@@ -50,7 +50,7 @@ export const UnverifiedBanner: React.FC<UnverifiedBannerProps> = ({ onOpenVerifi
           <button
             type="button"
             onClick={onOpenVerification}
-            className="inline-flex items-center gap-1 px-3 py-1 rounded-xl bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95 transition-all shadow-2xs cursor-pointer"
+            className="inline-flex items-center gap-1 px-3 py-1 rounded-xl bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95  shadow-2xs cursor-pointer"
           >
             <span>Get verified</span>
             <ArrowRight className="w-3 h-3" />
@@ -60,7 +60,7 @@ export const UnverifiedBanner: React.FC<UnverifiedBannerProps> = ({ onOpenVerifi
             type="button"
             onClick={handleDismiss}
             aria-label="Dismiss banner"
-            className="p-1 rounded-lg hover:bg-[var(--border-primary)]/50 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+            className="p-1 rounded-lg hover:bg-[var(--border-primary)]/50 text-[var(--text-secondary)] hover:text-[var(--text-primary)]  cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>

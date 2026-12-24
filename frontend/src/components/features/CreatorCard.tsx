@@ -18,7 +18,7 @@ export function CreatorCard({ creator }: CreatorCardProps) {
   }).format(creator.rateReelInr || creator.ratePostInr || 0);
 
   return (
-    <Card className="hover:border-zinc-700 transition-all flex flex-col justify-between">
+    <Card className="hover:border-zinc-700  flex flex-col justify-between">
       <div>
         <CardHeader className="flex flex-row items-center gap-4 pb-3">
           <div className="h-12 w-12 rounded-full bg-zinc-800 border border-zinc-700 flex items-center justify-center font-bold text-lg text-indigo-400 overflow-hidden">

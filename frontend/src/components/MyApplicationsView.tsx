@@ -43,7 +43,7 @@ export const MyApplicationsView: React.FC<MyApplicationsViewProps> = ({
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-in fade-in duration-200 transition-colors">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8    ">
       
       {/* Title */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-[var(--border-primary)]">
@@ -59,7 +59,7 @@ export const MyApplicationsView: React.FC<MyApplicationsViewProps> = ({
         {onBrowseDeals && (
           <button
             onClick={onBrowseDeals}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] text-xs font-bold hover:bg-[var(--accent)] hover:text-white transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] text-xs font-bold hover:bg-[var(--accent)] hover:text-white "
           >
             <span>Explore more deals</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -78,7 +78,7 @@ export const MyApplicationsView: React.FC<MyApplicationsViewProps> = ({
           {onBrowseDeals && (
             <button
               onClick={onBrowseDeals}
-              className="mt-4 px-4 py-2 rounded-xl bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95 transition-opacity"
+              className="mt-4 px-4 py-2 rounded-xl bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95 "
             >
               Browse open deals
             </button>
@@ -89,7 +89,7 @@ export const MyApplicationsView: React.FC<MyApplicationsViewProps> = ({
           {myApps.map((app) => (
             <div
               key={app.id}
-              className="bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-xl p-5 hover:shadow-2xs transition-all"
+              className="bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-xl p-5 hover:shadow-2xs "
             >
               <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
                 
@@ -149,7 +149,7 @@ export const MyApplicationsView: React.FC<MyApplicationsViewProps> = ({
                     {app.status === 'accepted' && (
                       <button
                         onClick={() => handleOpenChat(app)}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95 transition-opacity cursor-pointer shadow-2xs mt-1"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95  cursor-pointer shadow-2xs mt-1"
                       >
                         <MessageSquare className="w-3.5 h-3.5" />
                         <span>Chat with brand</span>
