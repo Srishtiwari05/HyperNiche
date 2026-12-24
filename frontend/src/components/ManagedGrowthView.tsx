@@ -466,6 +466,35 @@ export const ManagedGrowthView: React.FC = () => {
         </div>
       </div>
 
+      {/* Commercial agency showcase strip */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+        {[
+          { img: '/images/fashion.jpg', tag: 'Brand Campaigns', title: 'Creative Production & Casting' },
+          { img: '/images/arjun-tech.jpg', tag: 'Performance & Tech', title: 'Creator Launches at Scale' },
+          { img: '/images/ritu-culinary.jpg', tag: 'D2C & Lifestyle', title: 'Content Strategy & Growth' },
+        ].map((item) => (
+          <div
+            key={item.title}
+            className="group relative rounded-2xl overflow-hidden border border-[var(--border-primary)] aspect-[16/9] card-motion bg-[var(--bg-card)]"
+          >
+            <img
+              src={item.img}
+              alt={item.title}
+              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+            <div className="absolute bottom-3 left-3.5 right-3.5">
+              <span className="inline-block px-2 py-0.5 rounded-full bg-white/20 text-white text-[10px] font-bold uppercase tracking-wider mb-1">
+                {item.tag}
+              </span>
+              <div className="text-sm font-black text-white font-['Archivo'] leading-tight">
+                {item.title}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
       {feedback && (
         <div
           role="alert"

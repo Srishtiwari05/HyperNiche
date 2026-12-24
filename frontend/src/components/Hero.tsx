@@ -145,15 +145,40 @@ export const Hero: React.FC<HeroProps> = ({
                 aria-hidden="true"
                 className="hidden sm:block absolute top-0 right-0 bottom-7 left-10 rounded-2xl bg-[var(--bg-card-subtle)] border border-[var(--border-primary)]"
               />
-              <div className="relative rounded-2xl overflow-hidden border border-[var(--border-primary)] bg-[var(--bg-card)] aspect-[4/3] sm:aspect-[5/4] shadow-xs">
+              <div className="relative rounded-2xl overflow-hidden border border-[var(--border-primary)] bg-[var(--bg-card)] aspect-[4/3] sm:aspect-[5/4] shadow-md">
                 <img
                   src="/images/fashion.jpg"
                   alt="Featured Indian creator on Hyperniche"
-                  className="w-full h-full object-cover object-top"
+                  className="w-full h-full object-cover object-top hero-photo-motion"
                 />
               </div>
 
-              <div className="absolute bottom-2 right-2 sm:bottom-8 sm:right-0 rounded-xl border border-[var(--border-primary)] bg-[var(--bg-card)] px-3.5 py-2.5 shadow-sm flex items-center gap-2.5 hero-card-float">
+              {/* Floating commercial thumbnail cards for rich editorial depth */}
+              <div className="hidden sm:flex items-center gap-2.5 absolute -left-4 top-8 rounded-xl border border-[var(--border-primary)] bg-[var(--bg-card)] p-2 shadow-md hero-card-float-alt">
+                <img
+                  src="/images/arjun-tech.jpg"
+                  alt="Tech creator campaign"
+                  className="w-10 h-10 rounded-lg object-cover shrink-0"
+                />
+                <div className="pr-2">
+                  <div className="text-[11px] font-bold text-[var(--text-primary)] leading-tight">Tech & SaaS</div>
+                  <div className="text-[10px] text-[var(--text-muted)]">High-ROI shoots</div>
+                </div>
+              </div>
+
+              <div className="hidden sm:flex items-center gap-2.5 absolute -left-2 bottom-10 rounded-xl border border-[var(--border-primary)] bg-[var(--bg-card)] p-2 shadow-md hero-card-float">
+                <img
+                  src="/images/ritu-culinary.jpg"
+                  alt="Culinary creator campaign"
+                  className="w-10 h-10 rounded-lg object-cover shrink-0"
+                />
+                <div className="pr-2">
+                  <div className="text-[11px] font-bold text-[var(--text-primary)] leading-tight">Food & D2C</div>
+                  <div className="text-[10px] text-[var(--text-muted)]">Brand launches</div>
+                </div>
+              </div>
+
+              <div className="absolute bottom-2 right-2 sm:bottom-8 sm:right-0 rounded-xl border border-[var(--border-primary)] bg-[var(--bg-card)] px-3.5 py-2.5 shadow-md flex items-center gap-2.5 hero-card-float">
                 <TrendingUp className="w-4 h-4 text-[var(--text-primary)] shrink-0" />
                 <div className="text-xs font-bold text-[var(--text-primary)] leading-tight">
                   Grow Your Brand

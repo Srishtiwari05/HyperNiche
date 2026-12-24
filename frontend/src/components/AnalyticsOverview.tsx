@@ -124,7 +124,7 @@ export const AnalyticsOverview: React.FC<AnalyticsOverviewProps> = ({ onOpenCamp
         ].map((kpi) => (
           <div
             key={kpi.label}
-            className="rounded-xl border border-[var(--border-primary)] bg-[var(--bg-card)] p-4 sm:p-5"
+            className="rounded-xl border border-[var(--border-primary)] bg-[var(--bg-card)] p-4 sm:p-5 card-motion"
           >
             <div className="flex items-center justify-between text-xs font-medium text-[var(--text-secondary)]">
               <span>{kpi.label}</span>
@@ -257,12 +257,12 @@ export const AnalyticsOverview: React.FC<AnalyticsOverviewProps> = ({ onOpenCamp
             {campaigns.slice(0, 4).map((camp) => (
               <div
                 key={camp.id}
-                className="relative rounded-lg overflow-hidden border border-[var(--border-primary)] bg-[var(--bg-card-subtle)] aspect-[16/10]"
+                className="group relative rounded-lg overflow-hidden border border-[var(--border-primary)] bg-[var(--bg-card-subtle)] aspect-[16/10] card-motion"
               >
                 <img
                   src={camp.imageUrl || '/images/categories/lifestyle.jpg'}
                   alt={camp.title}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-black/65 px-2.5 py-2 flex items-center justify-between text-[11px] font-semibold text-white">
                   <span className="truncate pr-2">{camp.title}</span>

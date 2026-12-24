@@ -157,18 +157,36 @@
     transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translate3d(0, -6px, 0);
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes float-card-alt {
+  0%, 100% {
+    transform: translate3d(0, -4px, 0);
+  }
+  50% {
+    transform: translate3d(0, 6px, 0);
   }
 }
 
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(18px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes slow-zoom {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
   }
 }
 
@@ -181,7 +199,7 @@
   display: flex;
   width: max-content;
   gap: 0.875rem;
-  animation: marquee-scroll 28s linear infinite;
+  animation: marquee-scroll 18s linear infinite;
   will-change: transform;
 }
 
@@ -190,12 +208,34 @@
 }
 
 .hero-card-float {
-  animation: float-card 6s ease-in-out infinite;
+  animation: float-card 4.2s ease-in-out infinite;
   will-change: transform;
 }
 
-.motion-fade-up {
-  animation: fade-up 0.45s ease both;
+.hero-card-float-alt {
+  animation: float-card-alt 4.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-photo-motion {
+  animation: slow-zoom 12s ease-in-out infinite;
+  will-change: transform;
+}
+
+.motion-fade-up,
+main > section,
+main > div {
+  animation: fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.card-motion {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.card-motion:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 30px rgba(43, 38, 34, 0.12);
+  border-color: var(--accent);
 }
 
 .skeleton-card {

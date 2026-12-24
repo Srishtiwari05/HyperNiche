@@ -175,7 +175,7 @@ export const DiscoverCreatorsView: React.FC<DiscoverCreatorsViewProps> = ({
             return (
               <div
                 key={creator.id}
-                className="rounded-xl border border-[var(--border-primary)] bg-[var(--bg-card)] p-5 flex flex-col justify-between"
+                className="rounded-xl border border-[var(--border-primary)] bg-[var(--bg-card)] p-5 flex flex-col justify-between card-motion"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2 mb-3.5">
