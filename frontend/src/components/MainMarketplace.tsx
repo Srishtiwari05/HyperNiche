@@ -292,7 +292,7 @@ export const MainMarketplace: React.FC<MainMarketplaceProps> = ({
     verifiedOnly;
 
   return (
-    <section id="marketplace-section" className="scroll-mt-28 py-8 min-h-[500px] ">
+    <section id="marketplace-section" className="scroll-mt-28 py-8 min-h-[500px] transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Search & Filter Header Bar */}
@@ -406,7 +406,7 @@ export const MainMarketplace: React.FC<MainMarketplaceProps> = ({
                   <button
                     type="button"
                     onClick={handleToggleBudgetPopover}
-                    className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border  cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
                       appliedBudgetFrom !== null || appliedBudgetTo !== null
                         ? 'bg-[var(--accent)] text-white border-[var(--accent)] shadow-2xs font-bold'
                         : isBudgetPopoverOpen
@@ -415,12 +415,12 @@ export const MainMarketplace: React.FC<MainMarketplaceProps> = ({
                     }`}
                   >
                     <span>{getBudgetButtonLabel()}</span>
-                    <ChevronDown className={`w-3.5 h-3.5  ${isBudgetPopoverOpen ? 'rotate-180' : ''}`} />
+                    <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isBudgetPopoverOpen ? 'rotate-180' : ''}`} />
                   </button>
 
                   {/* Small Popover Menu */}
                   {isBudgetPopoverOpen && (
-                    <div className="absolute left-0 sm:left-auto sm:right-0 mt-2 w-72 p-4 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-primary)] shadow-xl z-50    ">
+                    <div className="absolute left-0 sm:left-auto sm:right-0 mt-2 w-72 p-4 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-primary)] shadow-xl z-50 animate-in fade-in zoom-in-95 duration-150">
                       <div className="flex items-center justify-between pb-2 mb-3 border-b border-[var(--border-primary)]">
                         <span className="text-xs font-bold text-[var(--text-primary)] font-['Archivo']">
                           Filter by Campaign Budget
@@ -428,7 +428,7 @@ export const MainMarketplace: React.FC<MainMarketplaceProps> = ({
                         <button
                           type="button"
                           onClick={() => setIsBudgetPopoverOpen(false)}
-                          className="p-1 rounded-lg hover:bg-[var(--border-primary)]/40 text-[var(--text-secondary)] hover:text-[var(--text-primary)]  cursor-pointer"
+                          className="p-1 rounded-lg hover:bg-[var(--border-primary)]/40 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
                         >
                           <X className="w-3.5 h-3.5" />
                         </button>
@@ -474,14 +474,14 @@ export const MainMarketplace: React.FC<MainMarketplaceProps> = ({
                           <button
                             type="button"
                             onClick={handleClearBudget}
-                            className="px-3 py-1.5 rounded-xl border border-[var(--border-primary)] text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)]  cursor-pointer"
+                            className="px-3 py-1.5 rounded-xl border border-[var(--border-primary)] text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
                           >
                             Clear
                           </button>
                           <button
                             type="button"
                             onClick={handleApplyBudget}
-                            className="px-3.5 py-1.5 rounded-xl bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95  cursor-pointer shadow-2xs"
+                            className="px-3.5 py-1.5 rounded-xl bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95 transition-opacity cursor-pointer shadow-2xs"
                           >
                             Apply
                           </button>
@@ -511,7 +511,7 @@ export const MainMarketplace: React.FC<MainMarketplaceProps> = ({
               <button
                 type="button"
                 onClick={() => setVerifiedOnly(!verifiedOnly)}
-                className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border  cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
                   verifiedOnly
                     ? 'bg-[var(--accent)] text-white border-[var(--accent)] shadow-2xs'
                     : 'bg-[var(--input-bg)] border-[var(--border-primary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--text-primary)]'

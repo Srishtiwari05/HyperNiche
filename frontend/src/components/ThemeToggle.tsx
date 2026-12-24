@@ -11,7 +11,7 @@ export const ThemeToggle: React.FC = () => {
       type="button"
       aria-label="Toggle Bright / Dark mode"
       title={theme === 'light' ? 'Switch to dark mode' : 'Switch to bright mode'}
-      className="flex items-center justify-center gap-1.5 p-2 2xl:px-3 2xl:py-1.5 text-xs font-semibold rounded-xl border border-[var(--border-primary)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:border-[var(--accent)]  shadow-2xs cursor-pointer shrink-0"
+      className="flex items-center justify-center gap-1.5 p-2 2xl:px-3 2xl:py-1.5 text-xs font-semibold rounded-xl border border-[var(--border-primary)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:border-[var(--accent)] transition-colors shadow-2xs cursor-pointer shrink-0"
     >
       {theme === 'light' ? (
         <>

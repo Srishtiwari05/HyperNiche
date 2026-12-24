@@ -119,8 +119,8 @@ export const RoleSwitchModal: React.FC<RoleSwitchModalProps> = ({
   const isToCreator = targetRole === 'creator';
 
   return (
-    <div className="fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-[var(--modal-overlay)]    ">
-      <div className="bg-[var(--bg-card)] border border-[var(--border-primary)] text-[var(--text-primary)] rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl ">
+    <div className="fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-[var(--modal-overlay)] backdrop-blur-xs animate-in fade-in duration-200">
+      <div className="bg-[var(--bg-card)] border border-[var(--border-primary)] text-[var(--text-primary)] rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl transition-colors">
         
         {/* Header */}
         <div className="flex items-center justify-between pb-4 border-b border-[var(--border-primary)]">
@@ -139,7 +139,7 @@ export const RoleSwitchModal: React.FC<RoleSwitchModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg hover:bg-[var(--border-primary)]/40 text-[var(--text-secondary)] hover:text-[var(--text-primary)] "
+            className="p-1.5 rounded-lg hover:bg-[var(--border-primary)]/40 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />
@@ -182,7 +182,7 @@ export const RoleSwitchModal: React.FC<RoleSwitchModalProps> = ({
                       key={f}
                       type="button"
                       onClick={() => setFollowers(f)}
-                      className={`py-2 px-3 text-xs font-bold rounded-xl border text-center  ${
+                      className={`py-2 px-3 text-xs font-bold rounded-xl border text-center transition-colors ${
                         followers === f
                           ? 'border-[var(--btn-primary-bg)] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]'
                           : 'border-[var(--border-primary)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:border-[var(--accent)]'
@@ -268,14 +268,14 @@ export const RoleSwitchModal: React.FC<RoleSwitchModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2.5 rounded-xl border border-[var(--border-primary)] text-xs font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] "
+              className="px-4 py-2.5 rounded-xl border border-[var(--border-primary)] text-xs font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-5 py-2.5 rounded-xl bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95  shadow-xs flex items-center gap-1.5 disabled:opacity-50"
+              className="px-5 py-2.5 rounded-xl bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95 transition-all shadow-xs flex items-center gap-1.5 disabled:opacity-50"
             >
               <span>{isSubmitting ? 'Saving...' : isToCreator ? 'Activate creator profile' : 'Activate business profile'}</span>
               <ArrowRight className="w-4 h-4" />

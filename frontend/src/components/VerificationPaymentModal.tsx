@@ -177,14 +177,14 @@ export const VerificationPaymentModal: React.FC<VerificationPaymentModalProps> =
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--modal-overlay)]    ">
-      <div className="bg-[var(--bg-card)] border border-[var(--border-primary)] text-[var(--text-primary)] rounded-2xl max-w-md w-full p-6 shadow-2xl  relative">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--modal-overlay)] backdrop-blur-xs animate-in fade-in duration-200">
+      <div className="bg-[var(--bg-card)] border border-[var(--border-primary)] text-[var(--text-primary)] rounded-2xl max-w-md w-full p-6 shadow-2xl transition-colors relative">
         
         {/* Close Button */}
         {!isSuccess && (
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 p-1.5 rounded-lg hover:bg-[var(--border-primary)]/40 text-[var(--text-secondary)] hover:text-[var(--text-primary)]  cursor-pointer"
+            className="absolute top-4 right-4 p-1.5 rounded-lg hover:bg-[var(--border-primary)]/40 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
             aria-label="Close"
           >
             <X className="w-5 h-5" />
@@ -193,7 +193,7 @@ export const VerificationPaymentModal: React.FC<VerificationPaymentModalProps> =
 
         {/* Success View */}
         {isSuccess ? (
-          <div className="text-center py-6   ">
+          <div className="text-center py-6 animate-in zoom-in-95 duration-200">
             <div className="w-16 h-16 rounded-full bg-[var(--badge-green-bg)] text-[var(--badge-green-text)] flex items-center justify-center mx-auto mb-4 border border-[var(--border-primary)]">
               <CheckCircle2 className="w-10 h-10" />
             </div>
@@ -218,7 +218,7 @@ export const VerificationPaymentModal: React.FC<VerificationPaymentModalProps> =
 
             <button
               onClick={onClose}
-              className="mt-6 w-full py-2.5 rounded-xl bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95  shadow-xs cursor-pointer"
+              className="mt-6 w-full py-2.5 rounded-xl bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95 transition-opacity shadow-xs cursor-pointer"
             >
               Continue to Hyperniche
             </button>
@@ -314,7 +314,7 @@ export const VerificationPaymentModal: React.FC<VerificationPaymentModalProps> =
             <button
               onClick={handleStartPayment}
               disabled={isLoading}
-              className="w-full py-3 px-4 rounded-xl bg-[#F06A4D] dark:bg-[#B3121E] text-white text-xs font-bold hover:opacity-95  shadow-xs flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+              className="w-full py-3 px-4 rounded-xl bg-[#F06A4D] dark:bg-[#B3121E] text-white text-xs font-bold hover:opacity-95 transition-all shadow-xs flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
             >
               {isLoading ? (
                 <div className="flex items-center gap-2">

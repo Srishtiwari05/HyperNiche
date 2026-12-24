@@ -96,7 +96,7 @@ function InstagramAnalyticsContent() {
   const hasAudience = Object.keys(audience).length > 0;
 
   return (
-    <div className="space-y-6 ">
+    <div className="space-y-6 motion-fade-up">
       <section className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div className="flex items-center gap-3">
           {data.profile_picture_url && <img src={data.profile_picture_url} alt="Instagram profile" className="h-12 w-12 rounded-full object-cover" />}

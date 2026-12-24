@@ -347,7 +347,7 @@ export const MessagesInbox: React.FC = () => {
   };
 
   return (
-    <div className="w-full h-full flex-1 min-h-0 flex flex-col overflow-hidden ">
+    <div className="w-full h-full flex-1 min-h-0 flex flex-col overflow-hidden transition-colors">
       
       {/* Container Frame (Fixed 100dvh minus nav height) */}
       <div className="w-full h-full flex-1 min-h-0 flex flex-col md:flex-row bg-[var(--bg-card)] border-t border-[var(--border-primary)] overflow-hidden relative">
@@ -356,7 +356,7 @@ export const MessagesInbox: React.FC = () => {
         {/* LEFT PANEL: CONVERSATION LIST (Desktop: 340px, Mobile: toggle) */}
         {/* ======================================================== */}
         <div
-          className={`w-full md:w-[340px] lg:w-[360px] border-r border-[var(--border-primary)] flex flex-col bg-[var(--bg-card)] shrink-0 h-full min-h-0 overflow-hidden  ${
+          className={`w-full md:w-[340px] lg:w-[360px] border-r border-[var(--border-primary)] flex flex-col bg-[var(--bg-card)] shrink-0 h-full min-h-0 overflow-hidden transition-all ${
             isMobileChatOpen ? 'hidden md:flex' : 'flex'
           }`}
         >
@@ -415,7 +415,7 @@ export const MessagesInbox: React.FC = () => {
                     key={conv.id}
                     onClick={() => handleSelectConversation(conv)}
                     type="button"
-                    className={`w-full p-3.5 text-left flex items-start gap-3  cursor-pointer relative ${
+                    className={`w-full p-3.5 text-left flex items-start gap-3 transition-colors cursor-pointer relative ${
                       isSelected
                         ? 'bg-[var(--bg-card-subtle)] border-l-3 border-l-[var(--accent)]'
                         : 'hover:bg-[var(--border-primary)]/20'
@@ -478,7 +478,7 @@ export const MessagesInbox: React.FC = () => {
         {/* RIGHT PANEL: CHAT AREA (Desktop: flex-1, Mobile: full screen) */}
         {/* ======================================================== */}
         <div
-          className={`flex-1 min-w-0 h-full min-h-0 flex flex-col bg-[var(--bg-primary)]  relative overflow-hidden ${
+          className={`flex-1 min-w-0 h-full min-h-0 flex flex-col bg-[var(--bg-primary)] transition-all relative overflow-hidden ${
             !isMobileChatOpen ? 'hidden md:flex' : 'flex'
           }`}
         >
@@ -490,7 +490,7 @@ export const MessagesInbox: React.FC = () => {
                   {/* Mobile Back button */}
                   <button
                     onClick={() => setIsMobileChatOpen(false)}
-                    className="md:hidden p-1.5 rounded-lg hover:bg-[var(--border-primary)]/40 text-[var(--text-primary)]  cursor-pointer"
+                    className="md:hidden p-1.5 rounded-lg hover:bg-[var(--border-primary)]/40 text-[var(--text-primary)] transition-colors cursor-pointer"
                     aria-label="Back to conversations list"
                   >
                     <ArrowLeft className="w-5 h-5" />
@@ -526,7 +526,7 @@ export const MessagesInbox: React.FC = () => {
                 <div className="flex items-center gap-2 shrink-0">
                   <button
                     onClick={() => setIsDealModalOpen(true)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--border-primary)] bg-[var(--bg-card)] text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)]  shadow-2xs cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--border-primary)] bg-[var(--bg-card)] text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors shadow-2xs cursor-pointer"
                   >
                     <FileText className="w-3.5 h-3.5" />
                     <span>View deal</span>
@@ -535,7 +535,7 @@ export const MessagesInbox: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => handleOpenReportModal()}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-red-300/40 text-red-600 dark:text-red-400 hover:bg-red-500/10 text-xs font-medium  shadow-2xs cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-red-300/40 text-red-600 dark:text-red-400 hover:bg-red-500/10 text-xs font-medium transition-colors shadow-2xs cursor-pointer"
                     title="Report message or safety violation"
                   >
                     <Flag className="w-3.5 h-3.5" />
@@ -603,7 +603,7 @@ export const MessagesInbox: React.FC = () => {
                       return (
                         <div
                           key={msg.id}
-                          className={`flex flex-col ${isOwn ? 'items-end' : 'items-start'}   `}
+                          className={`flex flex-col ${isOwn ? 'items-end' : 'items-start'} animate-in fade-in duration-150`}
                         >
                           {/* Sender meta */}
                           <span className="text-[10px] font-semibold text-[var(--text-muted)] mb-1 px-1">
@@ -630,7 +630,7 @@ export const MessagesInbox: React.FC = () => {
                               <button
                                 type="button"
                                 onClick={() => handleOpenReportModal(msg)}
-                                className="text-[9px] text-[var(--text-muted)] hover:text-red-500  ml-1 cursor-pointer flex items-center gap-0.5"
+                                className="text-[9px] text-[var(--text-muted)] hover:text-red-500 transition-colors ml-1 cursor-pointer flex items-center gap-0.5"
                                 title="Report this message"
                               >
                                 <Flag className="w-2.5 h-2.5" />
@@ -652,7 +652,7 @@ export const MessagesInbox: React.FC = () => {
               <div className="p-3 sm:p-4 border-t border-[var(--border-primary)] bg-[var(--bg-card)] shrink-0 z-20">
                 {/* Warning notification banner if restricted contact info is typed */}
                 {inputWarning && (
-                  <div className="mb-2.5 p-2 rounded-xl bg-[var(--badge-pink-bg)] text-[var(--badge-pink-text)] text-xs font-semibold flex items-center gap-2 border border-[var(--border-primary)]   ">
+                  <div className="mb-2.5 p-2 rounded-xl bg-[var(--badge-pink-bg)] text-[var(--badge-pink-text)] text-xs font-semibold flex items-center gap-2 border border-[var(--border-primary)] animate-in fade-in duration-150">
                     <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
                     <span>{inputWarning}</span>
                   </div>
@@ -675,7 +675,7 @@ export const MessagesInbox: React.FC = () => {
                     <button
                       type="submit"
                       disabled={isSending || !inputText.trim() || Boolean(inputWarning)}
-                      className="p-2.5 sm:px-4 sm:py-2.5 rounded-xl bg-[var(--accent)] text-white hover:opacity-95 disabled:opacity-40  flex items-center gap-1.5 text-xs font-bold shrink-0 cursor-pointer disabled:cursor-not-allowed shadow-2xs"
+                      className="p-2.5 sm:px-4 sm:py-2.5 rounded-xl bg-[var(--accent)] text-white hover:opacity-95 disabled:opacity-40 transition-opacity flex items-center gap-1.5 text-xs font-bold shrink-0 cursor-pointer disabled:cursor-not-allowed shadow-2xs"
                       aria-label="Send message"
                     >
                       <Send className="w-4 h-4" />
@@ -714,7 +714,7 @@ export const MessagesInbox: React.FC = () => {
 
       {/* Report Message Modal */}
       {isReportModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--modal-overlay)]    ">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--modal-overlay)] backdrop-blur-xs animate-in fade-in duration-150">
           <div className="bg-[var(--bg-card)] border border-[var(--border-primary)] text-[var(--text-primary)] rounded-xl max-w-md w-full p-6 shadow-xl">
             <div className="flex items-start gap-3 mb-4">
               <div className="p-2 rounded-xl bg-red-500/10 text-red-600 dark:text-red-400 shrink-0">
@@ -748,7 +748,7 @@ export const MessagesInbox: React.FC = () => {
               ].map((reason) => (
                 <label
                   key={reason}
-                  className="flex items-center gap-2.5 p-2 rounded-lg border border-[var(--border-primary)] bg-[var(--bg-card)] hover:bg-[var(--input-bg)] cursor-pointer text-xs font-medium text-[var(--text-primary)] "
+                  className="flex items-center gap-2.5 p-2 rounded-lg border border-[var(--border-primary)] bg-[var(--bg-card)] hover:bg-[var(--input-bg)] cursor-pointer text-xs font-medium text-[var(--text-primary)] transition-colors"
                 >
                   <input
                     type="radio"
@@ -768,7 +768,7 @@ export const MessagesInbox: React.FC = () => {
                 type="button"
                 onClick={() => setIsReportModalOpen(false)}
                 disabled={isSubmittingReport}
-                className="px-4 py-2 rounded-xl border border-[var(--border-primary)] text-xs font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)]  cursor-pointer"
+                className="px-4 py-2 rounded-xl border border-[var(--border-primary)] text-xs font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
               >
                 Cancel
               </button>
@@ -776,7 +776,7 @@ export const MessagesInbox: React.FC = () => {
                 type="button"
                 onClick={handleConfirmReport}
                 disabled={isSubmittingReport}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-red-600 text-white text-xs font-bold hover:bg-red-700  cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-red-600 text-white text-xs font-bold hover:bg-red-700 transition-colors cursor-pointer disabled:opacity-50"
               >
                 <Flag className="w-3.5 h-3.5" />
                 <span>{isSubmittingReport ? 'Submitting...' : 'Submit report'}</span>
@@ -788,7 +788,7 @@ export const MessagesInbox: React.FC = () => {
 
       {/* Report Toast Notification */}
       {reportToast && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded-xl bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] shadow-xl border border-[var(--border-primary)]    text-xs font-medium">
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded-xl bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] shadow-xl border border-[var(--border-primary)] animate-in slide-in-from-bottom-3 duration-200 text-xs font-medium">
           <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
           <span>{reportToast}</span>
         </div>

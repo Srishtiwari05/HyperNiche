@@ -136,7 +136,7 @@ function MessagesPageContent() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 ">
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 motion-fade-up">
       <div className="mb-6 flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-white tracking-tight">Direct Deal Inbox</h1>
@@ -160,7 +160,7 @@ function MessagesPageContent() {
                 <button
                   key={c.id}
                   onClick={() => setSelectedConversation(c)}
-                  className={`w-full text-left p-3 rounded-xl  cursor-pointer ${
+                  className={`w-full text-left p-3 rounded-xl transition-all cursor-pointer ${
                     selectedConversation?.id === c.id
                       ? "bg-indigo-600 text-white"
                       : "hover:bg-zinc-800 text-zinc-300"

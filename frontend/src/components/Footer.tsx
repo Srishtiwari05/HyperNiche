@@ -6,14 +6,14 @@ export const Footer: React.FC = () => {
   const { setSelectedCategory } = useMarketplace();
 
   return (
-    <footer className="bg-[var(--bg-card)] border-t border-[var(--border-primary)] pt-12 pb-8 text-[var(--text-primary)]">
+    <footer className="bg-[var(--bg-card)] border-t border-[var(--border-primary)] pt-12 pb-8 text-[var(--text-primary)] transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-[var(--border-primary)]">
           
           {/* Col 1: Brand & Ethos */}
           <div className="md:col-span-2">
-            <span className="text-xl font-black tracking-tight text-[var(--text-primary)] font-['Archivo']">
+            <span className="text-2xl font-black tracking-tight text-[var(--text-primary)] font-['Archivo']">
               Hyperniche<span className="text-[var(--accent)]">.</span>
             </span>
             <p className="mt-3 text-xs text-[var(--text-secondary)] max-w-sm leading-relaxed">
@@ -39,7 +39,7 @@ export const Footer: React.FC = () => {
                     setSelectedCategory(c.name);
                     window.scrollTo({ top: 400, behavior: 'smooth' });
                   }}
-                  className="text-left hover:text-[var(--accent)]  truncate cursor-pointer"
+                  className="text-left hover:text-[var(--accent)] transition-colors truncate cursor-pointer"
                 >
                   {c.name}
                 </button>
@@ -67,9 +67,9 @@ export const Footer: React.FC = () => {
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-[var(--text-muted)] gap-3">
           <p>© 2026 Hyperniche Technologies India. All rights reserved.</p>
           <div className="flex items-center space-x-4">
-            <span className="hover:text-[var(--text-primary)]  cursor-pointer">Terms of service</span>
-            <span className="hover:text-[var(--text-primary)]  cursor-pointer">Privacy policy</span>
-            <span className="hover:text-[var(--text-primary)]  cursor-pointer">Creator agreement</span>
+            <span className="hover:text-[var(--text-primary)] transition-colors cursor-pointer">Terms of service</span>
+            <span className="hover:text-[var(--text-primary)] transition-colors cursor-pointer">Privacy policy</span>
+            <span className="hover:text-[var(--text-primary)] transition-colors cursor-pointer">Creator agreement</span>
           </div>
         </div>
 

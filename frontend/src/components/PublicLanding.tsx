@@ -277,19 +277,19 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
   };
 
   return (
-    <div className="relative min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] selection:bg-[var(--accent)]/20 selection:text-[var(--accent)]  duration-200">
+    <div className="relative min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] selection:bg-[var(--accent)]/20 selection:text-[var(--accent)] transition-colors duration-200">
       
       {/* Ambient background glows */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
-        <div className=" absolute -left-36 top-24 h-[32rem] w-[32rem] rounded-full bg-[#c9e7cd]/30 blur-[130px] dark:bg-[#c9e7cd]/10" />
-        <div className=" absolute -right-24 top-[32rem] h-[34rem] w-[34rem] rounded-full bg-[var(--accent)]/15 blur-[150px] dark:bg-[#b3121e]/20" />
-        <div className=" absolute left-[45%] top-[14rem] h-[26rem] w-[26rem] rounded-full bg-[#d9d3ff]/25 blur-[140px] dark:bg-[#d9d3ff]/10" />
+        <div className="aurora-blob-mint absolute -left-36 top-24 h-[32rem] w-[32rem] rounded-full bg-[#c9e7cd]/30 blur-[130px] dark:bg-[#c9e7cd]/10" />
+        <div className="aurora-blob-blush absolute -right-24 top-[32rem] h-[34rem] w-[34rem] rounded-full bg-[var(--accent)]/15 blur-[150px] dark:bg-[#b3121e]/20" />
+        <div className="aurora-blob-lavender absolute left-[45%] top-[14rem] h-[26rem] w-[26rem] rounded-full bg-[#d9d3ff]/25 blur-[140px] dark:bg-[#d9d3ff]/10" />
       </div>
 
       {/* ─────────────────────────────────────────────────────────────
           1. HEADER NAVIGATION
       ───────────────────────────────────────────────────────────── */}
-      <header className="sticky top-0 z-50  bg-[var(--bg-primary)]/85 border-b border-[var(--border-primary)] ">
+      <header className="sticky top-0 z-50 backdrop-blur-md bg-[var(--bg-primary)]/85 border-b border-[var(--border-primary)] transition-colors">
         <div className="mx-auto flex h-[64px] sm:h-[72px] max-w-7xl items-center justify-between px-3.5 sm:px-6 lg:px-8">
           
           {/* Brand Logo */}
@@ -299,7 +299,7 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
               className="text-left group cursor-pointer"
             >
               <div className="text-xl sm:text-2xl font-black tracking-tight font-['Archivo'] leading-none">
-                Hyperniche<span className="text-[var(--accent)]  inline-block group-hover:scale-125">.</span>
+                Hyperniche<span className="text-[var(--accent)] transition-transform inline-block group-hover:scale-125">.</span>
               </div>
               <div className="hidden sm:block text-[10px] font-semibold text-[var(--text-secondary)] tracking-wider uppercase mt-1">
                 Direct creator commerce hub
@@ -311,31 +311,31 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
           <nav className="hidden lg:flex items-center gap-7 text-xs font-bold text-[var(--text-secondary)]">
             <button 
               onClick={() => scrollTo('how-it-works')} 
-              className="hover:text-[var(--text-primary)]  cursor-pointer"
+              className="hover:text-[var(--text-primary)] transition-colors cursor-pointer"
             >
               The workflow
             </button>
             <button 
               onClick={() => scrollTo('for-audience')} 
-              className="hover:text-[var(--text-primary)]  cursor-pointer"
+              className="hover:text-[var(--text-primary)] transition-colors cursor-pointer"
             >
               Ecosystem benefits
             </button>
             <button 
               onClick={() => scrollTo('campaign-previews')} 
-              className="hover:text-[var(--text-primary)]  cursor-pointer"
+              className="hover:text-[var(--text-primary)] transition-colors cursor-pointer"
             >
               Brief catalog
             </button>
             <button 
               onClick={() => scrollTo('trust-promises')} 
-              className="hover:text-[var(--text-primary)]  cursor-pointer"
+              className="hover:text-[var(--text-primary)] transition-colors cursor-pointer"
             >
               Operating standards
             </button>
             <button 
               onClick={() => scrollTo('faq-section')} 
-              className="hover:text-[var(--text-primary)]  cursor-pointer"
+              className="hover:text-[var(--text-primary)] transition-colors cursor-pointer"
             >
               Common queries
             </button>
@@ -357,7 +357,7 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
             {/* Log In */}
             <button
               onClick={onLogin}
-              className="px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs font-bold text-[var(--text-primary)] hover:bg-[var(--bg-card)] border border-transparent hover:border-[var(--border-primary)]  cursor-pointer whitespace-nowrap"
+              className="px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs font-bold text-[var(--text-primary)] hover:bg-[var(--bg-card)] border border-transparent hover:border-[var(--border-primary)] transition-all cursor-pointer whitespace-nowrap"
             >
               Sign in
             </button>
@@ -365,7 +365,7 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
             {/* Get Started CTA */}
             <button
               onClick={() => onCreateAccount()}
-              className="inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-5 py-1.5 sm:py-2.5 rounded-xl bg-[var(--accent)] text-white text-xs font-black shadow-xs hover:opacity-95 hover:-translate-y-0.5  cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-5 py-1.5 sm:py-2.5 rounded-xl bg-[var(--accent)] text-white text-xs font-black shadow-xs hover:opacity-95 hover:-translate-y-0.5 transition-all cursor-pointer whitespace-nowrap"
             >
               <span>Get started</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -385,7 +385,7 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-[var(--border-primary)] bg-[var(--bg-card)] px-4 py-4 space-y-2.5 animate- shadow-lg">
+          <div className="lg:hidden border-t border-[var(--border-primary)] bg-[var(--bg-card)] px-4 py-4 space-y-2.5 animate-fade-in shadow-lg">
             <button 
               onClick={() => scrollTo('how-it-works')} 
               className="block w-full text-left py-2 text-sm font-bold text-[var(--text-primary)]"
@@ -443,7 +443,7 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
           {/* Top Micro-badge */}
           <div className="flex justify-center mb-5 sm:mb-6">
             <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold bg-[var(--bg-card)] border border-[var(--border-primary)] text-[var(--text-secondary)] shadow-2xs text-center max-w-full">
-              <span className="w-2 h-2 rounded-full bg-[var(--accent)]  shrink-0" />
+              <span className="w-2 h-2 rounded-full bg-[var(--accent)] animate-pulse shrink-0" />
               <span className="truncate">Where focused creator communities power modern Indian commerce.</span>
             </div>
           </div>
@@ -467,15 +467,15 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
             <div className="mt-7 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 max-w-md sm:max-w-none mx-auto">
               <button
                 onClick={() => onCreateAccount('creator')}
-                className="w-full sm:w-auto justify-center group px-7 py-3.5 rounded-xl bg-[var(--accent)] text-white text-xs sm:text-sm font-black shadow-md hover:opacity-95 hover:-translate-y-0.5  inline-flex items-center gap-2 cursor-pointer"
+                className="w-full sm:w-auto justify-center group px-7 py-3.5 rounded-xl bg-[var(--accent)] text-white text-xs sm:text-sm font-black shadow-md hover:opacity-95 hover:-translate-y-0.5 transition-all inline-flex items-center gap-2 cursor-pointer"
               >
                 <span>Discover brand deals</span>
-                <ArrowRight className="w-4 h-4  group-hover:translate-x-1" />
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </button>
 
               <button
                 onClick={() => onCreateAccount('business')}
-                className="w-full sm:w-auto justify-center px-7 py-3.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-primary)] text-[var(--text-primary)] text-xs sm:text-sm font-bold hover:border-[var(--text-primary)] hover:-translate-y-0.5  shadow-2xs inline-flex items-center gap-2 cursor-pointer"
+                className="w-full sm:w-auto justify-center px-7 py-3.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-primary)] text-[var(--text-primary)] text-xs sm:text-sm font-bold hover:border-[var(--text-primary)] hover:-translate-y-0.5 transition-all shadow-2xs inline-flex items-center gap-2 cursor-pointer"
               >
                 <span>Launch campaign brief</span>
                 <ArrowUpRight className="w-4 h-4 text-[var(--text-secondary)]" />
@@ -497,7 +497,7 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 items-center relative z-10">
               
               {/* Left Polaroid: Ritu (Culinary creator) */}
-              <div className=" group relative rounded-2xl sm:rounded-3xl border border-[var(--border-primary)] bg-[var(--bg-card)] p-4 sm:p-5 shadow-sm hover:shadow-md  md:-rotate-2">
+              <div className="hero-card-float group relative rounded-2xl sm:rounded-3xl border border-[var(--border-primary)] bg-[var(--bg-card)] p-4 sm:p-5 shadow-sm hover:shadow-md transition-all md:-rotate-2">
                 {/* Washi tape sticker */}
                 <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-16 sm:w-20 h-5 sm:h-6 bg-[#FFE3D3] dark:bg-[#4a2820] opacity-80 -rotate-3 rounded-xs border-x border-dashed border-[#F06A4D]/30" />
                 
@@ -507,18 +507,18 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
                     src="/images/ritu-culinary.jpg"
                     alt="Ritu - Food & Regional Recipes"
                     loading="eager"
-                    className="absolute inset-0 w-full h-full object-cover object-center"
+                    className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
 
-                  {/* Solid contrast overlay */}
-                  <div className="absolute inset-0 bg-black/45 pointer-events-none" />
+                  {/* Editorial Vignette / Contrast Gradient */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/35 pointer-events-none" />
 
                   {/* Top: Avatar & Niche tag */}
                   <div className="relative z-10 flex items-center justify-between w-full">
-                    <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white/95 dark:bg-stone-900/90  shadow-md ring-2 ring-white/60 dark:ring-white/20 flex items-center justify-center font-black text-xs sm:text-sm text-[#E67E22]">
+                    <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white/95 dark:bg-stone-900/90 backdrop-blur-md shadow-md ring-2 ring-white/60 dark:ring-white/20 flex items-center justify-center font-black text-xs sm:text-sm text-[#E67E22]">
                       RS
                     </div>
-                    <span className="px-2.5 py-1 rounded-full bg-black/50 text-white text-[10px] font-bold  border border-white/20 shadow-xs flex items-center gap-1.5">
+                    <span className="px-2.5 py-1 rounded-full bg-black/50 text-white text-[10px] font-bold backdrop-blur-md border border-white/20 shadow-xs flex items-center gap-1.5">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#E67E22]" />
                       Food & Recipes
                     </span>
@@ -526,7 +526,7 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
 
                   {/* Bottom: Follower count & Badge */}
                   <div className="relative z-10">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/60 text-white text-[10px] sm:text-[11px] font-bold  border border-white/20 shadow-md">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/60 text-white text-[10px] sm:text-[11px] font-bold backdrop-blur-md border border-white/20 shadow-md">
                       Culinary Stories • 62K
                     </span>
                   </div>
@@ -583,7 +583,7 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
               </div>
 
               {/* Right Polaroid: Arjun (Consumer Tech) */}
-              <div className=" group relative rounded-2xl sm:rounded-3xl border border-[var(--border-primary)] bg-[var(--bg-card)] p-4 sm:p-5 shadow-sm hover:shadow-md  md:rotate-2">
+              <div className="hero-card-float group relative rounded-2xl sm:rounded-3xl border border-[var(--border-primary)] bg-[var(--bg-card)] p-4 sm:p-5 shadow-sm hover:shadow-md transition-all md:rotate-2">
                 {/* Washi tape sticker */}
                 <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-16 sm:w-20 h-5 sm:h-6 bg-[#C9E7CD] dark:bg-[#1f4726] opacity-80 rotate-2 rounded-xs border-x border-dashed border-[#27AE60]/30" />
                 
@@ -593,18 +593,18 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
                     src="/images/arjun-tech.jpg"
                     alt="Arjun - Consumer Tech & Audio"
                     loading="eager"
-                    className="absolute inset-0 w-full h-full object-cover object-center"
+                    className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
 
-                  {/* Solid contrast overlay */}
-                  <div className="absolute inset-0 bg-black/45 pointer-events-none" />
+                  {/* Editorial Vignette / Contrast Gradient */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/35 pointer-events-none" />
 
                   {/* Top: Avatar & Niche tag */}
                   <div className="relative z-10 flex items-center justify-between w-full">
-                    <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white/95 dark:bg-stone-900/90  shadow-md ring-2 ring-white/60 dark:ring-white/20 flex items-center justify-center font-black text-xs sm:text-sm text-[#27AE60]">
+                    <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white/95 dark:bg-stone-900/90 backdrop-blur-md shadow-md ring-2 ring-white/60 dark:ring-white/20 flex items-center justify-center font-black text-xs sm:text-sm text-[#27AE60]">
                       AN
                     </div>
-                    <span className="px-2.5 py-1 rounded-full bg-black/50 text-white text-[10px] font-bold  border border-white/20 shadow-xs flex items-center gap-1.5">
+                    <span className="px-2.5 py-1 rounded-full bg-black/50 text-white text-[10px] font-bold backdrop-blur-md border border-white/20 shadow-xs flex items-center gap-1.5">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#27AE60]" />
                       Tech & Audio
                     </span>
@@ -612,7 +612,7 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
 
                   {/* Bottom: Follower count & Badge */}
                   <div className="relative z-10">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/60 text-white text-[10px] sm:text-[11px] font-bold  border border-white/20 shadow-md">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/60 text-white text-[10px] sm:text-[11px] font-bold backdrop-blur-md border border-white/20 shadow-md">
                       Tech & Audio • 115K
                     </span>
                   </div>
@@ -654,7 +654,7 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
             {[...CREATOR_SHOWCASE, ...CREATOR_SHOWCASE].map((creator, i) => (
               <div
                 key={`${creator.name}-${i}`}
-                className="w-72 sm:w-80 shrink-0 rounded-2xl border border-[var(--border-primary)] bg-[var(--bg-card)] p-4 shadow-2xs hover:-translate-y-1 hover:shadow-md  duration-200"
+                className="w-72 sm:w-80 shrink-0 rounded-2xl border border-[var(--border-primary)] bg-[var(--bg-card)] p-4 shadow-2xs hover:-translate-y-1 hover:shadow-md transition-all duration-200"
               >
                 <div className="flex items-center gap-3">
                   <div className={`w-12 h-12 rounded-xl ${creator.tone} ${creator.border} border flex items-center justify-center font-black text-sm shrink-0`}>
@@ -714,7 +714,7 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
                 <button
                   key={s.step}
                   onClick={() => setActiveStep(s.step)}
-                  className={`shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border  cursor-pointer ${
+                  className={`shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
                     activeStep === s.step
                       ? 'bg-[var(--accent)] text-white border-[var(--accent)] shadow-xs'
                       : 'bg-[var(--bg-card)] border-[var(--border-primary)] text-[var(--text-secondary)]'
@@ -736,13 +736,13 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
                   <button
                     key={s.step}
                     onClick={() => setActiveStep(s.step)}
-                    className={`w-full text-left p-5 rounded-2xl border  duration-200 cursor-pointer flex items-start gap-4 ${
+                    className={`w-full text-left p-5 rounded-2xl border transition-all duration-200 cursor-pointer flex items-start gap-4 ${
                       isActive 
                         ? 'bg-[var(--bg-card)] border-[var(--accent)] shadow-sm' 
                         : 'bg-[var(--bg-card)]/40 border-[var(--border-primary)] hover:border-[var(--text-secondary)]'
                     }`}
                   >
-                    <div className={`w-8 h-8 rounded-full flex items-center justify-center font-black text-xs shrink-0  ${
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center font-black text-xs shrink-0 transition-colors ${
                       isActive 
                         ? 'bg-[var(--accent)] text-white' 
                         : 'bg-[var(--bg-primary)] border border-[var(--border-primary)] text-[var(--text-secondary)]'
@@ -776,7 +776,7 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
 
               {/* Dynamic Step Previews */}
               {activeStep === 1 && (
-                <div className="animate- space-y-4">
+                <div className="animate-fade-in space-y-4">
                   <div className="text-xs font-semibold text-[var(--text-secondary)]">
                     Simulated View: Stated campaign terms visible to creator network
                   </div>
@@ -801,7 +801,7 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
               )}
 
               {activeStep === 2 && (
-                <div className="animate- space-y-4">
+                <div className="animate-fade-in space-y-4">
                   <div className="text-xs font-semibold text-[var(--text-secondary)]">
                     Simulated View: Verification indicators displayed across parties
                   </div>
@@ -830,7 +830,7 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
               )}
 
               {activeStep === 3 && (
-                <div className="animate- space-y-4">
+                <div className="animate-fade-in space-y-4">
                   <div className="text-xs font-semibold text-[var(--text-secondary)]">
                     Simulated View: Creator creative angle proposal
                   </div>
@@ -857,7 +857,7 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
               )}
 
               {activeStep === 4 && (
-                <div className="animate- space-y-4">
+                <div className="animate-fade-in space-y-4">
                   <div className="text-xs font-semibold text-[var(--text-secondary)]">
                     Simulated View: Brand approval & milestone confirmation
                   </div>
@@ -879,7 +879,7 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
               )}
 
               {activeStep === 5 && (
-                <div className="animate- space-y-4">
+                <div className="animate-fade-in space-y-4">
                   <div className="text-xs font-semibold text-[var(--text-secondary)]">
                     Simulated View: Integrated direct collaboration workspace
                   </div>
@@ -944,7 +944,7 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
             <div className="inline-flex p-1.5 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-primary)] shadow-2xs">
               <button
                 onClick={() => setAudienceTab('creators')}
-                className={`flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-bold  cursor-pointer ${
+                className={`flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   audienceTab === 'creators'
                     ? 'bg-[var(--accent)] text-white shadow-xs'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -956,7 +956,7 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
 
               <button
                 onClick={() => setAudienceTab('brands')}
-                className={`flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-bold  cursor-pointer ${
+                className={`flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   audienceTab === 'brands'
                     ? 'bg-[var(--accent)] text-white shadow-xs'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -970,7 +970,7 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
 
           {/* Creators View */}
           {audienceTab === 'creators' && (
-            <div className="animate-">
+            <div className="animate-fade-in">
               <div className="text-center max-w-2xl mx-auto mb-12">
                 <h2 className="text-3xl sm:text-4xl font-black text-[var(--text-primary)] font-['Archivo']">
                   Monetize your craft with transparency and respect.
@@ -1022,7 +1022,7 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
               <div className="mt-8 text-center">
                 <button
                   onClick={() => onCreateAccount('creator')}
-                  className="px-6 py-3 rounded-xl bg-[var(--accent)] text-white text-xs font-black shadow-xs hover:opacity-95  inline-flex items-center gap-2 cursor-pointer"
+                  className="px-6 py-3 rounded-xl bg-[var(--accent)] text-white text-xs font-black shadow-xs hover:opacity-95 transition-all inline-flex items-center gap-2 cursor-pointer"
                 >
                   <span>Build creator profile (Complimentary)</span>
                   <ArrowRight className="w-4 h-4" />
@@ -1033,7 +1033,7 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
 
           {/* Brands View */}
           {audienceTab === 'brands' && (
-            <div className="animate-">
+            <div className="animate-fade-in">
               <div className="text-center max-w-2xl mx-auto mb-12">
                 <h2 className="text-3xl sm:text-4xl font-black text-[var(--text-primary)] font-['Archivo']">
                   Engage niche audiences with proven credibility.
@@ -1084,7 +1084,7 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
               <div className="mt-8 text-center">
                 <button
                   onClick={() => onCreateAccount('business')}
-                  className="px-6 py-3 rounded-xl bg-[var(--accent)] text-white text-xs font-black shadow-xs hover:opacity-95  inline-flex items-center gap-2 cursor-pointer"
+                  className="px-6 py-3 rounded-xl bg-[var(--accent)] text-white text-xs font-black shadow-xs hover:opacity-95 transition-all inline-flex items-center gap-2 cursor-pointer"
                 >
                   <span>Post your brand opportunity</span>
                   <ArrowRight className="w-4 h-4" />
@@ -1151,7 +1151,7 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
                 <button
                   key={cat}
                   onClick={() => setCampaignCategory(cat)}
-                  className={`shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold  cursor-pointer ${
+                  className={`shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                     campaignCategory === cat
                       ? 'bg-[var(--accent)] text-white shadow-2xs'
                       : 'bg-[var(--bg-card)] border border-[var(--border-primary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -1168,7 +1168,7 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
             {filteredCampaigns.map((camp) => (
               <div
                 key={camp.id}
-                className="rounded-2xl sm:rounded-3xl border border-[var(--border-primary)] bg-[var(--bg-card)] p-4 sm:p-6 shadow-2xs hover:-translate-y-1 hover:shadow-md  duration-200"
+                className="rounded-2xl sm:rounded-3xl border border-[var(--border-primary)] bg-[var(--bg-card)] p-4 sm:p-6 shadow-2xs hover:-translate-y-1 hover:shadow-md transition-all duration-200"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
@@ -1225,7 +1225,7 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
           <div className="mt-8 text-center">
             <button
               onClick={() => onCreateAccount()}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[var(--bg-card)] border border-[var(--border-primary)] text-xs font-bold text-[var(--text-primary)] hover:border-[var(--text-primary)]  cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[var(--bg-card)] border border-[var(--border-primary)] text-xs font-bold text-[var(--text-primary)] hover:border-[var(--text-primary)] transition-all cursor-pointer"
             >
               <span>Explore all category verticals</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -1358,19 +1358,19 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
             {FAQ_ITEMS.map((item, idx) => {
               const isOpen = openFaqIndex === idx;
               return (
-                <div key={idx} className="">
+                <div key={idx} className="transition-colors">
                   <button
                     onClick={() => toggleFaq(idx)}
-                    className="w-full py-5 px-6 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-[var(--bg-primary)]/50 "
+                    className="w-full py-5 px-6 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-[var(--bg-primary)]/50 transition-colors"
                   >
                     <span className="text-sm sm:text-base font-bold text-[var(--text-primary)] font-['Archivo']">
                       {item.question}
                     </span>
-                    <ChevronDown className={`w-4 h-4 text-[var(--text-secondary)] shrink-0  duration-200 ${isOpen ? 'rotate-180' : ''}`} />
+                    <ChevronDown className={`w-4 h-4 text-[var(--text-secondary)] shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
                   </button>
 
                   {isOpen && (
-                    <div className="px-6 pb-5 pt-1 text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed animate-">
+                    <div className="px-6 pb-5 pt-1 text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed animate-fade-in">
                       {item.answer}
                     </div>
                   )}
@@ -1403,7 +1403,7 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
             <div className="mt-5 flex flex-wrap justify-center gap-3">
               <a
                 href="mailto:support@hyperniche.in"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-primary)] text-xs font-bold text-[var(--text-primary)] hover:border-[var(--text-primary)] "
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-primary)] text-xs font-bold text-[var(--text-primary)] hover:border-[var(--text-primary)] transition-all"
               >
                 <Mail className="w-3.5 h-3.5 text-[var(--accent)]" />
                 <span>support@hyperniche.in</span>
@@ -1423,7 +1423,7 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
             <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
               <button
                 onClick={() => onCreateAccount('creator')}
-                className="px-8 py-3.5 rounded-xl bg-[var(--accent)] text-white text-xs sm:text-sm font-black shadow-md hover:opacity-95 hover:-translate-y-0.5  inline-flex items-center gap-2 cursor-pointer"
+                className="px-8 py-3.5 rounded-xl bg-[var(--accent)] text-white text-xs sm:text-sm font-black shadow-md hover:opacity-95 hover:-translate-y-0.5 transition-all inline-flex items-center gap-2 cursor-pointer"
               >
                 <span>Launch creator profile</span>
                 <ArrowRight className="w-4 h-4" />
@@ -1431,7 +1431,7 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
 
               <button
                 onClick={() => onCreateAccount('business')}
-                className="px-8 py-3.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-primary)] text-[var(--text-primary)] text-xs sm:text-sm font-bold hover:border-[var(--text-primary)] hover:-translate-y-0.5  shadow-2xs inline-flex items-center gap-2 cursor-pointer"
+                className="px-8 py-3.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-primary)] text-[var(--text-primary)] text-xs sm:text-sm font-bold hover:border-[var(--text-primary)] hover:-translate-y-0.5 transition-all shadow-2xs inline-flex items-center gap-2 cursor-pointer"
               >
                 <span>Post brand opportunity</span>
                 <ArrowUpRight className="w-4 h-4" />

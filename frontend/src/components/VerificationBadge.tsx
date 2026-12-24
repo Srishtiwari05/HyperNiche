@@ -47,7 +47,7 @@ export const VerificationBadge: React.FC<VerificationBadgeProps> = ({
         onMouseEnter={() => setShowTooltip(true)}
         onMouseLeave={() => setShowTooltip(false)}
         aria-label={isVerified ? 'Verified account' : 'Not verified account'}
-        className={`inline-flex items-center rounded-full font-bold cursor-pointer   select-none ${sizeClasses} ${
+        className={`inline-flex items-center rounded-full font-bold cursor-pointer transition-all duration-150 select-none ${sizeClasses} ${
           isVerified
             ? 'bg-[#F06A4D] dark:bg-[#B3121E] text-white shadow-2xs hover:opacity-95'
             : 'bg-[var(--bg-card-subtle)] text-[var(--text-muted)] border border-[var(--border-primary)] hover:text-[var(--text-secondary)]'
@@ -70,7 +70,7 @@ export const VerificationBadge: React.FC<VerificationBadgeProps> = ({
       {showTooltip && (
         <div 
           onClick={(e) => e.stopPropagation()}
-          className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-50 w-64 p-2.5 text-xs font-normal text-[var(--text-primary)] bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-xl shadow-xl     pointer-events-none"
+          className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-50 w-64 p-2.5 text-xs font-normal text-[var(--text-primary)] bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-xl shadow-xl animate-in fade-in zoom-in-95 duration-150 pointer-events-none"
         >
           <div className="flex items-start gap-1.5">
             <span className="text-[var(--accent)] font-bold">ℹ</span>

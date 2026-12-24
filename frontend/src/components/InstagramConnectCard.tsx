@@ -109,7 +109,7 @@ export function InstagramConnectCard({ creatorId }: { creatorId: string }) {
   }
 
   return (
-    <section className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 sm:p-6 space-y-5 " aria-labelledby="instagram-heading">
+    <section className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 sm:p-6 space-y-5 motion-fade-up" aria-labelledby="instagram-heading">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div className="flex items-center gap-3">
           {account?.profile_picture_url ? (
@@ -176,7 +176,7 @@ export function InstagramConnectCard({ creatorId }: { creatorId: string }) {
       )}
       {error && <p role="alert" className="rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-300">{error}</p>}
       {message && <p role="status" className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs text-emerald-300">{message}</p>}
-      {!account && !error && <div className="h-12 rounded-lg bg-zinc-800 " aria-label="Loading Instagram status" />}
+      {!account && !error && <div className="h-12 rounded-lg bg-zinc-800 animate-pulse" aria-label="Loading Instagram status" />}
     </section>
   );
 }

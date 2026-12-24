@@ -172,7 +172,7 @@ function CreatorProfileContent() {
   const instagramUsername = creator.instagramUsername || creator.instagramHandle?.replace(/^@/, "");
   const metrics = creator.insights || {};
 
-  return <main className="mx-auto max-w-4xl px-4 py-10 ">
+  return <main className="mx-auto max-w-4xl px-4 py-10 motion-fade-up">
     <Link href="/creators" className="text-sm text-indigo-400 hover:text-indigo-300">← Creator discovery</Link>
     {preview && <p className={`mt-4 rounded-xl border p-3 text-sm ${creator.discoverable ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-200" : "border-amber-500/30 bg-amber-500/10 text-amber-200"}`}>
       {creator.discoverable ? "Preview: your profile is visible in creator discovery." : "Private preview: brands cannot find this profile until you enable discovery in Profile settings."}

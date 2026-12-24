@@ -17,7 +17,7 @@ export const CreatorCard: React.FC<CreatorCardProps> = ({ creator, onSendBrief, 
   const avatarBg = pastelBgList[colorIndex];
 
   return (
-    <div className="bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-xl p-5  hover:shadow-xs hover:border-[var(--accent)]/30   flex flex-col justify-between group">
+    <div className="bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-xl p-5 hover:-translate-y-0.5 hover:shadow-xs hover:border-[var(--accent)]/30 transition-all duration-200 flex flex-col justify-between group">
       <div>
         {/* Top Header: Avatar + Name + Verification + Niche */}
         <div className="flex items-start justify-between gap-3 mb-3.5">
@@ -26,7 +26,7 @@ export const CreatorCard: React.FC<CreatorCardProps> = ({ creator, onSendBrief, 
               type="button"
               onClick={() => onViewProfile && onViewProfile(creator)}
               style={{ backgroundColor: avatarBg }}
-              className="w-11 h-11 rounded-xl flex items-center justify-center font-bold text-base text-[#2B2622] border border-[var(--border-primary)] shrink-0 font-['Archivo'] hover:opacity-90 cursor-pointer  overflow-hidden"
+              className="w-11 h-11 rounded-xl flex items-center justify-center font-bold text-base text-[#2B2622] border border-[var(--border-primary)] shrink-0 font-['Archivo'] hover:opacity-90 cursor-pointer transition-opacity overflow-hidden"
               title="View profile"
             >
               {creator.avatarUrl ? (
@@ -40,7 +40,7 @@ export const CreatorCard: React.FC<CreatorCardProps> = ({ creator, onSendBrief, 
                 <button
                   type="button"
                   onClick={() => onViewProfile && onViewProfile(creator)}
-                  className="font-bold text-sm text-[var(--text-primary)] tracking-tight font-['Archivo'] hover:text-[var(--accent)] text-left cursor-pointer "
+                  className="font-bold text-sm text-[var(--text-primary)] tracking-tight font-['Archivo'] hover:text-[var(--accent)] text-left cursor-pointer transition-colors"
                 >
                   {creator.name}
                 </button>
@@ -118,7 +118,7 @@ export const CreatorCard: React.FC<CreatorCardProps> = ({ creator, onSendBrief, 
       <div className="pt-2">
         <button
           onClick={() => onSendBrief(creator)}
-          className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] text-xs font-bold hover:bg-[var(--accent)] hover:text-white  shadow-2xs cursor-pointer"
+          className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] text-xs font-bold hover:bg-[var(--accent)] hover:text-white transition-all shadow-2xs cursor-pointer"
         >
           <Send className="w-3.5 h-3.5" />
           <span>Send collab invitation</span>

@@ -7,7 +7,7 @@ import {
   CheckCircle2,
   Handshake,
   Megaphone,
-  ShieldCheck,
+  Sparkles,
   TrendingUp,
 } from 'lucide-react';
 
@@ -17,6 +17,15 @@ interface HeroProps {
   onSeeOpenDeals?: () => void;
   onBrowseCategories?: () => void;
 }
+
+const creatorShowcase = [
+  { name: 'Ritu Sharma', value: '62K • Regional Recipes', tone: 'bg-[#FFDEB5]' },
+  { name: 'Tanya Mehra', value: '78K • Streetwear & Thrift', tone: 'bg-[#D9D3FF]' },
+  { name: 'Arjun Nair', value: '115K • Tech & Acoustics', tone: 'bg-[#C9E7CD]' },
+  { name: 'Aakash Rao', value: '69K • Calisthenics', tone: 'bg-[#FFDBE6]' },
+  { name: 'Neha Varma', value: '44K • Clean Beauty', tone: 'bg-[#FFF0B8]' },
+  { name: 'Sneha Kapoor', value: '102K • Eco Travel', tone: 'bg-[#C6EBEE]' },
+];
 
 export const Hero: React.FC<HeroProps> = ({
   onPostCampaign,
@@ -29,201 +38,201 @@ export const Hero: React.FC<HeroProps> = ({
   const role = userProfile?.role || 'creator';
   const isBusiness = role === 'business';
 
-  const featuredCreator = creators[0];
-  const featuredCampaign = campaigns[0];
-
   return (
-    <section className="border-b border-[var(--border-primary)] bg-[var(--bg-primary)] py-10 sm:py-14 lg:py-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left column: editorial SaaS headline + actions */}
-          <div className="lg:col-span-7">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--border-primary)] bg-[var(--bg-card)] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--text-secondary)]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
-              <span>{isBusiness ? 'Hire proven creators' : 'Find paid brand deals'}</span>
+    <section className="relative overflow-hidden border-b border-[var(--border-primary)] bg-[var(--bg-primary)] pb-10 pt-6 transition-colors sm:pt-8 lg:pb-14">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div className="hero-orb hero-orb--mint absolute -left-20 -top-24 h-[28rem] w-[28rem] rounded-full bg-[#CDE9D9] opacity-30 blur-[100px]" />
+        <div className="hero-orb hero-orb--blush absolute -bottom-24 right-0 h-[26rem] w-[26rem] rounded-full bg-[#FFDCCF] opacity-30 blur-[110px]" />
+        <div className="hero-orb hero-orb--lavender absolute left-1/2 top-14 h-[22rem] w-[22rem] -translate-x-1/2 rounded-full bg-[#E7DEFF] opacity-20 blur-[90px]" />
+      </div>
+
+      <div className="relative mx-auto max-w-[1440px] px-5 sm:px-7 lg:px-10 xl:px-12">
+        <div className="hero-marquee mb-8 overflow-hidden rounded-[22px] border border-[var(--border-primary)] bg-[var(--bg-card)]/70 p-2 shadow-[0_10px_30px_rgba(43,38,34,0.05)] backdrop-blur-sm">
+          <div className="hero-marquee-track flex min-w-max items-center gap-3">
+            {[...creatorShowcase, ...creatorShowcase].map((creator, index) => (
+              <div
+                key={`${creator.name}-${index}`}
+                className="hero-card-float flex min-w-[220px] items-center gap-3 rounded-2xl border border-[var(--border-primary)] bg-[var(--bg-card)] px-3 py-2.5"
+              >
+                <div className={`flex h-12 w-12 items-center justify-center rounded-xl ${creator.tone} text-sm font-black text-[var(--text-primary)]`}>
+                  {creator.name[0]}
+                </div>
+                <div className="min-w-0">
+                  <div className="text-sm font-bold text-[var(--text-primary)]">{creator.name}</div>
+                  <div className="text-[11px] text-[var(--text-secondary)]">{creator.value}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-14 xl:gap-16">
+          <div className="motion-fade-up lg:col-span-7 xl:pr-6">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--border-primary)] bg-[var(--bg-card)]/80 px-3 py-1.5 text-[10px] font-semibold tracking-[0.12em] text-[var(--text-secondary)] uppercase shadow-[0_8px_18px_rgba(43,38,34,0.04)]">
+              <span className="h-2 w-2 rounded-full bg-[var(--accent)]" />
+              <span>{isBusiness ? 'Hire proven creators' : 'Find paid deals that match your niche'}</span>
             </div>
 
-            <h1 className="max-w-2xl text-4xl sm:text-5xl lg:text-[56px] leading-[1.08] tracking-tight text-[var(--text-primary)] font-black font-['Archivo']">
+            <h1 className="max-w-[920px] text-3xl sm:text-5xl lg:text-[62px] leading-[1.08] tracking-tight text-[var(--text-primary)] font-black font-['Archivo'] break-words">
               {isBusiness ? (
                 <>
                   Get your product in front of the{' '}
-                  <span className="text-[var(--accent)]">right audience.</span>
+                  <span className="inline-block rounded-[20px] bg-[var(--bg-card)] px-2.5 py-1 text-[var(--text-primary)] shadow-[0_10px_24px_rgba(43,38,34,0.06)] border border-[var(--border-primary)]">
+                    right audience
+                  </span>
+                  .
                 </>
               ) : (
                 <>
                   Turn your audience into{' '}
-                  <span className="text-[var(--accent)]">consistent income.</span>
+                  <span className="inline-block rounded-[20px] bg-[var(--bg-card)] px-2.5 py-1 text-[var(--text-primary)] shadow-[0_10px_24px_rgba(43,38,34,0.06)] border border-[var(--border-primary)]">
+                    income.
+                  </span>
                 </>
               )}
             </h1>
 
-            <p className="mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-[var(--text-secondary)]">
+            <p className="mt-4 sm:mt-5 max-w-[640px] text-xs sm:text-base leading-relaxed text-[var(--text-secondary)]">
               {isBusiness
-                ? 'Discover specialized creators, review authentic pitches, and manage collaborations — all in one place.'
-                : 'Browse open brand campaigns, pitch your creative angle, and manage deals directly with no middlemen.'}
+                ? 'Discover specialized creators, review incoming pitches, and manage collaborations in one place.'
+                : 'Browse verified brand campaigns, pitch your creative angle, and earn transparent milestone payouts.'}
             </p>
 
-            <div className="mt-7 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <div className="mt-6 sm:mt-7 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
               {isBusiness ? (
                 <>
                   <button
                     onClick={onPostCampaign}
-                    className="w-full sm:w-auto justify-center inline-flex items-center gap-2 rounded-lg bg-[var(--btn-primary-bg)] px-6 py-3 text-sm font-semibold text-[var(--btn-primary-text)] cursor-pointer"
+                    className="w-full sm:w-auto justify-center group inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-6 py-3 text-xs font-black uppercase tracking-[0.08em] text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(240,106,77,0.35)] cursor-pointer"
                   >
-                    <span>Post a Campaign</span>
-                    <ArrowRight className="h-4 w-4" />
+                    <span>Post a campaign</span>
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </button>
                   <button
                     onClick={onBrowseCreators}
-                    className="w-full sm:w-auto justify-center inline-flex items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-6 py-3 text-sm font-semibold text-[var(--text-primary)] cursor-pointer"
+                    className="w-full sm:w-auto justify-center rounded-xl border border-[var(--border-primary)] bg-[var(--bg-card)] px-6 py-3 text-xs font-black uppercase tracking-[0.08em] text-[var(--text-primary)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--text-primary)] cursor-pointer"
                   >
-                    Browse Creators
+                    Browse creators
                   </button>
                 </>
               ) : (
                 <>
                   <button
                     onClick={onSeeOpenDeals}
-                    className="w-full sm:w-auto justify-center inline-flex items-center gap-2 rounded-lg bg-[var(--btn-primary-bg)] px-6 py-3 text-sm font-semibold text-[var(--btn-primary-text)] cursor-pointer"
+                    className="w-full sm:w-auto justify-center group inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-6 py-3 text-xs font-black uppercase tracking-[0.08em] text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(240,106,77,0.35)] cursor-pointer"
                   >
-                    <span>See Open Deals</span>
-                    <ArrowRight className="h-4 w-4" />
+                    <span>See open deals</span>
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </button>
                   <button
                     onClick={onBrowseCategories}
-                    className="w-full sm:w-auto justify-center inline-flex items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-6 py-3 text-sm font-semibold text-[var(--text-primary)] cursor-pointer"
+                    className="w-full sm:w-auto justify-center rounded-xl border border-[var(--border-primary)] bg-[var(--bg-card)] px-6 py-3 text-xs font-black uppercase tracking-[0.08em] text-[var(--text-primary)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--text-primary)] cursor-pointer"
                   >
-                    Browse Categories
+                    Browse categories
                   </button>
                 </>
               )}
             </div>
 
-            {/* Clean KPI row using live platform counts */}
-            <div className="mt-9 flex flex-wrap items-center gap-6 sm:gap-8 border-t border-[var(--border-primary)] pt-6">
-              <div className="flex items-center gap-2.5">
-                <Megaphone className="h-4 w-4 text-[var(--text-muted)]" />
-                <div>
-                  <div className="text-lg font-bold text-[var(--text-primary)] leading-none">
-                    {campaigns.length > 0 ? `${campaigns.length}+` : 'Open'}
+            <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-[var(--border-primary)] pt-5">
+              {campaigns.length > 0 && (
+                <div className="rounded-2xl border border-[var(--border-primary)] bg-[var(--bg-card)]/80 px-4 py-3 shadow-[0_10px_18px_rgba(43,38,34,0.03)]">
+                  <div className="text-xl font-black text-[var(--text-primary)] font-['Archivo']">{campaigns.length}</div>
+                  <div className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--text-secondary)]">
+                    {campaigns.length === 1 ? 'Live campaign' : 'Live campaigns'}
                   </div>
-                  <div className="text-xs text-[var(--text-muted)] mt-0.5">Active Campaigns</div>
                 </div>
-              </div>
-
-              <div className="flex items-center gap-2.5">
-                <TrendingUp className="h-4 w-4 text-[var(--text-muted)]" />
-                <div>
-                  <div className="text-lg font-bold text-[var(--text-primary)] leading-none">
-                    {creators.length > 0 ? `${creators.length}+` : 'Curated'}
+              )}
+              {creators.length > 0 && (
+                <div className="rounded-2xl border border-[var(--border-primary)] bg-[var(--bg-card)]/80 px-4 py-3 shadow-[0_10px_18px_rgba(43,38,34,0.03)]">
+                  <div className="text-xl font-black text-[var(--text-primary)] font-['Archivo']">{creators.length}</div>
+                  <div className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--text-secondary)]">
+                    {creators.length === 1 ? 'Creator' : 'Creators'}
                   </div>
-                  <div className="text-xs text-[var(--text-muted)] mt-0.5">Creators</div>
                 </div>
-              </div>
-
-              <div className="flex items-center gap-2.5">
-                <ShieldCheck className="h-4 w-4 text-[var(--text-muted)]" />
-                <div>
-                  <div className="text-lg font-bold text-[var(--text-primary)] leading-none">Direct</div>
-                  <div className="text-xs text-[var(--text-muted)] mt-0.5">INR Deals & Chat</div>
-                </div>
+              )}
+              <div className="flex flex-wrap items-center gap-2">
+                {['Free during pilot', 'Direct deals', 'INR payouts'].map((label) => (
+                  <span
+                    key={label}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-primary)] bg-[var(--bg-card)]/80 px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--text-primary)]"
+                  >
+                    <CheckCircle2 className="h-3.5 w-3.5 text-[var(--accent)]" />
+                    {label}
+                  </span>
+                ))}
               </div>
             </div>
           </div>
 
-          {/* Right column: flat solid summary card powered by real data */}
-          <div className="lg:col-span-5">
-            <div className="rounded-xl border border-[var(--border-primary)] bg-[var(--bg-card)] p-6 shadow-xs">
-              <div className="flex items-center justify-between pb-4 border-b border-[var(--border-primary)]">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--text-muted)]">
-                  {isBusiness ? 'Featured creator' : 'Featured campaign'}
-                </span>
-                <span className="inline-flex items-center gap-1 rounded-md bg-[var(--badge-green-bg)] px-2 py-0.5 text-[11px] font-semibold text-[var(--badge-green-text)]">
-                  <BadgeCheck className="h-3.5 w-3.5" />
-                  Active
-                </span>
-              </div>
-
-              {isBusiness ? (
-                <div className="mt-5 space-y-4">
-                  <div className="flex items-center gap-3.5">
-                    <div className="h-12 w-12 rounded-lg border border-[var(--border-primary)] bg-[var(--bg-card-subtle)] flex items-center justify-center overflow-hidden shrink-0">
-                      {featuredCreator?.avatarUrl ? (
-                        <img
-                          src={featuredCreator.avatarUrl}
-                          alt={featuredCreator.name}
-                          className="h-full w-full object-cover"
-                        />
-                      ) : (
-                        <span className="text-sm font-bold text-[var(--text-primary)]">
-                          {(featuredCreator?.name || 'C').charAt(0).toUpperCase()}
-                        </span>
-                      )}
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="text-sm font-bold text-[var(--text-primary)] truncate">
-                        {featuredCreator?.name || 'Creator Network'}
-                      </div>
-                      <div className="text-xs text-[var(--text-secondary)] truncate">
-                        {featuredCreator?.niche || 'Multi-niche'}
-                        {featuredCreator?.city ? ` • ${featuredCreator.city}` : ''}
-                      </div>
-                    </div>
+          <div className="motion-fade-up lg:col-span-5 xl:pl-4" style={{ animationDelay: '120ms' }}>
+            <div className="relative mx-auto max-w-[520px]">
+              <div className="hero-surface absolute -inset-4 rounded-[32px] bg-[var(--accent)]/10 blur-2xl" />
+              <div className="hero-surface relative rounded-[30px] border border-[var(--border-primary)] bg-[linear-gradient(180deg,rgba(255,255,255,0.16),rgba(255,255,255,0.02))] p-5 shadow-[0_18px_40px_rgba(43,38,34,0.08)]">
+                <div className="mb-5 flex items-center justify-between">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-primary)] bg-[var(--bg-card)] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--text-secondary)]">
+                    <Sparkles className="h-3.5 w-3.5 text-[var(--accent)]" />
+                    Featured match
                   </div>
-
-                  <div className="grid grid-cols-2 gap-3">
-                    <div className="rounded-lg border border-[var(--border-primary)] bg-[var(--bg-primary)] p-3">
-                      <div className="text-[11px] text-[var(--text-muted)]">Audience</div>
-                      <div className="text-sm font-bold text-[var(--text-primary)] mt-0.5">
-                        {featuredCreator?.followers || 'Verified'}
-                      </div>
-                    </div>
-                    <div className="rounded-lg border border-[var(--border-primary)] bg-[var(--bg-primary)] p-3">
-                      <div className="text-[11px] text-[var(--text-muted)]">Live deals</div>
-                      <div className="text-sm font-bold text-[var(--text-primary)] mt-0.5">
-                        {campaigns.length} open
-                      </div>
-                    </div>
+                  <div className="flex items-center gap-1 rounded-full bg-[var(--badge-yellow-bg)] px-2 py-1 text-[10px] font-bold text-[var(--badge-yellow-text)]">
+                    <BadgeCheck className="h-3 w-3" />
+                    Verified
                   </div>
                 </div>
-              ) : (
-                <div className="mt-5 space-y-4">
-                  <div>
-                    <div className="text-sm font-bold text-[var(--text-primary)]">
-                      {featuredCampaign?.title || 'Brand Collaborations'}
+
+                <div className="rounded-[24px] border border-[var(--border-primary)] bg-[var(--bg-card)] p-4">
+                  <div className="flex items-center justify-between gap-3 rounded-2xl bg-[var(--bg-card-subtle)] p-3">
+                    <div className="flex items-center gap-3">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,#FFDDBB,#F7C7A3)] text-base font-black text-[var(--text-primary)]">
+                        R
+                      </div>
+                      <div>
+                        <div className="text-base font-black text-[var(--text-primary)]">Ritu Sharma</div>
+                        <div className="text-[11px] text-[var(--text-secondary)]">Regional recipes & food</div>
+                      </div>
                     </div>
-                    <div className="text-xs text-[var(--text-secondary)] mt-1 line-clamp-2">
-                      {featuredCampaign?.description || 'Direct briefs from growing consumer brands across India.'}
+                    <div className="rounded-full bg-[var(--bg-card)] px-2 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--accent)]">
+                      High fit
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-3">
-                    <div className="rounded-lg border border-[var(--border-primary)] bg-[var(--bg-primary)] p-3">
-                      <div className="text-[11px] text-[var(--text-muted)]">Budget</div>
-                      <div className="text-sm font-bold text-[var(--text-primary)] mt-0.5">
-                        {featuredCampaign?.budget
-                          ? `₹${Number(featuredCampaign.budget).toLocaleString('en-IN')}`
-                          : 'Transparent INR'}
+                  <div className="mt-4 grid grid-cols-2 gap-3">
+                    <div className="rounded-2xl border border-[var(--border-primary)] bg-[var(--bg-card-subtle)] p-3">
+                      <div className="flex items-center gap-2 text-[var(--text-secondary)]">
+                        <TrendingUp className="h-4 w-4 text-[var(--accent)]" />
+                        <span className="text-[10px] font-bold uppercase tracking-[0.08em]">Reach</span>
+                      </div>
+                      <div className="mt-2 text-lg font-black text-[var(--text-primary)]">1.4M</div>
+                    </div>
+                    <div className="rounded-2xl border border-[var(--border-primary)] bg-[var(--bg-card-subtle)] p-3">
+                      <div className="flex items-center gap-2 text-[var(--text-secondary)]">
+                        <Megaphone className="h-4 w-4 text-[var(--accent)]" />
+                        <span className="text-[10px] font-bold uppercase tracking-[0.08em]">Deals</span>
+                      </div>
+                      <div className="mt-2 text-lg font-black text-[var(--text-primary)]">18</div>
+                    </div>
+                  </div>
+
+                  <div className="mt-4 space-y-3">
+                    <div className="flex items-center gap-3 rounded-2xl border border-[var(--border-primary)] bg-[var(--bg-card-subtle)] p-3">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FFE3D3] text-[var(--text-primary)]">
+                        <Handshake className="h-4 w-4" />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <div className="text-sm font-bold text-[var(--text-primary)]">Direct collaboration</div>
+                        <div className="text-[11px] text-[var(--text-secondary)]">No agency layer, clear scope</div>
                       </div>
                     </div>
-                    <div className="rounded-lg border border-[var(--border-primary)] bg-[var(--bg-primary)] p-3">
-                      <div className="text-[11px] text-[var(--text-muted)]">Category</div>
-                      <div className="text-sm font-bold text-[var(--text-primary)] mt-0.5 truncate">
-                        {featuredCampaign?.category || 'All niches'}
+                    <div className="flex items-center gap-3 rounded-2xl border border-[var(--border-primary)] bg-[var(--bg-card-subtle)] p-3">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#D9F2E6] text-[var(--text-primary)]">
+                        <ArrowRight className="h-4 w-4" />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <div className="text-sm font-bold text-[var(--text-primary)]">Fast onboarding</div>
+                        <div className="text-[11px] text-[var(--text-secondary)]">Get matched in under 48 hours</div>
                       </div>
                     </div>
                   </div>
-                </div>
-              )}
-
-              <div className="mt-5 space-y-2.5 border-t border-[var(--border-primary)] pt-4">
-                <div className="flex items-center gap-2.5 text-xs text-[var(--text-secondary)]">
-                  <Handshake className="h-4 w-4 text-[var(--accent)] shrink-0" />
-                  <span>Direct collaboration with zero agency cut</span>
-                </div>
-                <div className="flex items-center gap-2.5 text-xs text-[var(--text-secondary)]">
-                  <CheckCircle2 className="h-4 w-4 text-[var(--accent)] shrink-0" />
-                  <span>Free during pilot • Managed Growth optional</span>
                 </div>
               </div>
             </div>

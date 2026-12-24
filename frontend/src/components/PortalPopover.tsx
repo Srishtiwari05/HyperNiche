@@ -86,7 +86,7 @@ export const PortalPopover: React.FC<PortalPopoverProps> = ({
         maxWidth: `${maxWidth}px`,
         zIndex: 9999,
       }}
-      className="p-4 rounded-xl border border-[var(--border-primary)] bg-[var(--bg-card)] shadow-xl     "
+      className="p-4 rounded-xl border border-[var(--border-primary)] bg-[var(--bg-card)] shadow-xl animate-in fade-in zoom-in-95 duration-150 transition-colors"
     >
       {children}
     </div>,

@@ -18,7 +18,7 @@ export function CampaignCard({ campaign, onApply }: CampaignCardProps) {
   }).format(campaign.budgetInr || campaign.budget || 0);
 
   return (
-    <Card className="flex flex-col justify-between hover:border-zinc-700 ">
+    <Card className="flex flex-col justify-between hover:border-zinc-700 transition-all">
       <div>
         <CardHeader className="flex flex-row items-start justify-between gap-4 pb-2">
           <div>

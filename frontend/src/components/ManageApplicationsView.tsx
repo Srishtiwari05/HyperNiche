@@ -68,7 +68,7 @@ export const ManageApplicationsView: React.FC<ManageApplicationsViewProps> = ({
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8    ">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-in fade-in duration-200 transition-colors">
       
       {/* Title & Filter bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-[var(--border-primary)]">
@@ -87,7 +87,7 @@ export const ManageApplicationsView: React.FC<ManageApplicationsViewProps> = ({
             <button
               key={s}
               onClick={() => setFilterStatus(s)}
-              className={`px-3 py-1.5 rounded-xl font-semibold capitalize text-xs  ${
+              className={`px-3 py-1.5 rounded-xl font-semibold capitalize text-xs transition-colors ${
                 filterStatus === s
                   ? 'bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)]'
                   : 'bg-[var(--bg-card)] border border-[var(--border-primary)] text-[var(--text-secondary)] hover:border-[var(--text-primary)]'
@@ -115,7 +115,7 @@ export const ManageApplicationsView: React.FC<ManageApplicationsViewProps> = ({
             return (
               <div
                 key={app.id}
-                className="bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-xl p-5 hover:shadow-2xs "
+                className="bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-xl p-5 hover:shadow-2xs transition-all"
               >
                 <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
                   
@@ -197,7 +197,7 @@ export const ManageApplicationsView: React.FC<ManageApplicationsViewProps> = ({
                           <button
                             onClick={() => handleApprove(app)}
                             title="Approve proposal"
-                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold  bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] hover:bg-[var(--accent)] hover:text-white cursor-pointer"
+                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold transition-colors bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] hover:bg-[var(--accent)] hover:text-white cursor-pointer"
                           >
                             <Check className="w-3.5 h-3.5" />
                             <span>Approve</span>
@@ -205,7 +205,7 @@ export const ManageApplicationsView: React.FC<ManageApplicationsViewProps> = ({
                           <button
                             onClick={() => handleReject(app.id)}
                             title="Decline proposal"
-                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-[var(--border-primary)] text-xs font-semibold  hover:bg-[var(--badge-pink-bg)] cursor-pointer"
+                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-[var(--border-primary)] text-xs font-semibold transition-colors hover:bg-[var(--badge-pink-bg)] cursor-pointer"
                           >
                             <X className="w-3.5 h-3.5" />
                             <span>Reject</span>
@@ -216,7 +216,7 @@ export const ManageApplicationsView: React.FC<ManageApplicationsViewProps> = ({
                       {app.status === 'accepted' && (
                         <button
                           onClick={() => handleOpenChat(app)}
-                          className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95  cursor-pointer shadow-2xs"
+                          className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl bg-[var(--accent)] text-white text-xs font-bold hover:opacity-95 transition-opacity cursor-pointer shadow-2xs"
                         >
                           <MessageSquare className="w-3.5 h-3.5" />
                           <span>Chat with creator</span>
