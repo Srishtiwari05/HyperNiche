@@ -7,14 +7,15 @@ import { ThemeToggle } from './ThemeToggle';
 import { useTheme } from '../context/ThemeContext';
 import { uploadMedia } from '../lib/storage';
 import { LocationPicker } from './LocationPicker';
+import { ShowcaseRotator } from './ShowcaseRotator';
 
 const MOODBOARD_PINS = [
-  { img: '/images/fashion.jpg', label: 'Fashion & Apparel', aspect: 'aspect-[3/4]' },
-  { img: '/images/ritu-culinary.jpg', label: 'Food & D2C', aspect: 'aspect-square' },
-  { img: '/images/categories/travel.jpg', label: 'Travel Stories', aspect: 'aspect-[4/3]' },
-  { img: '/images/arjun-tech.jpg', label: 'Tech & Gear', aspect: 'aspect-[3/4]' },
-  { img: '/images/categories/beauty.jpg', label: 'Beauty & Care', aspect: 'aspect-[4/3]' },
-  { img: '/images/categories/fitness.jpg', label: 'Fitness & Wellness', aspect: 'aspect-square' },
+  { img: '/images/showcase/studio-shoot.jpg', label: 'Studio Production', aspect: 'aspect-[3/4]' },
+  { img: '/images/showcase/stay-loud.jpg', label: 'Bold Campaigns', aspect: 'aspect-[4/3]' },
+  { img: '/images/showcase/crosswalk-fashion.jpg', label: 'Fashion & D2C', aspect: 'aspect-square' },
+  { img: '/images/showcase/mobile-stream.jpg', label: 'Short-Form Video', aspect: 'aspect-[4/3]' },
+  { img: '/images/showcase/desk-floating.jpg', label: 'Creator Ops', aspect: 'aspect-[4/3]' },
+  { img: '/images/showcase/camera-lens.jpg', label: 'Behind the Lens', aspect: 'aspect-[3/4]' },
 ];
 
 const BUSINESS_SELL_OPTIONS = [
@@ -353,114 +354,126 @@ export const SignupFlow: React.FC<SignupFlowProps> = ({ initialMode = 'signup', 
         </div>
 
         {step === 1 && (
-          <div className="motion-fade-up w-full">
-            <div className="text-center mb-8 sm:mb-10">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--border-primary)] bg-[var(--bg-card)] text-[11px] font-semibold text-[var(--text-secondary)] mb-4">
-                <span className="w-2 h-2 rounded-full bg-[var(--accent)]" />
-                <span>Get started in 2 minutes</span>
+          <div className="motion-fade-up grid grid-cols-1 lg:grid-cols-12 gap-8 items-center w-full">
+            <div className="lg:col-span-7 space-y-6">
+              <div>
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--border-primary)] bg-[var(--bg-card)] text-[11px] font-semibold text-[var(--text-secondary)] mb-4">
+                  <span className="w-2 h-2 rounded-full bg-[var(--accent)] animate-pulse" />
+                  <span>Get started in 2 minutes</span>
+                </div>
+                <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-[var(--text-primary)] font-['Archivo'] leading-tight">
+                  Who are you?
+                </h2>
+                <p className="mt-2.5 text-sm sm:text-base text-[var(--text-secondary)] max-w-lg leading-relaxed">
+                  Choose your primary focus on the Hyperniche marketplace.
+                </p>
               </div>
-              <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-[var(--text-primary)] font-['Archivo'] leading-tight">
-                Who are you?
-              </h2>
-              <p className="mt-2.5 text-sm sm:text-base text-[var(--text-secondary)] max-w-md mx-auto leading-relaxed">
-                Choose your primary focus on the Hyperniche marketplace.
-              </p>
+
+              {isCompletionMode && (
+                <div className="text-xs font-semibold text-[var(--accent)] bg-[var(--accent-soft)] py-2.5 px-4 rounded-xl border border-[var(--accent)]/30">
+                  You&apos;re signed in. Just 3 quick questions to finish setting up.
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <button
+                  onClick={() => handleStep1SelectRole('business')}
+                  type="button"
+                  className="group rounded-2xl border border-[var(--border-primary)] bg-[var(--bg-card)] p-6 text-left card-motion cursor-pointer"
+                >
+                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--border-primary)]">
+                    <Building2 className="w-6 h-6" />
+                  </div>
+                  <h3 className="text-lg font-bold tracking-tight text-[var(--text-primary)] font-['Archivo']">
+                    I&apos;m a business owner
+                  </h3>
+                  <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)]">
+                    Post campaigns, browse verified Indian creators, and hire talent with direct INR deals.
+                  </p>
+                  <div className="mt-4 inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[var(--accent)]">
+                    <span>Continue as business</span>
+                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  </div>
+                </button>
+
+                <button
+                  onClick={() => handleStep1SelectRole('creator')}
+                  type="button"
+                  className="group rounded-2xl border border-[var(--border-primary)] bg-[var(--bg-card)] p-6 text-left card-motion cursor-pointer"
+                >
+                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--badge-green-bg)] text-[var(--badge-green-text)] border border-[var(--border-primary)]">
+                    <User className="w-6 h-6" />
+                  </div>
+                  <h3 className="text-lg font-bold tracking-tight text-[var(--text-primary)] font-['Archivo']">
+                    I&apos;m a content creator
+                  </h3>
+                  <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)]">
+                    Find paid brand deals, send pitches directly to verified companies, and get paid in INR.
+                  </p>
+                  <div className="mt-4 inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[var(--badge-green-text)]">
+                    <span>Continue as creator</span>
+                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  </div>
+                </button>
+              </div>
             </div>
 
-            {isCompletionMode && (
-              <div className="text-center mb-6 text-xs font-semibold text-[var(--accent)] bg-[var(--accent-soft)] py-2.5 px-4 rounded-xl border border-[var(--accent)]/30">
-                You&apos;re signed in. Just 3 quick questions to finish setting up.
-              </div>
-            )}
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-              <button
-                onClick={() => handleStep1SelectRole('business')}
-                type="button"
-                className="group rounded-2xl border border-[var(--border-primary)] bg-[var(--bg-card)] p-6 sm:p-7 text-left card-motion cursor-pointer"
-              >
-                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--border-primary)]">
-                  <Building2 className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-bold tracking-tight text-[var(--text-primary)] font-['Archivo']">
-                  I&apos;m a business owner
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-                  Post campaigns, browse verified Indian creators, and hire talent with direct INR deals.
-                </p>
-                <div className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-[var(--accent)]">
-                  <span>Continue as business</span>
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </div>
-              </button>
-
-              <button
-                onClick={() => handleStep1SelectRole('creator')}
-                type="button"
-                className="group rounded-2xl border border-[var(--border-primary)] bg-[var(--bg-card)] p-6 sm:p-7 text-left card-motion cursor-pointer"
-              >
-                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--badge-green-bg)] text-[var(--badge-green-text)] border border-[var(--border-primary)]">
-                  <User className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-bold tracking-tight text-[var(--text-primary)] font-['Archivo']">
-                  I&apos;m a content creator
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-                  Find paid brand deals, send pitches directly to verified companies, and get paid in INR.
-                </p>
-                <div className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-[var(--badge-green-text)]">
-                  <span>Continue as creator</span>
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </div>
-              </button>
+            <div className="lg:col-span-5">
+              <ShowcaseRotator aspectClass="aspect-[4/3] lg:aspect-[4/5]" />
             </div>
           </div>
         )}
 
         {/* SLIDE 2: Welcome to Hyperniche */}
         {step === 2 && (
-          <div className="animate-in fade-in slide-in-from-right-4 duration-200">
-            <div className="text-center mb-8">
-              <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] font-['Archivo']">
-                Welcome to Hyperniche
-              </h2>
-              <p className="mt-1 text-xs sm:text-sm text-[var(--text-secondary)]">
-                Setting up as a {role === 'business' ? 'Business Owner' : 'Content Creator'}.
-              </p>
+          <div className="motion-fade-up grid grid-cols-1 lg:grid-cols-12 gap-8 items-center w-full">
+            <div className="lg:col-span-7 space-y-6">
+              <div>
+                <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-[var(--text-primary)] font-['Archivo']">
+                  Welcome to Hyperniche
+                </h2>
+                <p className="mt-1.5 text-xs sm:text-sm text-[var(--text-secondary)]">
+                  Setting up as a {role === 'business' ? 'Business Owner' : 'Content Creator'}.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <button
+                  onClick={() => handleStep2SelectAccount('new')}
+                  type="button"
+                  className="p-6 rounded-2xl border border-[var(--border-primary)] bg-[var(--bg-card)] text-left group card-motion cursor-pointer"
+                >
+                  <div className="w-12 h-12 rounded-xl bg-[var(--badge-green-bg)] text-[var(--badge-green-text)] flex items-center justify-center mb-4 border border-[var(--border-primary)]">
+                    <Sparkles className="w-6 h-6" />
+                  </div>
+                  <h3 className="text-base font-bold tracking-tight text-[var(--text-primary)] font-['Archivo'] mb-1">
+                    I&apos;m new here
+                  </h3>
+                  <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                    Set up your profile with custom details, location, and login credentials.
+                  </p>
+                </button>
+
+                <button
+                  onClick={() => handleStep2SelectAccount('existing')}
+                  type="button"
+                  className="p-6 rounded-2xl border border-[var(--border-primary)] bg-[var(--bg-card)] text-left group card-motion cursor-pointer"
+                >
+                  <div className="w-12 h-12 rounded-xl bg-[var(--badge-yellow-bg)] text-[var(--badge-yellow-text)] flex items-center justify-center mb-4 border border-[var(--border-primary)]">
+                    <User className="w-6 h-6" />
+                  </div>
+                  <h3 className="text-base font-bold tracking-tight text-[var(--text-primary)] font-['Archivo'] mb-1">
+                    I already have an account
+                  </h3>
+                  <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                    Sign into your existing account via email or Google to access your deals.
+                  </p>
+                </button>
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <button
-                onClick={() => handleStep2SelectAccount('new')}
-                type="button"
-                className="p-6 rounded-xl border border-[var(--border-primary)] bg-[var(--bg-card)] hover:border-[var(--accent)] hover:-translate-y-1 transition-all duration-200 text-left group shadow-2xs cursor-pointer"
-              >
-                <div className="w-12 h-12 rounded-xl bg-[var(--badge-green-bg)] text-[var(--badge-green-text)] flex items-center justify-center mb-4 border border-[var(--border-primary)]">
-                  <Sparkles className="w-6 h-6" />
-                </div>
-                <h3 className="text-base font-bold tracking-tight text-[var(--text-primary)] font-['Archivo'] mb-1">
-                  I'm new here
-                </h3>
-                <p className="text-xs text-[var(--text-secondary)]">
-                  Set up your profile in 3 short questions and create your login credentials.
-                </p>
-              </button>
-
-              <button
-                onClick={() => handleStep2SelectAccount('existing')}
-                type="button"
-                className="p-6 rounded-xl border border-[var(--border-primary)] bg-[var(--bg-card)] hover:border-[var(--accent)] hover:-translate-y-1 transition-all duration-200 text-left group shadow-2xs cursor-pointer"
-              >
-                <div className="w-12 h-12 rounded-xl bg-[var(--badge-yellow-bg)] text-[var(--badge-yellow-text)] flex items-center justify-center mb-4 border border-[var(--border-primary)]">
-                  <User className="w-6 h-6" />
-                </div>
-                <h3 className="text-base font-bold tracking-tight text-[var(--text-primary)] font-['Archivo'] mb-1">
-                  I already have an account
-                </h3>
-                <p className="text-xs text-[var(--text-secondary)]">
-                  Sign into your existing account directly to access your deals and campaigns.
-                </p>
-              </button>
+            <div className="lg:col-span-5">
+              <ShowcaseRotator aspectClass="aspect-[4/3] lg:aspect-[4/5]" />
             </div>
           </div>
         )}
@@ -752,7 +765,8 @@ export const SignupFlow: React.FC<SignupFlowProps> = ({ initialMode = 'signup', 
 
         {/* SLIDE 4: Create account / Log in / Forgot Password / Google Sign-In */}
         {step === 4 && (
-          <div className="motion-fade-up max-w-md w-full mx-auto bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-2xl p-6 sm:p-7 shadow-xs">
+          <div className="motion-fade-up grid grid-cols-1 lg:grid-cols-12 gap-8 items-center w-full">
+            <div className="lg:col-span-6 w-full max-w-md mx-auto bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-2xl p-6 sm:p-7 shadow-xs">
             <div className="text-center mb-6">
               <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] font-['Archivo']">
                 {isForgotMode
@@ -997,6 +1011,11 @@ export const SignupFlow: React.FC<SignupFlowProps> = ({ initialMode = 'signup', 
                 </form>
               </>
             )}
+            </div>
+
+            <div className="lg:col-span-6">
+              <ShowcaseRotator aspectClass="aspect-[4/3] lg:aspect-[5/4]" />
+            </div>
           </div>
         )}
 

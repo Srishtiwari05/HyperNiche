@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import { useMarketplace } from '../context/MarketplaceContext';
 import { ArrowRight, BadgeCheck, Bookmark, Play, ShieldCheck, TrendingUp, Users } from 'lucide-react';
 import { UserProfile } from '../types';
+import { ShowcaseRotator } from './ShowcaseRotator';
 
 interface HeroProps {
   onPostCampaign?: () => void;
@@ -145,13 +146,7 @@ export const Hero: React.FC<HeroProps> = ({
                 aria-hidden="true"
                 className="hidden sm:block absolute top-0 right-0 bottom-7 left-10 rounded-2xl bg-[var(--bg-card-subtle)] border border-[var(--border-primary)]"
               />
-              <div className="relative rounded-2xl overflow-hidden border border-[var(--border-primary)] bg-[var(--bg-card)] aspect-[4/3] sm:aspect-[5/4] shadow-md">
-                <img
-                  src="/images/fashion.jpg"
-                  alt="Featured Indian creator on Hyperniche"
-                  className="w-full h-full object-cover object-top hero-photo-motion"
-                />
-              </div>
+              <ShowcaseRotator aspectClass="aspect-[4/3] sm:aspect-[5/4]" />
 
               {/* Floating commercial thumbnail cards for rich editorial depth */}
               <div className="hidden sm:flex items-center gap-2.5 absolute -left-4 top-8 rounded-xl border border-[var(--border-primary)] bg-[var(--bg-card)] p-2 shadow-md hero-card-float-alt">
