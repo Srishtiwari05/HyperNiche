@@ -26,6 +26,8 @@ import {
 } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { UserRole } from '../types';
+import { AmbientBackdrop } from './AmbientBackdrop';
+import { ShowcaseRotator } from './ShowcaseRotator';
 
 interface PublicLandingProps {
   onCreateAccount: (preferredRole?: UserRole) => void;
@@ -278,13 +280,7 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
 
   return (
     <div className="relative min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] selection:bg-[var(--accent)]/20 selection:text-[var(--accent)] transition-colors duration-200">
-      
-      {/* Ambient background glows */}
-      <div className="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
-        <div className="aurora-blob-mint absolute -left-36 top-24 h-[32rem] w-[32rem] rounded-full bg-[#c9e7cd]/30 blur-[130px] dark:bg-[#c9e7cd]/10" />
-        <div className="aurora-blob-blush absolute -right-24 top-[32rem] h-[34rem] w-[34rem] rounded-full bg-[var(--accent)]/15 blur-[150px] dark:bg-[#b3121e]/20" />
-        <div className="aurora-blob-lavender absolute left-[45%] top-[14rem] h-[26rem] w-[26rem] rounded-full bg-[#d9d3ff]/25 blur-[140px] dark:bg-[#d9d3ff]/10" />
-      </div>
+      <AmbientBackdrop />
 
       {/* ─────────────────────────────────────────────────────────────
           1. HEADER NAVIGATION
@@ -308,12 +304,18 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
           </div>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-7 text-xs font-bold text-[var(--text-secondary)]">
+          <nav className="hidden lg:flex items-center gap-6 text-xs font-bold text-[var(--text-secondary)]">
             <button 
               onClick={() => scrollTo('how-it-works')} 
               className="hover:text-[var(--text-primary)] transition-colors cursor-pointer"
             >
               The workflow
+            </button>
+            <button 
+              onClick={() => scrollTo('managed-growth-preview')} 
+              className="hover:text-[var(--accent)] transition-colors cursor-pointer"
+            >
+              Managed Growth
             </button>
             <button 
               onClick={() => scrollTo('for-audience')} 
@@ -328,12 +330,6 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
               Brief catalog
             </button>
             <button 
-              onClick={() => scrollTo('trust-promises')} 
-              className="hover:text-[var(--text-primary)] transition-colors cursor-pointer"
-            >
-              Operating standards
-            </button>
-            <button 
               onClick={() => scrollTo('faq-section')} 
               className="hover:text-[var(--text-primary)] transition-colors cursor-pointer"
             >
@@ -342,14 +338,14 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
           </nav>
 
           {/* Right Action Controls */}
-          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             {/* Theme Toggle */}
             <button
               type="button"
               onClick={toggleTheme}
               aria-label={isDark ? 'Switch to bright mode' : 'Switch to dark mode'}
               title={isDark ? 'Bright mode' : 'Dark mode'}
-              className="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl border border-[var(--border-primary)] bg-[var(--bg-card)] text-[var(--text-primary)] transition hover:border-[var(--accent)] hover:shadow-xs cursor-pointer"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-primary)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:border-[var(--accent)] cursor-pointer"
             >
               {isDark ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4 text-[var(--text-secondary)]" />}
             </button>
@@ -357,7 +353,7 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
             {/* Log In */}
             <button
               onClick={onLogin}
-              className="px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs font-bold text-[var(--text-primary)] hover:bg-[var(--bg-card)] border border-transparent hover:border-[var(--border-primary)] transition-all cursor-pointer whitespace-nowrap"
+              className="px-3.5 sm:px-4 py-2 rounded-full text-xs font-bold text-[var(--text-primary)] hover:bg-[var(--bg-card)] border border-transparent hover:border-[var(--border-primary)] cursor-pointer whitespace-nowrap"
             >
               Sign in
             </button>
@@ -365,7 +361,7 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
             {/* Get Started CTA */}
             <button
               onClick={() => onCreateAccount()}
-              className="inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-5 py-1.5 sm:py-2.5 rounded-xl bg-[var(--accent)] text-white text-xs font-black shadow-xs hover:opacity-95 hover:-translate-y-0.5 transition-all cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1 sm:gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-[var(--accent)] text-white text-xs font-black shadow-xs hover:opacity-95 cursor-pointer whitespace-nowrap"
             >
               <span>Get started</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -375,7 +371,7 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl border border-[var(--border-primary)] bg-[var(--bg-card)] text-[var(--text-primary)] ml-0.5"
+              className="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-primary)] bg-[var(--bg-card)] text-[var(--text-primary)] ml-0.5"
               aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? <X className="h-4 w-4 sm:h-5 sm:w-5" /> : <Menu className="h-4 w-4 sm:h-5 sm:w-5" />}
@@ -467,7 +463,7 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
             <div className="mt-5 flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3 max-w-md sm:max-w-none mx-auto">
               <button
                 onClick={() => onCreateAccount('creator')}
-                className="w-full sm:w-auto justify-center group px-6 py-2.5 rounded-xl bg-[var(--accent)] text-white text-xs sm:text-sm font-black shadow-md hover:opacity-95 hover:-translate-y-0.5 transition-all inline-flex items-center gap-2 cursor-pointer"
+                className="w-full sm:w-auto justify-center group px-6 py-3 rounded-full bg-[var(--accent)] text-white text-xs sm:text-sm font-black shadow-md hover:opacity-95 inline-flex items-center gap-2 cursor-pointer"
               >
                 <span>Discover brand deals</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -475,7 +471,7 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
 
               <button
                 onClick={() => onCreateAccount('business')}
-                className="w-full sm:w-auto justify-center px-6 py-2.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-primary)] text-[var(--text-primary)] text-xs sm:text-sm font-bold hover:border-[var(--text-primary)] hover:-translate-y-0.5 transition-all shadow-2xs inline-flex items-center gap-2 cursor-pointer"
+                className="w-full sm:w-auto justify-center px-6 py-3 rounded-full bg-[var(--bg-card)] border border-[var(--border-primary)] text-[var(--text-primary)] text-xs sm:text-sm font-bold hover:border-[var(--accent)] shadow-2xs inline-flex items-center gap-2 cursor-pointer"
               >
                 <span>Launch campaign brief</span>
                 <ArrowUpRight className="w-4 h-4 text-[var(--text-secondary)]" />
@@ -628,6 +624,69 @@ export const PublicLanding: React.FC<PublicLandingProps> = ({ onCreateAccount, o
 
           </div>
 
+        </div>
+      </section>
+
+      {/* ─────────────────────────────────────────────────────────────
+          2B. MANAGED GROWTH & ROTATING STUDIO SHOWCASE
+      ───────────────────────────────────────────────────────────── */}
+      <section id="managed-growth-preview" className="relative z-10 py-14 sm:py-20 border-b border-[var(--border-primary)]">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="lg:col-span-6 space-y-5">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[var(--border-primary)] bg-[var(--bg-card)] text-[11px] font-bold uppercase tracking-wider text-[var(--accent)]">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Self-Service Marketplace + Managed Agency</span>
+              </div>
+
+              <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-[var(--text-primary)] font-['Archivo'] leading-tight">
+                Run deals yourself, or let Hyperniche manage your growth.
+              </h2>
+
+              <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+                Alongside direct creator collaborations, brands can subscribe to Hyperniche Managed Growth — a dedicated account manager, creator outreach, content production, paid ads, and monthly analytics in one workspace.
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                {[
+                  'Dedicated growth strategist & pod',
+                  'Creator casting, briefs & payouts',
+                  'Social calendar & paid ads',
+                  'Monthly ROAS & growth reports',
+                ].map((point) => (
+                  <div
+                    key={point}
+                    className="flex items-center gap-2 px-3.5 py-2.5 rounded-2xl border border-[var(--border-primary)] bg-[var(--bg-card)]/90 text-xs font-semibold text-[var(--text-primary)]"
+                  >
+                    <CheckCircle2 className="w-4 h-4 text-[var(--accent)] shrink-0" />
+                    <span>{point}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                <button
+                  type="button"
+                  onClick={() => onCreateAccount('business')}
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] text-xs sm:text-sm font-bold cursor-pointer"
+                >
+                  <span>Explore Managed Growth</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onCreateAccount('creator')}
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-[var(--border-primary)] bg-[var(--bg-card)] text-[var(--text-primary)] text-xs sm:text-sm font-bold cursor-pointer"
+                >
+                  <span>Join as Creator</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6">
+              <ShowcaseRotator aspectClass="aspect-[4/3] sm:aspect-[5/4]" />
+            </div>
+          </div>
         </div>
       </section>
 
